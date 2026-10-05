@@ -122,10 +122,11 @@ class AcceptRejecttButton extends StatelessWidget {
       },
       listener: (BuildContext context, MyRequestsState state) {
         if (state.status.isSendRequestSuccess) {
-          context.pushNamedAndRemoveUntil(DRoutesName.navigationMenuRoute,
-              predicate: (Route<dynamic> route) {
-            return false;
-          });
+          context.pushNamedAndRemoveUntil(
+            DRoutesName.navigationMenuRoute,
+            predicate: (Route<dynamic> route) => false,
+            arguments: const {'initialIndex': 2},
+          );
         }
       },
     );

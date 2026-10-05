@@ -14,6 +14,10 @@ abstract interface class SessionStorage {
   String? get jobTitle;
   String? get registrationNumber;
 
+  /// Whether the user completed e-mail OTP verification for the current token.
+  /// A persisted token is only a valid session when this is `true`.
+  bool get isOtpVerified;
+
   Future<void> saveToken(String value);
   Future<void> saveUserId(String value);
   Future<void> saveEmployeeId(String value);
@@ -28,6 +32,7 @@ abstract interface class SessionStorage {
   Future<void> saveJobNumber(String value);
   Future<void> saveJobTitle(String value);
   Future<void> saveRegistrationNumber(String value);
+  Future<void> setOtpVerified(bool value);
 
   Future<void> clearSession();
 }

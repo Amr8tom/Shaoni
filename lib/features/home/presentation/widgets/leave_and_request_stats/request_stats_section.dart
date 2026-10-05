@@ -9,10 +9,10 @@ import 'stat_row.dart';
 class RequestStatsSection extends StatelessWidget {
   const RequestStatsSection({
     super.key,
-    this.totalRequests = 15,
-    this.approvedCount = 1,
+    this.totalRequests = 0,
+    this.approvedCount = 0,
     this.rejectedCount = 0,
-    this.pendingCount = 14,
+    this.pendingCount = 0,
   });
 
   final int totalRequests;

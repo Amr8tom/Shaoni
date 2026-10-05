@@ -5,6 +5,7 @@ import 'package:shaoni/common/widgets/appbar/appbar.dart';
 import 'package:shaoni/core/constants/app_sizes.dart';
 import 'package:shaoni/core/constants/colors.dart';
 import 'package:shaoni/core/extensions/navigation_extension.dart';
+
 import '../../../../core/routing/service_route_resolver.dart';
 import '../../../../generated/l10n.dart';
 import '../../domain/entity/service.dart';
@@ -22,6 +23,7 @@ class CategoryDetailsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: ColorRes.grey6,
       appBar: DAppBar(
+        mainAxis: MainAxisAlignment.center,
         showBackArrow: true,
         title: title,
         fontSize: AppSizes.fontSizeMd,
@@ -37,7 +39,8 @@ class CategoryDetailsScreen extends StatelessWidget {
                 physics: const AlwaysScrollableScrollPhysics(
                   parent: BouncingScrollPhysics(),
                 ),
-                padding: EdgeInsets.only(bottom: AppSizes.padding * 2),
+                padding: EdgeInsets.only(
+                    bottom: AppSizes.padding * 2, top: AppSizes.padding),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   mainAxisSpacing: 12,

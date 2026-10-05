@@ -1,5 +1,4 @@
 import '../core/constants/colors.dart';
-import '../features/notifications/domain/entities/notification_entity.dart';
 
 class Dummy {
   /// Dummy Activities Meals list
@@ -63,46 +62,6 @@ class Dummy {
   //     icon: Icons.groups,
   //   ),
   // ];
-
-  /// Sample notification data
-  static List<NotificationEntity> notifications = [
-    NotificationEntity(
-      id: 1,
-      title: 'تم الموافقة علي طلبك رقم #56745',
-      description:
-          'تم الموافقة علي طلبك رقم #13242 الخاص باذن خروج بتاريخ 29/1/2026',
-      isApproved: true,
-      isRead: false,
-    ),
-    NotificationEntity(
-      id: 2,
-      title: 'تم رفض طلبك رقم #32423',
-      description: '',
-      isApproved: false,
-      isRead: true,
-    ),
-    NotificationEntity(
-      id: 3,
-      title: 'تم رفض طلبك رقم #32423',
-      description: '',
-      isApproved: false,
-      isRead: true,
-    ),
-    NotificationEntity(
-      id: 4,
-      title: 'تم رفض طلبك رقم #32423',
-      description: '',
-      isApproved: false,
-      isRead: true,
-    ),
-    NotificationEntity(
-      id: 5,
-      title: 'تم رفض طلبك رقم #32423',
-      description: '',
-      isApproved: false,
-      isRead: true,
-    ),
-  ];
 
   static List<Map<String, dynamic>> orders = [
     {

@@ -24,6 +24,7 @@ class DAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.arrowBackColor = false,
     this.fontSize,
     this.appHeight,
+    this.mainAxis = MainAxisAlignment.center,
     this.showBackGroundColor = false,
     this.doSomeThing,
     this.isHeader = false,
@@ -38,6 +39,7 @@ class DAppBar extends StatelessWidget implements PreferredSizeWidget {
   final double? fontSize;
   final bool arrowBackColor;
   final bool isHeader;
+  final MainAxisAlignment mainAxis;
   final List<Widget>? actions;
   final Widget? leadingWidget;
   final Color? bgColor;
@@ -72,6 +74,7 @@ class DAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
             height: AppSizes.appBarHeight * 2.7),
         Column(
+          mainAxisAlignment: mainAxis,
           children: [
             AppBar(
               elevation: 0.0,

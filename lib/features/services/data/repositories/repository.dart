@@ -19,21 +19,42 @@ class ServicesRepositoryImp extends ServicesRepository {
   Future<Either<Failure, AllServices>> getAllPermissionServices({
     required NoParams params,
   }) async {
-    if (await _networkInfo.isConnected) {
+    // The connectivity check can report a live interface while the internet is
+    // actually unreachable (captive wifi, dead hotspot, expired data). Guard it
+    // and treat any failure as "offline" so we fall through to the cache.
+    bool connected = false;
+    try {
+      connected = await _networkInfo.isConnected;
+    } catch (_) {
+      connected = false;
+    }
+
+    if (connected) {
       try {
         final response = await _remote.getAllServices();
         await _local.cacheAllServices(response);
         return Right(response);
       } on ServerFailure catch (e) {
-        return Left(ServerFailure(message: e.message));
+        // Connected but the request failed — serve the last cached services so
+        // the categories/sub-categories still render.
+        return _cachedServices(fallback: ServerFailure(message: e.message));
       }
-    } else {
-      try {
-        final response = await _local.getAllServices();
-        return Right(response);
-      } on CacheFailure {
-        return Left(CacheFailure());
-      }
+    }
+
+    // Offline — serve the cache.
+    return _cachedServices(fallback: CacheFailure());
+  }
+
+  /// Returns the cached services, or [fallback] when nothing is cached yet.
+  Future<Either<Failure, AllServices>> _cachedServices({
+    required Failure fallback,
+  }) async {
+    try {
+      final cached = await _local.getAllServices();
+      if (cached.services.isNotEmpty) return Right(cached);
+      return Left(fallback);
+    } catch (_) {
+      return Left(fallback);
     }
   }
 }

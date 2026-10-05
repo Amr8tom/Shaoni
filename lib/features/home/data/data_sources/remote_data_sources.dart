@@ -1,13 +1,17 @@
+import 'dart:convert';
+
 import 'package:shaoni/core/constants/api_constants.dart';
 import 'package:shaoni/core/error/failure.dart';
 import 'package:shaoni/features/home/data/model/all_status_count_model.dart';
 import 'package:shaoni/features/home/data/model/annual_leave_balance_model.dart';
+import 'package:shaoni/features/home/data/model/request_chart_data_model.dart';
 
 import '../../../../core/dio/dio_helper.dart';
 
 abstract class HomeRemoteDataSources {
   Future<List<AllStatusCountModel>> getAllStatusCountForAllServices();
   Future<AnnualLeaveBalanceModel> getAnnualLeaveBalance();
+  Future<RequestChartDataModel> getRequestChartData({required int userId});
 }
 
 class HomeRemoteDataSourcesImp implements HomeRemoteDataSources {
@@ -38,6 +42,24 @@ class HomeRemoteDataSourcesImp implements HomeRemoteDataSources {
         throw ServerFailure(message: 'No Data');
       }
       return AnnualLeaveBalanceModel.fromJson(response as Map<String, dynamic>);
+    } on ServerFailure catch (e) {
+      throw ServerFailure(message: e.message);
+    }
+  }
+
+  @override
+  Future<RequestChartDataModel> getRequestChartData({
+    required int userId,
+  }) async {
+    try {
+      final response = await _dio.getData(
+        url: '${URL.getRequestChartData}?userId=$userId',
+      );
+      if (response == null) {
+        throw ServerFailure(message: 'No Data');
+      }
+      final decoded = response is String ? jsonDecode(response) : response;
+      return RequestChartDataModel.fromJson(decoded as Map<String, dynamic>);
     } on ServerFailure catch (e) {
       throw ServerFailure(message: e.message);
     }

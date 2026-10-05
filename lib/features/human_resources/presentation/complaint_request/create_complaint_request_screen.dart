@@ -58,8 +58,9 @@ class CreateComplaintRequestScreen extends StatelessWidget {
                       predicate: (route) => false,
                     ),
                     onTab1: () => context.pushNamedAndRemoveUntil(
-                      DRoutesName.requestRoutes,
+                      DRoutesName.navigationMenuRoute,
                       predicate: (route) => false,
+                      arguments: const {'initialIndex': 2},
                     ),
                     context: context,
                     title: S.current.requestSentSuccessfully,

@@ -61,6 +61,10 @@ class LoginCubit extends Cubit<LoginState> {
         },
         (data) async {
           await _sessionStorage.saveToken(data.accessToken!);
+          // The token is not a usable session until e-mail OTP is verified.
+          // The splash/auth gate checks this flag, so an interrupted login
+          // (app killed before OTP) forces a fresh login next launch.
+          await _sessionStorage.setOtpVerified(false);
 
           // Prefer the id field from the response body; if absent, decode the
           // JWT and use the "sub" claim (which carries the numeric user ID).

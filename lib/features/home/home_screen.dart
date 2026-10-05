@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../common/widgets/sized_boxes/sizer.dart';
 import '../../core/constants/app_sizes.dart';
 import 'presentation/controller/home_cubit.dart';
-import 'presentation/widgets/announcement_card.dart';
 import 'presentation/widgets/leave_and_request_stats/leave_stats_section.dart';
 import 'presentation/widgets/leave_and_request_stats/request_stats_section.dart';
 
@@ -23,7 +22,7 @@ class HomeScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           /// localized strings come from a single place.
-          AnnouncementCard.attendance(),
+          // AnnouncementCard.attendance(),
 
           // /  Attendance statistics (4 cards in a 2×2 grid)
           // const AttendanceStatsSection(),
@@ -44,7 +43,20 @@ class HomeScreen extends StatelessWidget {
 
           const Sizer(height: 24),
 
-          const RequestStatsSection(),
+          BlocBuilder<HomeCubit, HomeState>(
+            buildWhen: (previous, current) =>
+                previous.requestChartData != current.requestChartData,
+            builder: (context, state) {
+              final chart = state.requestChartData;
+              if (chart == null) return const RequestStatsSection();
+              return RequestStatsSection(
+                totalRequests: chart.totalRequests,
+                approvedCount: chart.approvedCount,
+                rejectedCount: chart.rejectedCount,
+                pendingCount: chart.processingCount,
+              );
+            },
+          ),
 
           /// make Size
           const Sizer(height: 24),

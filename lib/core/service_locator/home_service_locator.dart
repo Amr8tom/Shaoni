@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:shaoni/features/home/domain/use_cases/get_all_status_counts_use_case.dart';
 import 'package:shaoni/features/home/domain/use_cases/get_annual_leave_balance_use_case.dart';
+import 'package:shaoni/features/home/domain/use_cases/get_request_chart_data_use_case.dart';
 import '../../features/home/data/data_sources/local_data_sources.dart';
 import '../../features/home/data/data_sources/remote_data_sources.dart';
 import '../../features/home/data/repositories/repository.dart';
@@ -33,10 +34,18 @@ class HomeServiceLocator {
     serviceLocator.registerLazySingleton<GetAnnualLeaveBalanceUseCase>(
       () => GetAnnualLeaveBalanceUseCase(serviceLocator()),
     );
+    serviceLocator.registerLazySingleton<GetRequestChartDataUseCase>(
+      () => GetRequestChartDataUseCase(serviceLocator()),
+    );
 
     /// controller
     serviceLocator.registerFactory<HomeCubit>(
-      () => HomeCubit(serviceLocator(), serviceLocator()),
+      () => HomeCubit(
+        serviceLocator(),
+        serviceLocator(),
+        serviceLocator(),
+        serviceLocator(),
+      ),
     );
   }
 }

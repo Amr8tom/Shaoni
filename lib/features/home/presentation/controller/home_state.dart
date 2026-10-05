@@ -6,6 +6,7 @@ final class HomeState extends Equatable {
   final List<AllStatusCount>? allStatusCounts;
   final Map<String, String>? requestsStatus;
   final AnnualLeaveBalance? annualLeaveBalance;
+  final RequestChartData? requestChartData;
 
   const HomeState({
     this.status = GeneralStatus.initialized,
@@ -13,6 +14,7 @@ final class HomeState extends Equatable {
     this.user,
     this.allStatusCounts,
     this.annualLeaveBalance,
+    this.requestChartData,
   });
 
   /// copyWith method
@@ -22,6 +24,7 @@ final class HomeState extends Equatable {
     List<AllStatusCount>? allStatusCounts,
     Map<String, String>? requestsStatus,
     AnnualLeaveBalance? annualLeaveBalance,
+    RequestChartData? requestChartData,
   }) {
     return HomeState(
       status: status ?? this.status,
@@ -29,6 +32,7 @@ final class HomeState extends Equatable {
       allStatusCounts: allStatusCounts ?? this.allStatusCounts,
       requestsStatus: requestsStatus ?? this.requestsStatus,
       annualLeaveBalance: annualLeaveBalance ?? this.annualLeaveBalance,
+      requestChartData: requestChartData ?? this.requestChartData,
     );
   }
 
@@ -39,5 +43,6 @@ final class HomeState extends Equatable {
         user,
         allStatusCounts,
         annualLeaveBalance,
+        requestChartData,
       ];
 }

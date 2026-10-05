@@ -7,6 +7,8 @@ import 'package:shaoni/core/utils/helpers/string_normalizer.dart';
 import '../../../../common/widgets/sized_boxes/sizer.dart';
 import '../../../../core/constants/asset_resources.dart';
 import '../../../../core/constants/colors.dart';
+import '../../../../core/local_storage/session_storage/session_storage.dart';
+import '../../../../core/service_locator/service_locator.dart';
 import '../../../../generated/l10n.dart';
 import '../controllers/navigation_cubit.dart';
 
@@ -24,6 +26,14 @@ class ProfileHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = context.read<NavigationCubit>();
     final isMale = StringNormalizer.isMale(controller.state.user?.gender);
+
+    // Falls back to the name cached at login so a returning user never sees the
+    // "please sign in" placeholder while the profile is (re)loading.
+    final cachedName = serviceLocator<SessionStorage>().userName;
+    final displayName = controller.state.user?.fullName ??
+        ((cachedName != null && cachedName.trim().isNotEmpty)
+            ? cachedName
+            : " please sign in");
 
     return GestureDetector(
       onTap: () {
@@ -103,7 +113,7 @@ class ProfileHeader extends StatelessWidget {
                   ),
                   const Sizer(height: 2),
                   Text(
-                    controller.state.user?.fullName ?? " please sign in",
+                    displayName,
                     style: TextStyle(
                       color: ColorRes.white,
                       fontSize: AppSizes.fontSizeSm,

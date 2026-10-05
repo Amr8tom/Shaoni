@@ -285,6 +285,12 @@ class _LineActions extends StatelessWidget {
           predicate: (route) => false,
         );
 
+    void goToRequests() => context.pushNamedAndRemoveUntil(
+          DRoutesName.navigationMenuRoute,
+          predicate: (route) => false,
+          arguments: const {'initialIndex': 2},
+        );
+
     customDialogImgTitleDes(
       context: context,
       title: S.current.actionExecutedSuccessfully,
@@ -294,7 +300,7 @@ class _LineActions extends StatelessWidget {
       orderNumber: '',
       button1: S.current.myOrders,
       button2: S.current.home,
-      onTab1: goHome,
+      onTab1: goToRequests,
       onTab2: goHome,
       imgPath: AssetRes.doubleCorrect,
       isSvg: true,

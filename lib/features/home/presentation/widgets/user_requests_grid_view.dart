@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/custom_ui.dart';
+import 'package:shaoni/core/constants/app_sizes.dart';
 import 'package:shaoni/core/constants/colors.dart';
 import 'package:shaoni/core/extensions/navigation_extension.dart';
 import 'package:shaoni/core/routing/route_names.dart';
@@ -58,7 +59,8 @@ class UserRequestsGridView extends StatelessWidget {
                   enabled: controller.state.status.isLoading ? true : false,
                   child: GridView.builder(
                       controller: controller.userScrollController,
-                      padding: EdgeInsets.zero,
+                      padding:
+                          EdgeInsets.only(bottom: AppSizes.appBarHeight * 3),
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 1,

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:intl/intl.dart';
+import 'package:shaoni/generated/l10n.dart';
 import '../../../../core/constants/app_sizes.dart';
 import '../../../../core/constants/asset_resources.dart';
 import '../../../../core/constants/colors.dart';
@@ -17,14 +19,45 @@ class NotificationCard extends StatelessWidget {
     required this.onTap,
   });
 
+  bool get _isAr => S.current.localeee != 'en';
+
+  String get _title => _isAr
+      ? (notification.titleAr.isNotEmpty
+          ? notification.titleAr
+          : notification.titleEn)
+      : (notification.titleEn.isNotEmpty
+          ? notification.titleEn
+          : notification.titleAr);
+
+  String get _message => _isAr
+      ? (notification.messageAr.isNotEmpty
+          ? notification.messageAr
+          : notification.messageEn)
+      : (notification.messageEn.isNotEmpty
+          ? notification.messageEn
+          : notification.messageAr);
+
+  String get _formattedDate {
+    final parsed = DateTime.tryParse(notification.createdAt);
+    if (parsed == null) return notification.createdAt;
+    return DateFormat('yyyy-MM-dd • hh:mm a').format(parsed.toLocal());
+  }
+
   @override
   Widget build(BuildContext context) {
+    final isUnread = !notification.isRead;
+
     return Padding(
       padding: EdgeInsets.only(bottom: AppSizes.padding),
       child: Container(
         decoration: BoxDecoration(
-          color: ColorRes.white,
+          color: isUnread
+              ? ColorRes.primary.withValues(alpha: 0.05)
+              : ColorRes.white,
           borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
+          border: isUnread
+              ? Border.all(color: ColorRes.primary.withValues(alpha: 0.25))
+              : null,
           boxShadow: [
             BoxShadow(
               color: ColorRes.grey.withValues(alpha: 0.2),
@@ -56,20 +89,29 @@ class NotificationCard extends StatelessWidget {
               ),
             ),
             initiallyExpanded: isExpanded,
-            onExpansionChanged: (expanded) {},
+            onExpansionChanged: (_) => onTap(),
             tilePadding: EdgeInsets.symmetric(
               horizontal: AppSizes.md,
               vertical: AppSizes.sm / 2,
             ),
             title: Text(
-              // questions[index].question,
-              notification.title,
+              _title,
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: isExpanded ? ColorRes.primary : ColorRes.black,
                     fontWeight: FontWeight.w600,
                     fontSize: 14,
                   ),
               maxLines: 2,
+            ),
+            subtitle: Padding(
+              padding: EdgeInsets.only(top: AppSizes.xs / 2),
+              child: Text(
+                _formattedDate,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: ColorRes.grey,
+                      fontSize: 11,
+                    ),
+              ),
             ),
             trailing: Container(
               width: AppSizes.iconMd,
@@ -95,8 +137,7 @@ class NotificationCard extends StatelessWidget {
                 margin: EdgeInsets.all(AppSizes.sm),
                 padding: EdgeInsets.all(AppSizes.md),
                 child: Text(
-                  notification.description,
-                  // questions[index].answer,
+                  _message,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: ColorRes.black,
                         height: 1.5,

@@ -27,6 +27,10 @@ class SessionStorageImpl implements SessionStorage {
   String? get email => storage.getString(key: StorageKeys.email.name);
 
   @override
+  bool get isOtpVerified =>
+      storage.getBool(key: StorageKeys.otpVerified.name, defaultValue: false);
+
+  @override
   String? get organizationName =>
       storage.getString(key: StorageKeys.organizationName.name);
 
@@ -112,7 +116,12 @@ class SessionStorageImpl implements SessionStorage {
       key: StorageKeys.registrationNumber.name, value: value);
 
   @override
+  Future<void> setOtpVerified(bool value) =>
+      storage.cacheBool(key: StorageKeys.otpVerified.name, value: value);
+
+  @override
   Future<void> clearSession() async {
+    await storage.remove(key: StorageKeys.otpVerified.name);
     await storage.remove(key: StorageKeys.token.name);
     await storage.remove(key: StorageKeys.userId.name);
     await storage.remove(key: StorageKeys.employeeId.name);

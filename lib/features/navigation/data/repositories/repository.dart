@@ -32,21 +32,37 @@ class NavigationRepositoryImp implements NavigationRepository {
   Future<Either<Failure, UserEntity>> getUserData({
     required GetUserDataParams params,
   }) async {
-    if (await _networkInfo.isConnected) {
+    // Guard the connectivity check: a live interface may still have no usable
+    // internet, so treat any check failure as offline and fall back to cache.
+    bool connected = false;
+    try {
+      connected = await _networkInfo.isConnected;
+    } catch (_) {
+      connected = false;
+    }
+
+    if (connected) {
       try {
         final result = await _remote.getUserData(params: params);
         await _local.cacheUserData(user: result);
         return right(result);
       } on ServerFailure {
-        return left(ServerFailure(message: "Server Failure"));
+        // Request failed — serve the last cached user instead of signing out.
+        return _cachedUser(fallback: ServerFailure(message: "Server Failure"));
       }
-    } else {
-      try {
-        final result = await _local.getUserData();
-        return right(result);
-      } on CacheFailure {
-        return left(CacheFailure());
-      }
+    }
+
+    return _cachedUser(fallback: CacheFailure());
+  }
+
+  /// Returns the cached user, or [fallback] when nothing is cached yet.
+  Future<Either<Failure, UserEntity>> _cachedUser({
+    required Failure fallback,
+  }) async {
+    try {
+      return right(await _local.getUserData());
+    } catch (_) {
+      return left(fallback);
     }
   }
 }

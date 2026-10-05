@@ -28,8 +28,8 @@ android {
         applicationId = "com.shaoni.shaoni"
         minSdk = 24
         targetSdk = 36
-        versionCode = 17
-        versionName = "1.1.7 "
+        versionCode = 22
+        versionName = "1.2.2 "
         multiDexEnabled = true
     }
     signingConfigs {

@@ -1,11 +1,18 @@
 class URL {
   static const String baseUrl = 'http://47.77.206.229:83/api/v1';
+
+  /// Notifications (paged: `?page=&pageSize=`)
+  static const String getNotifications = '$baseUrl/Notification';
   static const String login = '$baseUrl/Auth/login';
   static const String user = '$baseUrl/User/';
   static const String changePassword = '$baseUrl/User/reset-password';
   static const String updateProfile = '$baseUrl/User/edit-profile';
   static const String getAllRequestsStatusCount =
       '$baseUrl/Request/status-counts/all-services';
+
+  /// Per-user request chart data (append `?userId=`)
+  static const String getRequestChartData =
+      '$baseUrl/Request/chart-data/by-user';
   static const String annualLeaveDetails =
       '$baseUrl/hr_leave/annual-leave-type-details';
   static const String forgetPassword = '$baseUrl/Auth/ForgetPassword';

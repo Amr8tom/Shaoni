@@ -52,14 +52,15 @@ class RequestNumberAndDateWidget extends StatelessWidget {
                       ? orderNumber.substring(5)
                       : orderNumber,
                 ),
-                orderNumber.length >= 9
-                    ? const Sizer(width: 20)
-                    : const Sizer(width: 0),
-                OrderTextCard(
-                  title: S.current.orderStatus,
-                  result: status,
-                ),
               ],
+            ),
+            const Sizer(height: 12),
+            // orderNumber.length >= 9
+            // ? const Sizer(width: 20)
+            // : const Sizer(width: 0),
+            OrderTextCard(
+              title: S.current.orderStatus,
+              result: status,
             ),
             const Sizer(height: 12),
             Row(

@@ -46,4 +46,8 @@ enum StorageKeys {
   jobNumber,
   jobTitle,
   registrationNumber,
+  requestChartData,
+  notificationsPage,
+  otpVerified,
+  loginUserName,
 }

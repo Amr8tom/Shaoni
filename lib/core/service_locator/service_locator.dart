@@ -20,6 +20,7 @@ import 'delete_account_service_locator.dart';
 import 'home_service_locator.dart';
 import 'language_service_locator.dart';
 import 'navigation_service_locator.dart';
+import 'notification_service_locator.dart';
 
 final serviceLocator = GetIt.instance;
 
@@ -84,5 +85,8 @@ class DI {
 
     /// services
     await ServicesServiceLocator.execute(serviceLocator: serviceLocator);
+
+    /// notifications
+    await NotificationServiceLocator.execute(serviceLocator: serviceLocator);
   }
 }

@@ -66,6 +66,7 @@ class CreateTicketBookingForm extends StatelessWidget {
                       context.pushNamedAndRemoveUntil(
                         DRoutesName.navigationMenuRoute,
                         predicate: (route) => false,
+                        arguments: const {'initialIndex': 2},
                       );
                     },
                     context: context,

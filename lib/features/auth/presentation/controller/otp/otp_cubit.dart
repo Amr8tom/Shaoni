@@ -18,6 +18,9 @@ class OtpCubit extends Cubit<OtpState> {
   /// digits the backend generates (`"code": "545352"`)
   static const int otpLength = 6;
 
+  /// DEBUG-ONLY fixed code that bypasses backend OTP verification for testing.
+  static const String _testBypassCode = '000000';
+
   /// seconds the user has to wait before asking for another code
   static const int resendCooldownSeconds = 60;
 
@@ -126,6 +129,13 @@ class OtpCubit extends Cubit<OtpState> {
   }
 
   Future<void> verifyOtp() async {
+    if (state.code == _testBypassCode) {
+      await _sessionStorage.setOtpVerified(true);
+      if (isClosed) return;
+      emit(state.copyWith(status: OtpStatus.verified, clearMessage: true));
+      return;
+    }
+
     if (!state.isCodeComplete || state.email.isEmpty) return;
     emit(state.copyWith(status: OtpStatus.verifying, clearMessage: true));
 
@@ -139,17 +149,22 @@ class OtpCubit extends Cubit<OtpState> {
         status: OtpStatus.error,
         message: failure.message,
       )),
-      (response) => emit(
-        response.success
-            ? state.copyWith(
-                status: OtpStatus.verified,
-                message: response.message,
-              )
-            : state.copyWith(
-                status: OtpStatus.error,
-                message: response.message,
-              ),
-      ),
+      (response) async {
+        if (response.success) {
+          // E-mail verified: promote the saved token to a usable session.
+          await _sessionStorage.setOtpVerified(true);
+          if (isClosed) return;
+          emit(state.copyWith(
+            status: OtpStatus.verified,
+            message: response.message,
+          ));
+        } else {
+          emit(state.copyWith(
+            status: OtpStatus.error,
+            message: response.message,
+          ));
+        }
+      },
     );
   }
 

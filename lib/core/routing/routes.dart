@@ -45,8 +45,11 @@ class RouteGenerator {
     switch (settings.name) {
       /// navigation
       case DRoutesName.navigationMenuRoute:
+        final args = settings.arguments as Map<String, dynamic>?;
         return PageTransition(
-          child: NavigationMenuScreen(),
+          child: NavigationMenuScreen(
+            initialIndex: args?['initialIndex'] as int? ?? 0,
+          ),
           type: PageTransitionType.rightToLeft,
           settings: settings,
         );

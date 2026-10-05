@@ -7,6 +7,8 @@ import 'package:shaoni/features/home/data/data_sources/local_data_sources.dart';
 import 'package:shaoni/features/home/data/data_sources/remote_data_sources.dart';
 import 'package:shaoni/features/home/domain/entities/all_status_count.dart';
 import 'package:shaoni/features/home/domain/entities/annual_leave_balance.dart';
+import 'package:shaoni/features/home/domain/entities/request_chart_data.dart';
+import 'package:shaoni/features/home/domain/use_cases/get_request_chart_data_use_case.dart';
 
 import '../../../../core/utils/usecases/base_usecase.dart';
 import '../../domain/repositories/home_repositories.dart';
@@ -61,6 +63,39 @@ class HomeRepositoriesImp extends HomeRepositories {
   }) async {
     try {
       final cached = await _localDataSources.getAnnualLeaveBalance();
+      return Right(cached);
+    } on CacheFailure {
+      return Left(fallback);
+    }
+  }
+
+  @override
+  Future<Either<Failure, RequestChartData>> getRequestChartData({
+    required GetRequestChartDataParams params,
+  }) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final data = await _remoteDataSources.getRequestChartData(
+          userId: params.userId,
+        );
+        await _localDataSources.cacheRequestChartData(data: data);
+        return Right(data);
+      } on ServerFailure catch (failure) {
+        return _cachedChartData(
+          fallback: ServerFailure(message: failure.message),
+        );
+      }
+    }
+    return _cachedChartData(fallback: CacheFailure());
+  }
+
+  /// Falls back to the last cached chart data, returning [fallback] when the
+  /// cache is empty.
+  Future<Either<Failure, RequestChartData>> _cachedChartData({
+    required Failure fallback,
+  }) async {
+    try {
+      final cached = await _localDataSources.getRequestChartData();
       return Right(cached);
     } on CacheFailure {
       return Left(fallback);

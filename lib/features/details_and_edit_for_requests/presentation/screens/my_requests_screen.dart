@@ -37,13 +37,23 @@ class MyRequestsScreen extends StatelessWidget {
     ];
 
     if (tabs.length == 1) {
-      // No extra tabs — just show employee requests directly
+      // No extra tabs — show employee requests with the filter action on top.
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: AppSizes.padding),
         child: SizedBox(
           height: AppSizes.fullHeight * 0.79,
-          child: BlocBuilder<MyRequestsCubit, MyRequestsState>(
-            builder: (context, state) => const UserRequestsGridView(),
+          child: Column(
+            children: [
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: _filterButton(context),
+              ),
+              Expanded(
+                child: BlocBuilder<MyRequestsCubit, MyRequestsState>(
+                  builder: (context, state) => const UserRequestsGridView(),
+                ),
+              ),
+            ],
           ),
         ),
       );
@@ -72,48 +82,7 @@ class MyRequestsScreen extends StatelessWidget {
                             fontSize: AppSizes.fontSizeMd * 0.7),
                   ),
                 ),
-                BlocBuilder<MyRequestsCubit, MyRequestsState>(
-                  builder: (context, state) {
-                    final isFiltered = state.selectedServiceCode != null;
-                    return IconButton(
-                      onPressed: () {
-                        final cubit = context.read<MyRequestsCubit>();
-                        showDBottomSheet(
-                          context: context,
-                          body: BlocProvider.value(
-                            value: cubit,
-                            child: const FilterBottomSheet(),
-                          ),
-                        );
-                      },
-                      icon: Stack(
-                        children: [
-                          Icon(
-                            Icons.filter_list_alt,
-                            color:
-                                isFiltered ? ColorRes.primary : ColorRes.green,
-                            size: AppSizes.iconLg,
-                          ),
-                          if (isFiltered)
-                            Positioned(
-                              top: 0,
-                              right: 0,
-                              child: Container(
-                                width: 8,
-                                height: 8,
-                                decoration: BoxDecoration(
-                                  color: ColorRes.primary,
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                      color: Colors.white, width: 1.5),
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
+                _filterButton(context),
               ],
             ),
           ),
@@ -122,6 +91,50 @@ class MyRequestsScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  /// Opens the request filter bottom sheet. Shown for every user type.
+  Widget _filterButton(BuildContext context) {
+    return BlocBuilder<MyRequestsCubit, MyRequestsState>(
+      builder: (context, state) {
+        final isFiltered = state.selectedServiceCode != null;
+        return IconButton(
+          onPressed: () {
+            final cubit = context.read<MyRequestsCubit>();
+            showDBottomSheet(
+              context: context,
+              body: BlocProvider.value(
+                value: cubit,
+                child: const FilterBottomSheet(),
+              ),
+            );
+          },
+          icon: Stack(
+            children: [
+              Icon(
+                Icons.filter_list_alt,
+                color: isFiltered ? ColorRes.primary : ColorRes.green,
+                size: AppSizes.iconLg,
+              ),
+              if (isFiltered)
+                Positioned(
+                  top: 0,
+                  right: 0,
+                  child: Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: ColorRes.primary,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white, width: 1.5),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 

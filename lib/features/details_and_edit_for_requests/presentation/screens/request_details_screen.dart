@@ -8,10 +8,11 @@ import 'package:shaoni/features/details_and_edit_for_requests/presentation/contr
 import 'package:shaoni/features/details_and_edit_for_requests/presentation/controller/my_requests_cubit.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/presentation/widgets/edit_request_button.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/presentation/widgets/request_number_and_date_widget.dart';
-import '../../../../core/utils/helpers/date_converter.dart';
+
 import '../../../../core/constants/colors.dart';
-import '../../../../generated/l10n.dart';
 import '../../../../core/constants/service_codes.dart';
+import '../../../../core/utils/helpers/date_converter.dart';
+import '../../../../generated/l10n.dart';
 import '../../domain/enums_and_extentions/request_enums.dart';
 import '../helpers/get_request_details_widget.dart';
 import '../widgets/accept_request_button.dart';
@@ -96,6 +97,8 @@ class RequestDetailsScreen extends StatelessWidget {
             return SingleChildScrollView(
               child: Column(
                 children: [
+                  const Sizer(height: 12),
+
                   /// request number and date
                   RequestNumberAndDateWidget(
                     orderNumber: orderNumber,

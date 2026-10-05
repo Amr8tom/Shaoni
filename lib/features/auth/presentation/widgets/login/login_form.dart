@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/features/auth/presentation/controller/login/login_cubit.dart';
+
 import '../../../../../common/widgets/dialogs/show_custom_pop_up.dart';
 import '../../../../../common/widgets/sized_boxes/sizer.dart';
 import '../../../../../core/constants/app_sizes.dart';
@@ -111,7 +112,7 @@ class LoginForm extends StatelessWidget {
                       .bodyMedium
                       ?.copyWith(color: ColorRes.greyShade600),
                   children: [
-                    TextSpan(text: S.current.byContinuingYouAgreeToOur),
+                    TextSpan(text: S.current.byContinuingYouAgreeToOur + ' '),
                     TextSpan(
                       text: S.current.privacyPolicy,
                       style: TextStyle(

@@ -8,6 +8,7 @@ import 'package:shaoni/features/home/presentation/widgets/request_card.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../common/custom_ui.dart';
+import '../../../../core/constants/app_sizes.dart';
 import '../../../../generated/l10n.dart';
 import '../../../details_and_edit_for_requests/presentation/controller/my_requests_cubit.dart';
 import '../../../navigation/presentation/controllers/navigation_cubit.dart';
@@ -46,7 +47,7 @@ class KafeelRequestsGridView extends StatelessWidget {
         enabled: controller.state.status.isLoading,
         child: GridView.builder(
           controller: controller.kafeelScrollController,
-          padding: EdgeInsets.zero,
+          padding: EdgeInsets.only(bottom: AppSizes.appBarHeight * 3),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 1,
             childAspectRatio: 2.4,

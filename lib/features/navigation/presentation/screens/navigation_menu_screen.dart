@@ -15,7 +15,12 @@ import '../controllers/navigation_cubit.dart';
 import '../widgets/custom_side_menu.dart';
 
 class NavigationMenuScreen extends StatelessWidget {
-  NavigationMenuScreen({super.key});
+  NavigationMenuScreen({
+    super.key,
+    this.initialIndex = 0,
+  });
+
+  final int initialIndex;
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -24,7 +29,10 @@ class NavigationMenuScreen extends StatelessWidget {
     checkForUpdate(context: context);
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => serviceLocator<NavigationCubit>()),
+        BlocProvider(
+          create: (context) =>
+              serviceLocator<NavigationCubit>()..changeIndex(initialIndex),
+        ),
         BlocProvider(create: (context) => serviceLocator<MyRequestsCubit>()),
         BlocProvider(
           create: (context) => serviceLocator<HomeCubit>(),
@@ -45,7 +53,7 @@ class NavigationMenuScreen extends StatelessWidget {
                       context: context,
                       isHeader: true,
                       showMenu: true,
-                      height: AppSizes.appBarHeight * 1.8,
+                      height: AppSizes.appBarHeight * 1.59,
                     ),
 
               key: scaffoldKey,
@@ -59,6 +67,12 @@ class NavigationMenuScreen extends StatelessWidget {
                     /// employee requests (always)
                     requestController.getAllUserRequests(
                         employeeId: state.user!.employeeId ?? 1);
+
+                    /// request statistics chart (needs the freshly loaded
+                    /// employee id; storage isn't populated yet on first launch)
+                    context
+                        .read<HomeCubit>()
+                        .getRequestChartData(userId: state.user!.employeeId);
 
                     /// manager requests (only for managers the manger id 0 which means no manager)
                     if (state.user?.jobTitle == "manager" ||
@@ -78,18 +92,22 @@ class NavigationMenuScreen extends StatelessWidget {
                   if (controller.indx == 0) {
                     return Stack(
                       children: [
-                        customAppBar(
-                          scaffoldKey: scaffoldKey,
-                          context: context,
-                          isHeader: true,
-                          showMenu: true,
-                          height: AppSizes.appBarHeight * 3.5,
-                        ),
                         Column(
                           children: [
                             const Sizer(height: 144),
                             Expanded(child: state.screens[controller.indx]),
                           ],
+                        ),
+                        SizedBox(
+                          height: AppSizes.appBarHeight * 2.8,
+                          child: customAppBar(
+                            scaffoldKey: scaffoldKey,
+                            context: context,
+                            mainAxis: MainAxisAlignment.center,
+                            isHeader: true,
+                            showMenu: true,
+                            height: AppSizes.appBarHeight * 1.8,
+                          ),
                         ),
                       ],
                     );
@@ -100,7 +118,12 @@ class NavigationMenuScreen extends StatelessWidget {
               ),
               // body: state.screens[controller.indx],
               floatingActionButton: Padding(
-                padding: EdgeInsets.all(AppSizes.padding * 1.1),
+                padding: EdgeInsets.only(
+                  left: AppSizes.padding * 1.1,
+                  top: AppSizes.padding * 1.1,
+                  right: AppSizes.padding * 1.1,
+                  bottom: AppSizes.padding * 0.5,
+                ),
                 child: const CustomBottomNavigationBar(),
               ),
               floatingActionButtonLocation:

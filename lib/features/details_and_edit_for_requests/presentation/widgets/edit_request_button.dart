@@ -29,8 +29,11 @@ class EditRequestButton extends StatelessWidget {
             backgroundColor: ColorRes.success,
             behavior: SnackBarBehavior.floating,
           );
-          context.pushNamedAndRemoveUntil(DRoutesName.navigationMenuRoute,
-              predicate: (route) => false);
+          context.pushNamedAndRemoveUntil(
+            DRoutesName.navigationMenuRoute,
+            predicate: (route) => false,
+            arguments: const {'initialIndex': 2},
+          );
         } else if (state.isError) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(

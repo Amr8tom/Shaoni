@@ -20,13 +20,28 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  final token = serviceLocator<SessionStorage>().token;
+  final _session = serviceLocator<SessionStorage>();
+  late final String? token = _session.token;
+
+  /// A persisted token only counts as a real session once e-mail OTP has been
+  /// verified. Login saves the token but leaves this `false` until verification.
+  bool get _isAuthenticated =>
+      token != null && token!.trim().isNotEmpty && _session.isOtpVerified;
 
   @override
   void initState() {
     super.initState();
+    _enforceVerifiedSession();
     _setSystemUIOverlayStyle();
     _delayBeforeNavigation();
+  }
+
+  /// A token left behind by an interrupted login (app killed before OTP) is
+  /// cleared so the user is forced to log in again.
+  void _enforceVerifiedSession() {
+    if (token != null && token!.trim().isNotEmpty && !_session.isOtpVerified) {
+      _session.clearSession();
+    }
   }
 
   void _setSystemUIOverlayStyle() {
@@ -71,7 +86,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       child: const Center(child: SplashLogoSection()),
                     ),
                   ),
-                  ((token?.trim() == '' || token == null))
+                  (!_isAuthenticated)
                       ? Expanded(
                           flex: 4,
                           child: SplashLanguageSection(
@@ -98,9 +113,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future _delayBeforeNavigation() async {
-
-
-    if (token?.trim() == '' || token == null || token!.isEmpty) {
+    if (!_isAuthenticated) {
       return null;
     } else {
       await Future.delayed(const Duration(seconds: 4, milliseconds: 500));

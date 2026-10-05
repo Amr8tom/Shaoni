@@ -59,6 +59,7 @@ class CreateLeaveRequestForm extends StatelessWidget {
                     onTab1: () => context.pushNamedAndRemoveUntil(
                       DRoutesName.navigationMenuRoute,
                       predicate: (route) => false,
+                      arguments: const {'initialIndex': 2},
                     ),
                     onTab2: () => context.pushNamedAndRemoveUntil(
                       DRoutesName.navigationMenuRoute,

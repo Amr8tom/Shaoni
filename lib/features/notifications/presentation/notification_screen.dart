@@ -1,64 +1,124 @@
 import 'package:flutter/material.dart';
-import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shaoni/common/custom_ui.dart';
 import 'package:shaoni/core/constants/app_sizes.dart';
 import 'package:shaoni/core/constants/colors.dart';
-import 'package:shaoni/features/notifications/presentation/widget/mark_all_checkbox_widget.dart';
+import 'package:shaoni/core/service_locator/service_locator.dart';
+import 'package:shaoni/features/notifications/presentation/controller/notification_cubit.dart';
 import 'package:shaoni/features/notifications/presentation/widget/notification_card.dart';
-import '../../../common/dummy.dart';
-import '../../../common/widgets/appbar/appbar.dart';
 
-class NotificationScreen extends StatefulWidget {
+import '../../../common/widgets/appbar/appbar.dart';
+import '../../../common/widgets/sized_boxes/sizer.dart';
+import '../../../generated/l10n.dart';
+
+class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
 
   @override
-  State<NotificationScreen> createState() => _NotificationScreenState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => serviceLocator<NotificationCubit>(),
+      child: Scaffold(
+        backgroundColor: ColorRes.scaffoldBG,
+        appBar: DAppBar(showBackArrow: true, title: S.current.notifications),
+        extendBodyBehindAppBar: true,
+        body: Column(
+          children: [
+            const Sizer(height: 180),
+            const Expanded(child: _NotificationList()),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
-class _NotificationScreenState extends State<NotificationScreen> {
-  int? expandedIndex;
+class _NotificationList extends StatefulWidget {
+  const _NotificationList();
+
+  @override
+  State<_NotificationList> createState() => _NotificationListState();
+}
+
+class _NotificationListState extends State<_NotificationList> {
+  final ScrollController _scrollController = ScrollController();
+  int? _expandedId;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 300) {
+      context.read<NotificationCubit>().loadMore();
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: ColorRes.scaffoldBG,
-      appBar: DAppBar(
-        showBackArrow: true,
-      ),
-      extendBodyBehindAppBar: true,
-      body: Column(
-        children: [
-          const Sizer(height: 180),
+    return BlocBuilder<NotificationCubit, NotificationState>(
+      builder: (context, state) {
+        if (state.status.isLoading) {
+          return Center(
+            child: CircularProgressIndicator(color: ColorRes.primary),
+          );
+        }
 
-          /// Mark all as read checkbox
-          const MarkAllCheckboxWidget(),
+        if (state.isEmpty) {
+          return CustomUI.noData();
+        }
 
-          /// Notification list
-          Expanded(
-            child: ListView.builder(
-              padding: EdgeInsets.symmetric(horizontal: AppSizes.md),
-              itemCount: Dummy.notifications.length,
-              itemBuilder: (context, index) {
-                final notification = Dummy.notifications[index];
-                final isExpanded = expandedIndex == index;
+        if (state.status.isError && state.items.isEmpty) {
+          return CustomUI.noData();
+        }
 
-                return NotificationCard(
-                  notification: notification,
-                  isExpanded: isExpanded,
-                  onTap: () {
-                    setState(() {
-                      if (expandedIndex == index) {
-                        expandedIndex = null;
-                      } else {
-                        expandedIndex = index;
-                      }
-                    });
-                  },
-                );
-              },
+        return RefreshIndicator(
+          color: ColorRes.primary,
+          onRefresh: () => context.read<NotificationCubit>().loadFirstPage(),
+          child: ListView.builder(
+            controller: _scrollController,
+            physics: const AlwaysScrollableScrollPhysics(
+              parent: BouncingScrollPhysics(),
             ),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSizes.md,
+              vertical: AppSizes.sm,
+            ),
+            itemCount: state.items.length + (state.hasMore ? 1 : 0),
+            itemBuilder: (context, index) {
+              if (index >= state.items.length) {
+                return Padding(
+                  padding: EdgeInsets.all(AppSizes.md),
+                  child: Center(
+                    child: CircularProgressIndicator(color: ColorRes.primary),
+                  ),
+                );
+              }
+
+              final notification = state.items[index];
+              return NotificationCard(
+                notification: notification,
+                isExpanded: _expandedId == notification.id,
+                onTap: () {
+                  setState(() {
+                    _expandedId =
+                        _expandedId == notification.id ? null : notification.id;
+                  });
+                },
+              );
+            },
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

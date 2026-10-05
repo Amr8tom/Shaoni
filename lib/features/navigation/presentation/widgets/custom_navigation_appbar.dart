@@ -8,6 +8,7 @@ import 'package:shaoni/core/device/device_utility.dart';
 import 'package:shaoni/core/extensions/navigation_extension.dart';
 import 'package:shaoni/core/routing/route_names.dart';
 import 'package:shaoni/features/navigation/presentation/widgets/profile_header.dart';
+
 import '../../../../core/constants/colors.dart';
 import '../../../../generated/l10n.dart';
 import '../controllers/navigation_cubit.dart';
@@ -16,6 +17,7 @@ PreferredSizeWidget customAppBar({
   final bool isHeader = false,
   final bool showMenu = false,
   final bool showBackArrow = false,
+  final MainAxisAlignment mainAxis = MainAxisAlignment.center,
   final double? height,
   final BuildContext? context,
   final GlobalKey<ScaffoldState>? scaffoldKey,
@@ -25,6 +27,7 @@ PreferredSizeWidget customAppBar({
   return DAppBar(
     showBackArrow: showBackArrow,
     showMenu: showMenu,
+    mainAxis: mainAxis,
     // bgColor: ColorRes.transparent,
     appHeight: height ?? DDeviceUtils.getAppBarHeight(),
     actions: [
@@ -39,17 +42,15 @@ PreferredSizeWidget customAppBar({
           : const Sizer(),
       const Spacer(),
 
-      Stack(
-        children: [
-          GestureDetector(
-              onTap: () {
-                context?.pushNamed(DRoutesName.notificationsRoute);
-              },
-              child: SvgPicture.asset(AssetRes.notificationIcon,
-                  colorFilter:
-                      const ColorFilter.mode(ColorRes.white, BlendMode.srcIn))),
-        ],
-      ),
+      GestureDetector(
+          onTap: () {
+            context?.pushNamed(DRoutesName.notificationsRoute);
+          },
+          // child: Lottie.asset(AssetRes.loaderLottie,
+          // width: AppSizes.iconLg * 0.8, height: AppSizes.iconLg * 0.8)),
+          child: SvgPicture.asset(AssetRes.notificationIcon,
+              colorFilter:
+                  const ColorFilter.mode(ColorRes.white, BlendMode.srcIn))),
       const Sizer(width: 30),
 
       showMenu
