@@ -69,9 +69,9 @@ class S {
     return Intl.message('Order Type', name: 'orderType', desc: '', args: []);
   }
 
-  /// `Welcome Back,`
+  /// `Welcome `
   String get welcome {
-    return Intl.message('Welcome Back,', name: 'welcome', desc: '', args: []);
+    return Intl.message('Welcome ', name: 'welcome', desc: '', args: []);
   }
 
   /// `Juz Index`

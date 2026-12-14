@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:shaoni/core/constants/app_sizes.dart';
 import 'package:shaoni/core/device/device_utility.dart';
+
 import '../../../core/constants/asset_resources.dart';
 import '../../../core/constants/colors.dart';
 import '../../../features/navigation/presentation/controllers/navigation_cubit.dart';
@@ -92,7 +93,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
           AnimatedContainer(
             width: AppSizes.widthcontainer / 3.2,
             height: AppSizes.heightcontainer * 0.8,
-            duration: const Duration(milliseconds: 800),
+            duration: const Duration(milliseconds: 300),
             curve: Curves.easeOutCubic,
             padding: EdgeInsets.symmetric(
               horizontal: 10.w,
@@ -123,7 +124,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
                   // width: 200.w,
                   colorFilter: ColorFilter.mode(
                     isActive
-                        ? ColorRes.primary
+                        ? ColorRes.iconBorderPrimary
                         : ColorRes.white.withValues(alpha: 0.6),
                     BlendMode.srcIn,
                   ),

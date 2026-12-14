@@ -14,6 +14,10 @@ final class MyRequestsState extends Equatable {
       itemsKafeel; // Keep this non-nullable with a default []
   final String? selectedServiceCode;
 
+  /// Ordered workflow statuses (server names) for the currently viewed
+  /// request's service, used to label the stage stepper like the website.
+  final List<Status>? serviceStatuses;
+
   const MyRequestsState({
     this.status = MyRequestsStatus.initialized,
     this.itemsUser = const [],
@@ -24,6 +28,7 @@ final class MyRequestsState extends Equatable {
     this.managerRequests,
     this.kafeelRequests,
     this.selectedServiceCode,
+    this.serviceStatuses,
   });
 
   MyRequestsState copyWith({
@@ -36,6 +41,7 @@ final class MyRequestsState extends Equatable {
     AllRequestsWithStages? userRequests,
     RequestWithStage? requestDetails,
     String? selectedServiceCode,
+    List<Status>? serviceStatuses,
   }) {
     return MyRequestsState(
       status: status ?? this.status,
@@ -47,6 +53,7 @@ final class MyRequestsState extends Equatable {
       requestDetails: requestDetails ?? this.requestDetails,
       itemsUser: itemsUser ?? this.itemsUser,
       selectedServiceCode: selectedServiceCode ?? this.selectedServiceCode,
+      serviceStatuses: serviceStatuses ?? this.serviceStatuses,
     );
   }
 
@@ -83,6 +90,7 @@ final class MyRequestsState extends Equatable {
         itemsKafeel,
         requestDetails,
         selectedServiceCode,
+        serviceStatuses,
       ];
 }
 

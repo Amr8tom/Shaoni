@@ -6,6 +6,7 @@ import '../../../../../common/widgets/sized_boxes/sizer.dart';
 import '../../../../../core/constants/app_sizes.dart';
 import '../../../../../core/constants/asset_resources.dart';
 import '../../../../../core/constants/colors.dart';
+import '../../../../../core/utils/helpers/form_validation.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../../auth/presentation/widgets/auth_button.dart';
 
@@ -44,7 +45,15 @@ class CreateDeleteButtons extends StatelessWidget {
                     backgroundColor: ColorRes.primary,
                     fontSize: AppSizes.fontSizeMd,
                     text: S.current.submitRequest,
-                    onPressed: createTab,
+                    // Validate first: if a required field is invalid, scroll it
+                    // into view + show a snackbar, then stop. Otherwise submit.
+                    onPressed: createTab == null
+                        ? null
+                        : () {
+                            if (validateAndScrollToError(context)) {
+                              createTab!();
+                            }
+                          },
                   ),
                 ),
                 const Sizer(width: 15),
@@ -58,7 +67,7 @@ class CreateDeleteButtons extends StatelessWidget {
                         vertical: AppSizes.padding * 0.6,
                       ),
                       decoration: BoxDecoration(
-                        color: ColorRes.grey.withValues(alpha: 0.7),
+                        color: ColorRes.deleteColor,
                         borderRadius: BorderRadius.circular(
                           AppSizes.borderRadiusXXLg,
                         ),

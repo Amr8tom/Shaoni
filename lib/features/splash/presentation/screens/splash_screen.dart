@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shaoni/core/constants/asset_resources.dart';
 import 'package:shaoni/core/extensions/navigation_extension.dart';
+
 import '../../../../common/widgets/sized_boxes/sizer.dart';
 import '../../../../core/constants/app_sizes.dart';
 import '../../../../core/constants/colors.dart';
@@ -9,7 +10,6 @@ import '../../../../core/local_storage/session_storage/session_storage.dart';
 import '../../../../core/routing/route_names.dart';
 import '../../../../core/service_locator/service_locator.dart';
 import '../../../language/presentation/controller/language_cubit.dart';
-import '../widgets/splash_logo_section.dart';
 import '../widgets/splash_language_section.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -83,7 +83,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     child: Container(
                       width: double.infinity,
                       decoration: BoxDecoration(color: ColorRes.transparent),
-                      child: const Center(child: SplashLogoSection()),
+                      // child: const Center(child: SplashLogoSection()),
                     ),
                   ),
                   (!_isAuthenticated)

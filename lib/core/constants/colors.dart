@@ -4,7 +4,8 @@ class ColorRes {
   ColorRes._();
 
   /// App Basic Colors
-  static const Color primary = Color(0xFF009D8B);
+  // static const Color primary = Color(0xFF009D8B);
+  static const Color primary = Color(0xFF005A4F);
   static const Color primaryLight = Color(0xFF404040);
   static const Color scaffoldBG = Color(0xFFE7ECED);
   static const Color lightYellow = Color(0x38FFD700);
@@ -46,6 +47,7 @@ class ColorRes {
   static const Color textWhite = Colors.white;
 
   /// Borders
+  static const Color iconBorderPrimary = Color(0xFFD2A755);
   static const Color borderPrimary = Color(0xFFD9D9D9);
   static const Color borderSecondary = Color(0xFFE6E6E6);
   static const Color borderTextFormField = Color(0xFFECECEC);
@@ -54,6 +56,7 @@ class ColorRes {
   static const Color error = Color(0xFFB91C1C);
   static const Color error2 = Color(0xFFB91C1C);
   static const Color red = Color(0xFFFF4155);
+  static const Color deleteColor = Color(0xFFE18496);
   static const Color success = Color(0xFF388E3C);
   static const Color warning = Color(0xFFF57C00);
   static const Color info = Color(0xFF1976D2);

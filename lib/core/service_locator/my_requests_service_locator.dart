@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/use_cases/get_request_details_use_case.dart';
+import 'package:shaoni/features/details_and_edit_for_requests/domain/use_cases/get_status_by_service_id_use_case.dart';
 import '../../features/details_and_edit_for_requests/data/data_sources/local_data_sources.dart';
 import '../../features/details_and_edit_for_requests/data/data_sources/remote_data_sources.dart';
 import '../../features/details_and_edit_for_requests/data/repositories/repository.dart';
@@ -66,6 +67,9 @@ class MyRequestsServiceLocator {
     serviceLocator.registerLazySingleton<GetRequestDetailsUseCase>(
       () => GetRequestDetailsUseCase(serviceLocator()),
     );
+    serviceLocator.registerLazySingleton<GetStatusByServiceIdUseCase>(
+      () => GetStatusByServiceIdUseCase(serviceLocator()),
+    );
     serviceLocator.registerLazySingleton<OutsideWorkingLineActionUseCase>(
       () => OutsideWorkingLineActionUseCase(serviceLocator()),
     );
@@ -129,6 +133,7 @@ class MyRequestsServiceLocator {
 
     /// controllers
     serviceLocator.registerFactory(() => MyRequestsCubit(
+        serviceLocator(),
         serviceLocator(),
         serviceLocator(),
         serviceLocator(),

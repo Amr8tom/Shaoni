@@ -238,6 +238,10 @@ class URL {
   static const String getOutsideWorkingRequests =
       '$baseUrl/Request/with-stages/paged/for-outside-working-employee';
   static const String approveRequest = '$baseUrl/Request/status/';
+
+  /// Ordered workflow statuses for a service (append `?serviceId=`).
+  static const String getStatusByServiceId =
+      '$baseUrl/Service/get-status-by-serviceId';
   static const String deleteAccount = "$baseUrl/User/delete";
   static const String getCountUnreadedNotificaion =
       '$baseUrl/getCountUnreadedNotificaion';

@@ -5,6 +5,7 @@ import 'package:shaoni/features/details_and_edit_for_requests/domain/entities/ap
 import 'package:shaoni/features/details_and_edit_for_requests/domain/entities/all_requests_with_stages.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/entities/edit/edit_response.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/entities/request_with_stage.dart';
+import 'package:shaoni/features/details_and_edit_for_requests/domain/entities/status.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/use_cases/approve_request_use_case.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/use_cases/get_all_kafeel_requests_use_case.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/use_cases/get_all_manager_requests_use_case.dart';
@@ -159,6 +160,22 @@ class MyRequestsRepositoryImp extends MyRequestsRepository {
             message: ' ===================== Server Failure ===============',
           ),
         );
+      }
+    } else {
+      return Left(CacheFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<Status>>> getStatusByServiceId(
+      {required int serviceId}) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final statuses =
+            await _remoteDataSources.getStatusByServiceId(serviceId: serviceId);
+        return Right(statuses);
+      } on ServerFailure catch (e) {
+        return Left(ServerFailure(message: e.message));
       }
     } else {
       return Left(CacheFailure());

@@ -130,6 +130,7 @@ class RequestDetailsScreen extends StatelessWidget {
                   RequestStageCard(
                     status: currentStatus,
                     serviceType: serviceCode,
+                    serviceStatuses: state.serviceStatuses,
                   ),
 
                   const Sizer(height: 20),

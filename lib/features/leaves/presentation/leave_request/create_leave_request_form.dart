@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shaoni/core/utils/helpers/form_validation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/widgets/appbar/appbar.dart';
 import 'package:shaoni/common/widgets/dialogs/custom_dialog_img_title_des.dart';
@@ -138,13 +139,8 @@ class CreateLeaveRequestForm extends StatelessWidget {
   }
 
   void _onSubmit(BuildContext context, LeaveRequestCubit controller) {
-    if (!(controller.requestFormKey.currentState?.validate() ?? false)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(S.current.pleaseCompleteRequiredFields),
-          backgroundColor: ColorRes.error.withValues(alpha: 0.5),
-        ),
-      );
+    if (!validateAndScrollToError(context,
+        formKey: controller.requestFormKey)) {
       return;
     }
     if (_isEditMode) {

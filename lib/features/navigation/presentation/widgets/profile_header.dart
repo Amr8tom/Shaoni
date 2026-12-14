@@ -33,7 +33,7 @@ class ProfileHeader extends StatelessWidget {
     final displayName = controller.state.user?.fullName ??
         ((cachedName != null && cachedName.trim().isNotEmpty)
             ? cachedName
-            : " please sign in");
+            : "sign in again");
 
     return GestureDetector(
       onTap: () {

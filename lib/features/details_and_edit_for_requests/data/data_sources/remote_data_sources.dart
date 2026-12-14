@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:shaoni/core/constants/api_constants.dart';
 import 'package:shaoni/core/dio/dio_helper.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/data/models/all_requests_with_stages_model.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/data/models/request_with_stage_model.dart';
+import 'package:shaoni/features/details_and_edit_for_requests/data/models/status_model.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/use_cases/approve_request_use_case.dart';
 import '../../../../../core/error/failure.dart';
 import '../../domain/use_cases/get_all_kafeel_requests_use_case.dart';
@@ -39,6 +42,8 @@ abstract class MyRequestsRemoteDataSources {
 
   Future<RequestWithStageModel> getRequestDetails(
       {required GetRequestDetailsParams params});
+
+  Future<List<StatusModel>> getStatusByServiceId({required int serviceId});
 
   Future<AllRequestsWithStagesModel> getAllManagerRequests({
     required GetAllManagerRequestsParams params,
@@ -215,6 +220,26 @@ class MyRequestsRemoteDataSourcesImp implements MyRequestsRemoteDataSources {
         throw ServerFailure(message: 'Null response from server');
       }
       return RequestWithStageModel.fromJson(response);
+    } on ServerFailure {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<StatusModel>> getStatusByServiceId(
+      {required int serviceId}) async {
+    try {
+      final response = await _dio.getData(
+        url: '${URL.getStatusByServiceId}?serviceId=$serviceId',
+      );
+      if (response == null) {
+        throw ServerFailure(message: 'Null response from server');
+      }
+      final decoded = response is String ? jsonDecode(response) : response;
+      return (decoded as List)
+          .whereType<Map<String, dynamic>>()
+          .map(StatusModel.fromJson)
+          .toList();
     } on ServerFailure {
       rethrow;
     }

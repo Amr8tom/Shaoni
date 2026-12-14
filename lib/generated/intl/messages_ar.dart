@@ -1661,7 +1661,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "walletTitle": MessageLookupByLibrary.simpleMessage(
       "يمكنك استخدام رصيد محفظتك فى عمليات الشراء ",
     ),
-    "welcome": MessageLookupByLibrary.simpleMessage("أهلا بعودتك,"),
+    "welcome": MessageLookupByLibrary.simpleMessage(" مرحبا بك ،"),
     "welcomeDescreption": MessageLookupByLibrary.simpleMessage(
       "لدينا العديد من الجوائز الرائعه مثل اجهزه كمبيوتر وهواتف وسيارات",
     ),

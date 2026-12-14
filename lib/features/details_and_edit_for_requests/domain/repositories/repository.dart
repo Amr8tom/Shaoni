@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/entities/request_with_stage.dart';
 
 import '../../../../core/error/failure.dart';
+import '../entities/status.dart';
 import '../entities/approve_request.dart';
 import '../entities/all_requests_with_stages.dart';
 import '../entities/edit/edit_response.dart';
@@ -42,6 +43,8 @@ abstract class MyRequestsRepository {
       {required GetAllKafeelRequestsParams params});
   Future<Either<Failure, RequestWithStage>> getRequestDetails(
       {required GetRequestDetailsParams params});
+  Future<Either<Failure, List<Status>>> getStatusByServiceId(
+      {required int serviceId});
   Future<Either<Failure, ApproveRequest>> acceptRequest(
       {required AcceptRequestParams params});
 

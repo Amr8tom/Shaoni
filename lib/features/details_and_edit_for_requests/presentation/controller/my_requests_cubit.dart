@@ -7,12 +7,14 @@ import 'package:shaoni/features/details_and_edit_for_requests/domain/use_cases/g
 import 'package:shaoni/features/details_and_edit_for_requests/domain/use_cases/get_all_manager_requests_use_case.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/use_cases/get_all_user_requests_use_case.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/use_cases/get_request_details_use_case.dart';
+import 'package:shaoni/features/details_and_edit_for_requests/domain/use_cases/get_status_by_service_id_use_case.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/use_cases/outside_working_line_action_use_case.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/use_cases/get_outside_working_requests_use_case.dart';
 import 'package:shaoni/core/constants/service_codes.dart';
 import 'package:shaoni/core/local_storage/session_storage/session_storage.dart';
 import '../../domain/entities/all_requests_with_stages.dart';
 import '../../domain/entities/request_with_stage.dart';
+import '../../domain/entities/status.dart';
 
 part 'my_requests_state.dart';
 
@@ -24,6 +26,7 @@ class MyRequestsCubit extends Cubit<MyRequestsState> {
   final ApproveRequestUseCase _approveRequestUseCase;
   final OutsideWorkingLineActionUseCase _outsideWorkingLineActionUseCase;
   final GetOutsideWorkingRequestsUseCase _getOutsideWorkingRequestsUseCase;
+  final GetStatusByServiceIdUseCase _getStatusByServiceIdUseCase;
   final SessionStorage _sessionStorage;
 
   /// The outside-working grid follows the logged-in role convention already
@@ -54,6 +57,7 @@ class MyRequestsCubit extends Cubit<MyRequestsState> {
       this._getRequestDetailsUseCase,
       this._outsideWorkingLineActionUseCase,
       this._getOutsideWorkingRequestsUseCase,
+      this._getStatusByServiceIdUseCase,
       this._sessionStorage)
       : super(const MyRequestsState());
 
@@ -94,6 +98,10 @@ class MyRequestsCubit extends Cubit<MyRequestsState> {
           ...owItems,
           ...byUserItems,
         ];
+        // Outside-working comes from a separate endpoint; without this it was
+        // pinned to the top. Order the whole list by creation date (newest
+        // first) so every request sits in its chronological place.
+        _sortByNewest(updatedItems);
         emit(state.copyWith(
           status: MyRequestsStatus.success,
           userRequests: requests,
@@ -205,13 +213,30 @@ class MyRequestsCubit extends Cubit<MyRequestsState> {
       params: GetRequestDetailsParams(requestId: requestId!),
     );
     if (isClosed) return null;
-    result
-        .fold((failure) => emit(state.copyWith(status: MyRequestsStatus.error)),
-            (response) {
+    await result.fold(
+        (failure) async => emit(state.copyWith(status: MyRequestsStatus.error)),
+        (response) async {
       emit(state.copyWith(
           status: MyRequestsStatus.success, requestDetails: response));
+      // Load the service's real workflow status names for the stage stepper.
+      await _loadServiceStatuses(response.service?.id);
     });
     return null;
+  }
+
+  /// Fetches the ordered workflow statuses (server names) for [serviceId] so the
+  /// stage stepper shows the same names as the website. Failures are ignored —
+  /// the stepper falls back to its built-in labels.
+  Future<void> _loadServiceStatuses(int? serviceId) async {
+    if (serviceId == null) return;
+    final result = await _getStatusByServiceIdUseCase.call(
+      params: GetStatusByServiceIdParams(serviceId: serviceId),
+    );
+    if (isClosed) return;
+    result.fold(
+      (failure) {},
+      (statuses) => emit(state.copyWith(serviceStatuses: statuses)),
+    );
   }
 
   /// accept request by manager
@@ -227,6 +252,19 @@ class MyRequestsCubit extends Cubit<MyRequestsState> {
         emit(state.copyWith(status: MyRequestsStatus.sendRequestSuccess));
       },
     );
+  }
+
+  /// Sorts requests by creation date, newest first. Items without a parseable
+  /// date are pushed to the end rather than floating to the top.
+  void _sortByNewest(List<RequestWithStage> items) {
+    items.sort((a, b) {
+      final da = DateTime.tryParse(a.request?.createdAt ?? '');
+      final db = DateTime.tryParse(b.request?.createdAt ?? '');
+      if (da == null && db == null) return 0;
+      if (da == null) return 1;
+      if (db == null) return -1;
+      return db.compareTo(da);
+    });
   }
 
   bool _isOutsideWorking(RequestWithStage item) =>

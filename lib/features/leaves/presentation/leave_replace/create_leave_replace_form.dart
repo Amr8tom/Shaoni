@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shaoni/core/utils/helpers/form_validation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/widgets/appbar/appbar.dart';
 import 'package:shaoni/common/widgets/dialogs/custom_dialog_img_title_des.dart';
@@ -132,7 +133,8 @@ class CreateLeaveReplaceForm extends StatelessWidget {
   }
 
   void _onSubmit(BuildContext context, LeaveReplaceCubit controller) {
-    if (!(controller.requestFormKey.currentState?.validate() ?? false)) {
+    if (!validateAndScrollToError(context,
+        formKey: controller.requestFormKey)) {
       return;
     }
     if (_isEditMode) {

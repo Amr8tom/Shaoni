@@ -1761,7 +1761,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "walletTitle": MessageLookupByLibrary.simpleMessage(
       "you can use the wallet balance to buy ",
     ),
-    "welcome": MessageLookupByLibrary.simpleMessage("Welcome Back,"),
+    "welcome": MessageLookupByLibrary.simpleMessage("Welcome "),
     "welcomeDescreption": MessageLookupByLibrary.simpleMessage(
       "we have many awesome prizes like Laptops , iphone and cars",
     ),
