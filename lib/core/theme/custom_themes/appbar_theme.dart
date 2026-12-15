@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../constants/colors.dart';
+import '../theme.dart';
 
 class DAppBarTheme {
   DAppBarTheme._();
@@ -17,7 +18,7 @@ class DAppBarTheme {
     titleTextStyle: TextStyle(
         fontSize: 32,
         // fontSize: 32.sp,
-        fontFamily: 'Cairo',
+        fontFamily: DAppTheme.fontFamily,
         fontWeight: FontWeight.w700,
         color: ColorRes.black),
   );
@@ -32,7 +33,7 @@ class DAppBarTheme {
     iconTheme: IconThemeData(color: ColorRes.white, size: 24),
     actionsIconTheme: IconThemeData(color: ColorRes.white, size: 24),
     titleTextStyle: TextStyle(
-        fontFamily: 'Cairo',
+        fontFamily: DAppTheme.fontFamily,
         fontSize: 32,
         fontWeight: FontWeight.w700,
         color: ColorRes.white),

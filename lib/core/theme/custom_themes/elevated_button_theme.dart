@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../constants/colors.dart';
+import '../theme.dart';
 
 class DElevatedButtonTheme {
   DElevatedButtonTheme._();
@@ -15,7 +16,7 @@ class DElevatedButtonTheme {
       padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
       textStyle: TextStyle(
           color: ColorRes.white,
-          fontFamily: "Cairo",
+          fontFamily: DAppTheme.fontFamily,
           fontSize: 21,
           fontWeight: FontWeight.bold),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -32,7 +33,7 @@ class DElevatedButtonTheme {
       padding: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
       textStyle: TextStyle(
           color: ColorRes.white,
-          fontFamily: "Cairo",
+          fontFamily: DAppTheme.fontFamily,
           fontSize: 21,
           fontWeight: FontWeight.bold),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),

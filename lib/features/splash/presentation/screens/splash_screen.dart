@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shaoni/core/constants/asset_resources.dart';
+import 'package:flutter/services.dart';
 import 'package:shaoni/core/extensions/navigation_extension.dart';
 
 import '../../../../common/widgets/sized_boxes/sizer.dart';
@@ -9,9 +9,14 @@ import '../../../../core/device/device_utility.dart';
 import '../../../../core/local_storage/session_storage/session_storage.dart';
 import '../../../../core/routing/route_names.dart';
 import '../../../../core/service_locator/service_locator.dart';
-import '../../../language/presentation/controller/language_cubit.dart';
-import '../widgets/splash_language_section.dart';
+import '../../../../generated/l10n.dart';
+import '../widgets/splash_brand.dart';
+import '../widgets/splash_language_toggle.dart';
+import '../widgets/splash_start_button.dart';
 
+/// Splash: logo + app name.
+/// Logged in → goes to home after a short delay (no button / language).
+/// Not logged in → language switch + "start now" (opens onboarding).
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -32,7 +37,6 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     _enforceVerifiedSession();
-    _setSystemUIOverlayStyle();
     _delayBeforeNavigation();
   }
 
@@ -44,11 +48,6 @@ class _SplashScreenState extends State<SplashScreen> {
     }
   }
 
-  void _setSystemUIOverlayStyle() {
-    DDeviceUtils.setStatusBarColor(ColorRes.darkGrey);
-    DDeviceUtils.setNavigationBarColor(ColorRes.darkGrey);
-  }
-
   @override
   void dispose() {
     DDeviceUtils.setStatusBarColor(ColorRes.primary);
@@ -58,67 +57,65 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Container(
-          height: AppSizes.fullHeight,
-          width: double.infinity,
-          decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(AssetRes.backGroundImage),
-                fit: BoxFit.cover,
-              ),
-              color: ColorRes.transparent),
-          // color: ColorRes.transparent,
-          child: Stack(
-            children: [
-              Column(
-                children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: MediaQuery.of(context).size.height / 3,
-                  ),
-                  Expanded(
-                    flex: 6,
-                    child: Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(color: ColorRes.transparent),
-                      // child: const Center(child: SplashLogoSection()),
+    /// Rebuild when the language toggle changes the locale
+    Localizations.localeOf(context);
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      /// White bars with dark icons
+      value: SystemUiOverlayStyle.dark.copyWith(
+        statusBarColor: ColorRes.white,
+        systemNavigationBarColor: ColorRes.white,
+        systemNavigationBarIconBrightness: Brightness.dark,
+      ),
+      child: Scaffold(
+        backgroundColor: ColorRes.white,
+        body: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: AppSizes.screenPadding),
+            child: Column(
+              children: [
+                const Sizer(height: 20),
+
+                /// Language (only before login)
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: _isAuthenticated
+                      ? const SizedBox.shrink()
+                      : const SplashLanguageToggle(),
+                ),
+
+                const Expanded(child: Center(child: SplashBrand())),
+
+                /// Footer
+                Text(
+                  S.current.splashFooter,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: ColorRes.textHint,
+                        fontWeight: FontWeight.w500,
+                        fontSize: AppSizes.iconXs,
+                      ),
+                ),
+                const Sizer(height: 13),
+                if (!_isAuthenticated)
+                  SplashStartButton(
+                    onTap: () => context.pushReplacementNamed(
+                      DRoutesName.onBoardingRoute,
                     ),
                   ),
-                  (!_isAuthenticated)
-                      ? Expanded(
-                          flex: 4,
-                          child: SplashLanguageSection(
-                            onLanguageSelected: (languageCode) {
-                              serviceLocator<LanguageCubit>().changeLanguage(
-                                languageCode,
-                              );
-                              if (!mounted) return;
-                              Navigator.of(
-                                context,
-                              ).pushReplacementNamed(
-                                  DRoutesName.onBoardingRoute);
-                            },
-                          ),
-                        )
-                      : const Sizer(height: 240),
-                ],
-              ),
-            ],
+                const Sizer(height: 17),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  Future _delayBeforeNavigation() async {
-    if (!_isAuthenticated) {
-      return null;
-    } else {
-      await Future.delayed(const Duration(seconds: 4, milliseconds: 500));
-      if (!mounted) return;
-      context.pushReplacementNamed(DRoutesName.navigationMenuRoute);
-    }
+  /// Logged in → home after the same delay as before
+  Future<void> _delayBeforeNavigation() async {
+    if (!_isAuthenticated) return;
+    await Future.delayed(const Duration(seconds: 4, milliseconds: 500));
+    if (!mounted) return;
+    context.pushReplacementNamed(DRoutesName.navigationMenuRoute);
   }
 }

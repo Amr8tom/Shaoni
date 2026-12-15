@@ -239,4 +239,131 @@ class AssetRes {
   static const String doubleCorrect = 'assets/images/svgs/correct2.svg';
   static const String pdfIcon = 'assets/images/svgs/pdf_icon.svg';
   static const String videIcon = 'assets/images/svgs/video__icon.svg';
+
+  /// Home (new design)
+  static const String homeBellIcon = 'assets/images/svgs/home/ic_bell.svg';
+  static const String homeShowAllIcon =
+      'assets/images/svgs/home/ic_chevron_show_all.svg';
+  static const String homeRowChevronIcon =
+      'assets/images/svgs/home/ic_chevron_row.svg';
+  static const String homeLeaveButtonArrow =
+      'assets/images/svgs/home/ic_arrow_leave_button.svg';
+  static const String homeProductRequestIcon =
+      'assets/images/svgs/home/ic_product_request.svg';
+  static const String homeLeaveIcon =
+      'assets/images/svgs/home/ic_leave_calendar.svg';
+  static const String homeFingerprintIcon =
+      'assets/images/svgs/home/ic_fingerprint.svg';
+  static const String homeExitPermissionIcon =
+      'assets/images/svgs/home/ic_exit_permission.svg';
+  static const String homeCarPermissionIcon =
+      'assets/images/svgs/home/ic_car_permission.svg';
+  static const String homeCheckIcon = 'assets/images/svgs/home/ic_check.svg';
+  static const String homeCloseIcon = 'assets/images/svgs/home/ic_close.svg';
+  static const String homeReturnedIcon =
+      'assets/images/svgs/home/ic_returned.svg';
+  static const String homeExitPermissionSmallIcon =
+      'assets/images/svgs/home/ic_exit_permission_small.svg';
+  static const String homeLeaveSmallIcon =
+      'assets/images/svgs/home/ic_leave_calendar_small.svg';
+  static const String homeFingerprintSmallIcon =
+      'assets/images/svgs/home/ic_fingerprint_small.svg';
+
+  /// Services (new design)
+  static const String servicesSearchIcon =
+      'assets/images/svgs/services/ic_search.svg';
+  static const String serviceProductRequestIcon =
+      'assets/images/svgs/services/ic_product_request.svg';
+  static const String serviceLeaveIcon =
+      'assets/images/svgs/services/ic_leave.svg';
+  static const String serviceOutsideWorkingIcon =
+      'assets/images/svgs/services/ic_outside_working.svg';
+  static const String serviceAttendanceIcon =
+      'assets/images/svgs/services/ic_attendance.svg';
+  static const String serviceScrapIcon =
+      'assets/images/svgs/services/ic_scrap.svg';
+  static const String serviceStartWorkIcon =
+      'assets/images/svgs/services/ic_start_work.svg';
+  static const String serviceExitPermissionIcon =
+      'assets/images/svgs/services/ic_exit_permission.svg';
+  static const String serviceVisaIcon =
+      'assets/images/svgs/services/ic_visa.svg';
+  static const String serviceTicketIcon =
+      'assets/images/svgs/services/ic_ticket.svg';
+  static const String serviceSalaryIcon =
+      'assets/images/svgs/services/ic_salary.svg';
+  static const String serviceMedicalInsuranceIcon =
+      'assets/images/svgs/services/ic_medical_insurance.svg';
+  static const String serviceIdRenewalIcon =
+      'assets/images/svgs/services/ic_id_renewal.svg';
+  static const String serviceCarPermissionIcon =
+      'assets/images/svgs/services/ic_car_permission.svg';
+  static const String serviceComplaintIcon =
+      'assets/images/svgs/services/ic_complaint.svg';
+  static const String serviceExperienceCertificateIcon =
+      'assets/images/svgs/services/ic_experience_certificate.svg';
+
+  /// Navigation bar + approvals (new design)
+  static const String navHomeIcon = 'assets/images/svgs/nav/ic_nav_home.svg';
+  static const String navServicesIcon =
+      'assets/images/svgs/nav/ic_nav_services.svg';
+  static const String navOrdersIcon =
+      'assets/images/svgs/nav/ic_nav_orders.svg';
+  static const String navApprovalsIcon =
+      'assets/images/svgs/nav/ic_nav_approvals.svg';
+  /// Request details (new design)
+  static const String appBarBackIcon =
+      'assets/images/svgs/request_details/ic_back.svg';
+  static const String reviewApproveIcon =
+      'assets/images/svgs/request_details/ic_approve.svg';
+  static const String reviewReturnEditIcon =
+      'assets/images/svgs/request_details/ic_return_edit.svg';
+  static const String reviewRejectIcon =
+      'assets/images/svgs/request_details/ic_reject.svg';
+
+  /// Splash (new design)
+  static const String splashMwlLogo = 'assets/images/pngs/splash/splash_logo.png';
+  static const String splashStartArrowIcon =
+      'assets/images/svgs/splash/ic_start_arrow.svg';
+
+  static const String appBarSearchIcon = 'assets/images/svgs/nav/ic_search.svg';
+  static const String appBarFilterIcon = 'assets/images/svgs/nav/ic_filter.svg';
+  static const String approvalsClockIcon =
+      'assets/images/svgs/approvals/ic_clock.svg';
+  static const String approvalsConflictIcon =
+      'assets/images/svgs/approvals/ic_conflict_calendar.svg';
+  static const String approvalsConflictChevron =
+      'assets/images/svgs/approvals/ic_conflict_chevron.svg';
+  static const String approvalsOvertimeIcon =
+      'assets/images/svgs/approvals/ic_overtime.svg';
+  static const String approvalsEmptyIcon =
+      'assets/images/svgs/approvals/ic_empty_approvals.svg';
+
+  /// Profile
+  static const String profileLocationIcon =
+      'assets/images/svgs/profile/ic_location.svg';
+  static const String profileLanguageIcon =
+      'assets/images/svgs/profile/ic_language.svg';
+  static const String profileDropdownChevronIcon =
+      'assets/images/svgs/profile/ic_dropdown_chevron.svg';
+  static const String profileRowChevronIcon =
+      'assets/images/svgs/profile/ic_row_chevron.svg';
+  static const String profileFingerprintIcon =
+      'assets/images/svgs/profile/ic_fingerprint.svg';
+  static const String profileApprovalsIcon =
+      'assets/images/svgs/profile/ic_approvals.svg';
+  static const String profileAppearanceIcon =
+      'assets/images/svgs/profile/ic_appearance.svg';
+  static const String profileRequestStatusIcon =
+      'assets/images/svgs/profile/ic_request_status.svg';
+  static const String profileNewsIcon =
+      'assets/images/svgs/profile/ic_news.svg';
+  static const String profileLogoutIcon =
+      'assets/images/svgs/profile/ic_logout.svg';
+  static const String profilePasscodeIcon =
+      'assets/images/svgs/profile/ic_passcode.svg';
+  static const String profileHelpIcon =
+      'assets/images/svgs/profile/ic_help.svg';
+  static const String profileAboutIcon =
+      'assets/images/svgs/profile/ic_about.svg';
 }

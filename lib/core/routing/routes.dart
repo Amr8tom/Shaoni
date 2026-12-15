@@ -16,7 +16,6 @@ import 'package:shaoni/features/leaves/presentation/leave_request/create_leave_r
 import 'package:shaoni/features/profile/presentation/screens/profile_screen.dart';
 import 'package:shaoni/features/salaries/presentation/loan/create_loan_form.dart';
 import 'package:shaoni/features/salaries/presentation/salary_requests/create_salary_request_form.dart';
-import 'package:shaoni/features/services/presentation/screens/category_details_screen.dart';
 import 'package:shaoni/features/study&training/presentation/study/create_study_request_form.dart';
 import 'package:shaoni/features/study&training/presentation/training_request/create_training_request_form.dart';
 
@@ -75,16 +74,6 @@ class RouteGenerator {
       case DRoutesName.notificationsRoute:
         return PageTransition(
           child: const NotificationScreen(),
-          type: PageTransitionType.rightToLeft,
-          settings: settings,
-        );
-
-      /// show  category service details Screen
-      case DRoutesName.categoryDetailsRoute:
-        final args = settings.arguments as Map<String, dynamic>;
-        return PageTransition(
-          child: CategoryDetailsScreen(
-              title: args['title'], services: args['services'] ?? []),
           type: PageTransitionType.rightToLeft,
           settings: settings,
         );

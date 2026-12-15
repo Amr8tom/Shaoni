@@ -17,6 +17,7 @@ final class NavigationState extends Equatable {
       HomeScreen(),
       AllCategoriesScreen(),
       MyRequestsScreen(),
+      ApprovalsScreen(),
       ProfileScreen(),
     ],
   });

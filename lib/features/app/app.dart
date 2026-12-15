@@ -10,6 +10,7 @@ import '../../core/service_locator/service_locator.dart';
 import '../../core/theme/theme.dart';
 import '../../generated/l10n.dart';
 import '../language/presentation/controller/language_cubit.dart';
+import '../theme/presentation/controller/theme_cubit.dart';
 
 class ShaoniApp extends StatelessWidget {
   const ShaoniApp({super.key});
@@ -21,9 +22,13 @@ class ShaoniApp extends StatelessWidget {
         BlocProvider<LanguageCubit>(
           create: (context) => serviceLocator<LanguageCubit>(),
         ),
+
+        /// light / dark theme (applied on the main tabs)
+        BlocProvider<ThemeCubit>.value(value: serviceLocator<ThemeCubit>()),
       ],
       child: ScreenUtilInit(
-        designSize: const Size(430, 932),
+        /// Same frame size as the Figma designs (WML Mobile App 2026)
+        designSize: const Size(390, 844),
         minTextAdapt: true,
         splitScreenMode: true,
         builder: (context, child) {

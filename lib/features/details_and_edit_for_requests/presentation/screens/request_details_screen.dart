@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shaoni/common/widgets/appbar/appbar.dart';
+import 'package:shaoni/common/widgets/appbar/header_app_bar.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
 import 'package:shaoni/core/service_locator/service_locator.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/entities/current_status.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/presentation/controller/edit/edit_cubit.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/presentation/controller/my_requests_cubit.dart';
-import 'package:shaoni/features/details_and_edit_for_requests/presentation/widgets/edit_request_button.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/presentation/widgets/request_number_and_date_widget.dart';
 
 import '../../../../core/constants/colors.dart';
@@ -15,9 +14,9 @@ import '../../../../core/utils/helpers/date_converter.dart';
 import '../../../../generated/l10n.dart';
 import '../../domain/enums_and_extentions/request_enums.dart';
 import '../helpers/get_request_details_widget.dart';
-import '../widgets/accept_request_button.dart';
 import '../widgets/comment_writing_widget.dart';
 import '../widgets/request_stage_card.dart';
+import '../widgets/review_actions/request_review_actions.dart';
 import '../widgets/update_request_button.dart';
 
 class RequestDetailsScreen extends StatelessWidget {
@@ -87,9 +86,12 @@ class RequestDetailsScreen extends StatelessWidget {
         ),
       ],
       child: Scaffold(
-        appBar: DAppBar(
-          showBackArrow: true,
-          title: S.current.requestDetails,
+        /// New header with the back button (like the design)
+        appBar: DHeaderAppBar(
+          title: S.current.requestDetailsTitle,
+          subtitle: S.current.requestDetailsSubtitle,
+          showBackButton: true,
+          showNotificationDot: true,
         ),
         backgroundColor: ColorRes.grey6,
         body: BlocBuilder<MyRequestsCubit, MyRequestsState>(
@@ -137,11 +139,7 @@ class RequestDetailsScreen extends StatelessWidget {
 
                   /// reviewer (manager or kafeel): accept/reject + edit
                   if (canReview) ...[
-                    AcceptRejecttButton(
-                      requestID: requestID,
-                    ),
-                    const Sizer(height: 12),
-                    EditRequestButton(
+                    RequestReviewActions(
                       requestID: requestID,
                       serviceCode: serviceCode,
                     ),

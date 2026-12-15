@@ -104,8 +104,7 @@ class _LanguagePickerSheet extends StatelessWidget {
   }
 
   /// Persists the choice through [LanguageCubit] and reboots the navigation
-  /// stack so the whole UI picks up the new locale (same pattern used by
-  /// `CustomSideMenu`'s dropdown).
+  /// stack so the whole UI picks up the new locale.
   void _selectLanguage(BuildContext context, String code) {
     final cubit = context.read<LanguageCubit>();
     if (cubit.currentLanguage.languageCode == code) {

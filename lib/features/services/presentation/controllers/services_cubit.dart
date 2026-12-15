@@ -1,9 +1,11 @@
 import 'package:equatable/equatable.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/core/constants/service_codes.dart';
 import 'package:shaoni/core/utils/enums/general_status.dart';
 import '../../../../core/utils/usecases/base_usecase.dart';
 import '../../domain/entity/service.dart';
+import '../../domain/entity/services_category.dart';
 import '../../domain/entity/services_names.dart';
 import '../../domain/use_cases/get_all_permission_services_use_case.dart';
 
@@ -14,6 +16,28 @@ class ServicesCubit extends Cubit<ServicesState> {
 
   ServicesCubit(this._getAllServicesUseCase) : super(const ServicesState()) {
     getAllServices();
+  }
+
+  /// Search field controller
+  final TextEditingController searchController = TextEditingController();
+
+  /// Select a category chip
+  void selectCategory(ServicesCategory category) =>
+      emit(state.copyWith(selectedCategory: category));
+
+  /// Filter services by the typed text (local, no API call)
+  void search(String text) => emit(state.copyWith(searchText: text));
+
+  /// Clear the search field
+  void clearSearch() {
+    searchController.clear();
+    emit(state.copyWith(searchText: ''));
+  }
+
+  @override
+  Future<void> close() {
+    searchController.dispose();
+    return super.close();
   }
 
   /// get all services
@@ -65,12 +89,11 @@ class ServicesCubit extends Cubit<ServicesState> {
 
     if (isClosed) return;
     emit(state.copyWith(
-      hrServices: hrServices,
-      studyServices: studyServices,
-      purchasesServices: purchasesServices,
-      salariesServices: salariesServices,
-      reservationsServices: reservationsServices,
-      leavesServices: leavesServices
-    ));
+        hrServices: hrServices,
+        studyServices: studyServices,
+        purchasesServices: purchasesServices,
+        salariesServices: salariesServices,
+        reservationsServices: reservationsServices,
+        leavesServices: leavesServices));
   }
 }

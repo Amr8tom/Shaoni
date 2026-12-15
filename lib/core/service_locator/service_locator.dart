@@ -2,7 +2,6 @@ import 'package:data_connection_checker_tv/data_connection_checker.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shaoni/core/service_locator/booking_management_service_locator.dart';
 import 'package:shaoni/core/service_locator/my_requests_service_locator.dart';
-import 'package:shaoni/core/service_locator/profile_service_locator.dart';
 import 'package:shaoni/core/service_locator/request_service_locator.dart';
 import 'package:shaoni/core/service_locator/leaves_service_locator.dart';
 import 'package:shaoni/core/service_locator/services_service_locator.dart';
@@ -15,6 +14,8 @@ import '../local_storage/local_storage.dart';
 import '../local_storage/session_storage/session_storage.dart';
 import '../local_storage/session_storage/session_storage_impl.dart';
 import '../local_storage/shared_preferences_local_storage.dart';
+import 'approvals_service_locator.dart';
+import 'theme_service_locator.dart';
 import 'auth_service_locator.dart';
 import 'delete_account_service_locator.dart';
 import 'home_service_locator.dart';
@@ -58,8 +59,8 @@ class DI {
     /// language
     await LanguageServiceLocator.execute(serviceLocator: serviceLocator);
 
-    /// profile
-    await ProfileServiceLocator.execute(serviceLocator: serviceLocator);
+    /// light / dark theme
+    await ThemeServiceLocator.execute(serviceLocator: serviceLocator);
 
     /// My-requests
     await MyRequestsServiceLocator.execute(serviceLocator: serviceLocator);
@@ -88,5 +89,8 @@ class DI {
 
     /// notifications
     await NotificationServiceLocator.execute(serviceLocator: serviceLocator);
+
+    /// approvals
+    await ApprovalsServiceLocator.execute(serviceLocator: serviceLocator);
   }
 }

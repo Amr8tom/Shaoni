@@ -32,6 +32,7 @@ class AppSizes {
   static final double fontSizeLg = 24.sp;
   static final double fontSizeXLg = 28.sp;
   static final double fontSizeXXLg = 36.sp;
+  static final double fontSizeTiny = 8.sp;
 
   /// Button sized
   static final double buttonRadius = 12.r;
@@ -54,6 +55,45 @@ class AppSizes {
   static final double borderRadiusXXLg = 28.r;
   static final double borderRadiusSmall = 8.0.r;
   static final double borderRadiusLarge = 20.0.r;
+
+  /// Home (new design) radii
+  static final double borderRadiusIcon = 10.r;
+  static final double borderRadiusTile = 16.r;
+  static final double borderRadiusCard = 18.r;
+
+  /// Home (new design) sizes
+  static final double screenPadding = 20.w;
+  static final double homeAvatarSize = 50.w;
+  static final double homeIconTileSize = 40.w;
+  static final double quickServiceTileSize = 52.w;
+  static final double leaveCardHeight = 200.h;
+  static final double leaveRingSize = 62.w;
+
+  /// Services (new design) sizes
+  static final double chipHeight = 40.h;
+  static final double searchFieldHeight = 50.h;
+  static final double serviceIconTileSize = 36.w;
+
+  /// Navigation bar + approvals (new design) sizes
+  static final double navBarHeight = 73.h;
+  static final double navActivePillWidth = 44.w;
+  static final double navActivePillHeight = 26.h;
+  static final double approvalAvatarSize = 50.w;
+  static final double approvalConflictHeight = 34.h;
+  static final double emptyStateIconSize = 66.w;
+  static final double appBarBadgeSize = 30.w;
+  static final double profileAvatarSize = 60.w;
+  static final double settingsSwitchWidth = 42.w;
+  static final double settingsSwitchHeight = 20.h;
+  static final double settingsPillHeight = 40.h;
+  static final double langSegmentWidth = 51.w;
+  static final double langSegmentHeight = 30.h;
+  static final double splashLogoWidth = 298.w;
+  static final double splashDividerWidth = 40.w;
+  static final double splashDividerHeight = 3.h;
+  static final double splashButtonHeight = 57.h;
+  static final double appBarBackButtonSize = 40.w;
+  static final double actionButtonHeight = 44.h;
 
   /// Product item dimensions
   static final double productImageSize = 120.sp;

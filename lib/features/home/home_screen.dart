@@ -1,68 +1,54 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shaoni/core/extensions/theme_extension.dart';
 
 import '../../common/widgets/sized_boxes/sizer.dart';
 import '../../core/constants/app_sizes.dart';
-import 'presentation/controller/home_cubit.dart';
-import 'presentation/widgets/leave_and_request_stats/leave_stats_section.dart';
-import 'presentation/widgets/leave_and_request_stats/request_stats_section.dart';
+import 'presentation/widgets/attention_requests/attention_requests_section.dart';
+import 'presentation/widgets/greeting/home_greeting.dart';
+import 'presentation/widgets/latest_requests/latest_requests_section.dart';
+import 'presentation/widgets/leave_balance/leave_balance_card.dart';
+import 'presentation/widgets/quick_services/quick_services_section.dart';
 
+/// Home tab. The header (title, subtitle, bell) is the `DHeaderAppBar`
+/// set by the navigation screen.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.padding,
-        vertical: AppSizes.padding,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          /// localized strings come from a single place.
-          // AnnouncementCard.attendance(),
+    return ColoredBox(
+      color: context.colors.background,
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        padding: EdgeInsets.symmetric(horizontal: AppSizes.screenPadding),
+        child: const Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Sizer(height: 24),
 
-          // /  Attendance statistics (4 cards in a 2×2 grid)
-          // const AttendanceStatsSection(),
+            /// Greeting + dates + photo
+            HomeGreeting(),
+            Sizer(height: 21),
 
-          BlocBuilder<HomeCubit, HomeState>(
-            buildWhen: (previous, current) =>
-                previous.annualLeaveBalance != current.annualLeaveBalance,
-            builder: (context, state) {
-              final balance = state.annualLeaveBalance;
-              if (balance == null) return const LeaveStatsSection();
-              return LeaveStatsSection(
-                totalAnnualLeaves: balance.totalDays ?? 0,
-                remainingLeaves: balance.remainingDays ?? 0,
-                takenLeaves: balance.usedDays ?? 0,
-              );
-            },
-          ),
+            /// Annual leave balance
+            LeaveBalanceCard(),
+            Sizer(height: 28),
 
-          const Sizer(height: 24),
+            /// Quick services
+            QuickServicesSection(),
+            Sizer(height: 24),
 
-          BlocBuilder<HomeCubit, HomeState>(
-            buildWhen: (previous, current) =>
-                previous.requestChartData != current.requestChartData,
-            builder: (context, state) {
-              final chart = state.requestChartData;
-              if (chart == null) return const RequestStatsSection();
-              return RequestStatsSection(
-                totalRequests: chart.totalRequests,
-                approvedCount: chart.approvedCount,
-                rejectedCount: chart.rejectedCount,
-                pendingCount: chart.processingCount,
-              );
-            },
-          ),
+            /// Needs your attention
+            AttentionRequestsSection(),
+            Sizer(height: 28),
 
-          /// make Size
-          const Sizer(height: 24),
+            /// Latest requests
+            LatestRequestsSection(),
 
-          const Sizer(height: 100),
-        ],
+            /// Room for the floating navigation bar
+            Sizer(height: 120),
+          ],
+        ),
       ),
     );
   }

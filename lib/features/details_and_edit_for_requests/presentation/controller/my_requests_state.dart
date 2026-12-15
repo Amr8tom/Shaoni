@@ -1,5 +1,11 @@
 part of 'my_requests_cubit.dart';
 
+/// Which list the my requests tab shows (manager / kafeel get the extra ones)
+enum RequestsSource { mine, submitted, kafeel }
+
+/// Status tabs of the my requests tab
+enum RequestsStatusTab { all, active, completed, drafts }
+
 final class MyRequestsState extends Equatable {
   final MyRequestsStatus status;
   final RequestWithStage? requestDetails;
@@ -18,7 +24,17 @@ final class MyRequestsState extends Equatable {
   /// request's service, used to label the stage stepper like the website.
   final List<Status>? serviceStatuses;
 
+  /// My requests tab (new design)
+  final RequestsSource source;
+  final RequestsStatusTab statusTab;
+  final String searchText;
+  final bool isSearchOpen;
+
   const MyRequestsState({
+    this.source = RequestsSource.mine,
+    this.statusTab = RequestsStatusTab.all,
+    this.searchText = '',
+    this.isSearchOpen = false,
     this.status = MyRequestsStatus.initialized,
     this.itemsUser = const [],
     this.itemsManager = const [],
@@ -42,8 +58,16 @@ final class MyRequestsState extends Equatable {
     RequestWithStage? requestDetails,
     String? selectedServiceCode,
     List<Status>? serviceStatuses,
+    RequestsSource? source,
+    RequestsStatusTab? statusTab,
+    String? searchText,
+    bool? isSearchOpen,
   }) {
     return MyRequestsState(
+      source: source ?? this.source,
+      statusTab: statusTab ?? this.statusTab,
+      searchText: searchText ?? this.searchText,
+      isSearchOpen: isSearchOpen ?? this.isSearchOpen,
       status: status ?? this.status,
       userRequests: userRequests ?? this.userRequests,
       managerRequests: managerRequests ?? this.managerRequests,
@@ -79,8 +103,53 @@ final class MyRequestsState extends Equatable {
         .toList();
   }
 
+  /// Requests of the selected source (service filter applied)
+  List<RequestWithStage> get sourceItems {
+    final items = switch (source) {
+      RequestsSource.mine => filteredItemsUser,
+      RequestsSource.submitted => filteredItemsManager,
+      RequestsSource.kafeel => filteredItemsKafeel,
+    };
+    return items.where((item) => item.request?.requestNumber != null).toList();
+  }
+
+  /// Rows shown: source + status tab + search
+  List<RequestWithStage> get visibleItems {
+    final query = searchText.trim().toLowerCase();
+    return sourceItems.where((item) {
+      if (!_matchesTab(item)) return false;
+      if (query.isEmpty) return true;
+      return [
+        item.request?.requestNumber,
+        item.service?.nameAr,
+        item.service?.nameEn,
+      ].any((text) => (text ?? '').toLowerCase().contains(query));
+    }).toList();
+  }
+
+  /// Count in the drafts tab badge
+  int get draftsCount => sourceItems
+      .where((item) =>
+          RequestStatusGroup.of(item.currentStatus) ==
+          RequestStatusGroup.drafts)
+      .length;
+
+  bool _matchesTab(RequestWithStage item) {
+    final group = RequestStatusGroup.of(item.currentStatus);
+    return switch (statusTab) {
+      RequestsStatusTab.all => true,
+      RequestsStatusTab.active => group == RequestStatusGroup.active,
+      RequestsStatusTab.completed => group == RequestStatusGroup.completed,
+      RequestsStatusTab.drafts => group == RequestStatusGroup.drafts,
+    };
+  }
+
   @override
   List<Object?> get props => [
+        source,
+        statusTab,
+        searchText,
+        isSearchOpen,
         status,
         userRequests,
         managerRequests,

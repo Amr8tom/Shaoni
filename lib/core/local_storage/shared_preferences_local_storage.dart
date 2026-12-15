@@ -13,7 +13,7 @@ class SharedPreferencesLocalStorage implements LocalStorage {
 
   @override
   String get cachedLanguage =>
-      sharedPreferences.getString(_cachedLanguageKey) ?? 'en';
+      sharedPreferences.getString(_cachedLanguageKey) ?? 'ar';
 
   @override
   bool get isDarkMode => sharedPreferences.getBool(_isDarkModeKey) ?? false;

@@ -125,12 +125,32 @@ flutter:
     - assets/lotties/
     - assets/images/pngs/
     - assets/images/svgs/
+    - assets/images/svgs/home/
+    - assets/images/svgs/services/
+    - assets/images/svgs/nav/
+    - assets/images/svgs/approvals/
+    - assets/images/svgs/profile/
+    - assets/images/svgs/splash/
+    - assets/images/svgs/request_details/
+    - assets/images/pngs/splash/
     - assets/images/jpg/
     - assets/images/pngs/social_images/
     - assets/fonts/en/
     - assets/fonts/ar/
 
   fonts:
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: assets/fonts/ar/IBMPlexSansArabic-Light.ttf
+          weight: 300
+        - asset: assets/fonts/ar/IBMPlexSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/ar/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/ar/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/ar/IBMPlexSansArabic-Bold.ttf
+          weight: 700
     - family: Cairo
       fonts:
         - asset: assets/fonts/ar/Cairo-Light.ttf

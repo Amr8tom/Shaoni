@@ -20,6 +20,18 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
+  static String m0(count) => "بانتظار ${count} ي";
+
+  static String m1(count) => "بانتظار ${count} س";
+
+  static String m2(days, hours) => "${days}ي ${hours}س";
+
+  static String m3(hours) => "${hours}س";
+
+  static String m4(count) => "${count} طلبات";
+
+  static String m5(name, duration) => "لدى ${name} منذ ${duration}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "Application": MessageLookupByLibrary.simpleMessage("طلب"),
@@ -94,6 +106,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "appName": MessageLookupByLibrary.simpleMessage("تيا"),
     "appTitle": MessageLookupByLibrary.simpleMessage("عميل تيا"),
     "applicantName": MessageLookupByLibrary.simpleMessage("مقدم الطلب"),
+    "approvalsDone": MessageLookupByLibrary.simpleMessage("تم القرار"),
+    "approvalsEmptySubtitle": MessageLookupByLibrary.simpleMessage(
+      "ستظهر الطلبات الجديدة هنا",
+    ),
+    "approvalsEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "لا توجد طلبات",
+    ),
+    "approvalsPending": MessageLookupByLibrary.simpleMessage("بإنتظار القرار"),
+    "approvalsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "عرض كل الموافقات",
+    ),
+    "approvalsTitle": MessageLookupByLibrary.simpleMessage("الموافقات"),
+    "approvalsWaitingDays": m0,
+    "approvalsWaitingHours": m1,
     "approvedLabel": MessageLookupByLibrary.simpleMessage("معتمد"),
     "approvedRequest": MessageLookupByLibrary.simpleMessage("طلب معتمد"),
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
@@ -381,6 +407,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "   هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص",
     ),
     "duration": MessageLookupByLibrary.simpleMessage("المدة"),
+    "durationDaysHours": m2,
+    "durationHours": m3,
     "durationInHours": MessageLookupByLibrary.simpleMessage("المدة بالساعات"),
     "duringWorkHours": MessageLookupByLibrary.simpleMessage(
       "أثناء ساعات العمل: للخروج والعودة مرة أخرى (مثل موعد طبي سريع). قبل انتهاء الدوام: للمغادرة وعدم العودة (الخروج المبكر). المهام الخارجية: عند تكليف الموظف بمهمة عمل تتطلب تواجده في موقع آخر.",
@@ -589,9 +617,43 @@ class MessageLookup extends MessageLookupByLibrary {
       "امسك الجهاز بشكل مسطح",
     ),
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "homeAttendanceProof": MessageLookupByLibrary.simpleMessage("إثبات بصمة"),
+    "homeCarPermission": MessageLookupByLibrary.simpleMessage("تصريح مركبة"),
+    "homeEdit": MessageLookupByLibrary.simpleMessage("تعديل"),
+    "homeExitPermission": MessageLookupByLibrary.simpleMessage("إذن خروج"),
+    "homeGoodEvening": MessageLookupByLibrary.simpleMessage("مساء الخير ،"),
+    "homeGoodMorning": MessageLookupByLibrary.simpleMessage("صباح الخير ،"),
     "homeKeywords": MessageLookupByLibrary.simpleMessage(
       "الرئيسية,رئيسي,الصفحة الرئيسية,البداية,أول,اول,البدء,مرحبا,ترحيب,فهرس,نظرة عامة,ملخص,مدخل,بوابة,قاعدة,أساس,اساس,صفحة البداية,الواجهة,القائمة الرئيسية,اللوبي,المدخل,الاستقبال",
     ),
+    "homeLatestRequests": MessageLookupByLibrary.simpleMessage("أحدث الطلبات"),
+    "homeNeedsYourAttention": MessageLookupByLibrary.simpleMessage(
+      "بحاجة إلى انتباهك",
+    ),
+    "homeNoRequests": MessageLookupByLibrary.simpleMessage(
+      "لا توجد طلبات حالياً",
+    ),
+    "homeProductRequest": MessageLookupByLibrary.simpleMessage("طلب منتج جديد"),
+    "homeQuickServices": MessageLookupByLibrary.simpleMessage("خدمات سريعة"),
+    "homeSampleRequesterName": MessageLookupByLibrary.simpleMessage(
+      "Omar Al-Harbi",
+    ),
+    "homeSampleReturnedNumber": MessageLookupByLibrary.simpleMessage("EP-1042"),
+    "homeSampleReturnedTitle": MessageLookupByLibrary.simpleMessage(
+      "مُعاذ: إذن خروج",
+    ),
+    "homeSampleSubstituteSubtitle": MessageLookupByLibrary.simpleMessage(
+      "تغطية 13-14 نوفمبر",
+    ),
+    "homeSampleSubstituteTitle": MessageLookupByLibrary.simpleMessage(
+      "طلب بديل من عمر الحربي",
+    ),
+    "homeShowAll": MessageLookupByLibrary.simpleMessage("عرض الكل"),
+    "homeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "كل خدمات الموظف في جيبك",
+    ),
+    "homeTitle": MessageLookupByLibrary.simpleMessage("شئوني"),
+    "homeUsed": MessageLookupByLibrary.simpleMessage("المستخدم"),
     "hour": MessageLookupByLibrary.simpleMessage("ساعة"),
     "hours": MessageLookupByLibrary.simpleMessage("ساعات"),
     "hoursWorked": MessageLookupByLibrary.simpleMessage("ساعات العمل المقضية"),
@@ -921,6 +983,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "orderStatus": MessageLookupByLibrary.simpleMessage("حالة الطلب"),
     "orderType": MessageLookupByLibrary.simpleMessage("نوع الطلب"),
     "orders": MessageLookupByLibrary.simpleMessage("الطلبات"),
+    "ordersCount": m4,
+    "ordersEmptySubtitle": MessageLookupByLibrary.simpleMessage(
+      "ستظهر طلباتك هنا",
+    ),
+    "ordersEmptyTitle": MessageLookupByLibrary.simpleMessage("لا توجد طلبات"),
+    "ordersSearchHint": MessageLookupByLibrary.simpleMessage(
+      "ابحث برقم الطلب أو اسم الخدمة",
+    ),
+    "ordersSubtitle": MessageLookupByLibrary.simpleMessage("عرض كل الطلبات"),
+    "ordersTabActive": MessageLookupByLibrary.simpleMessage("النشطة"),
+    "ordersTabAll": MessageLookupByLibrary.simpleMessage("الكل"),
+    "ordersTabCompleted": MessageLookupByLibrary.simpleMessage("مكتملة"),
+    "ordersTabDrafts": MessageLookupByLibrary.simpleMessage("مسودات"),
+    "ordersTitle": MessageLookupByLibrary.simpleMessage("طلباتي"),
+    "ordersWithFor": m5,
+    "ordersYourRequests": MessageLookupByLibrary.simpleMessage("طلباتك"),
     "orederPlaced": MessageLookupByLibrary.simpleMessage("تم الطلب"),
     "orederPlacedBody": MessageLookupByLibrary.simpleMessage(
       "تم وضع الطلب وسوف نراجعه",
@@ -1040,6 +1118,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "productName": MessageLookupByLibrary.simpleMessage("اسم المنتج"),
     "productOrder": MessageLookupByLibrary.simpleMessage("طلب منتج"),
     "profile": MessageLookupByLibrary.simpleMessage("حسابي"),
+    "profileAbout": MessageLookupByLibrary.simpleMessage("حول شئوني"),
+    "profileAppVersion": MessageLookupByLibrary.simpleMessage("v1.0.0"),
+    "profileAppearance": MessageLookupByLibrary.simpleMessage("المظهر"),
+    "profileBiometric": MessageLookupByLibrary.simpleMessage("فتح البصمة"),
+    "profileBiometricSubtitle": MessageLookupByLibrary.simpleMessage(
+      "دخول سريع وآمن",
+    ),
+    "profileChangePasscode": MessageLookupByLibrary.simpleMessage(
+      "تغيير رمز الدخول",
+    ),
+    "profileHelpSupport": MessageLookupByLibrary.simpleMessage(
+      "المساعدة والدعم",
+    ),
     "profileInfo": MessageLookupByLibrary.simpleMessage("المـلف الشــخصي"),
     "profileInfoDes": MessageLookupByLibrary.simpleMessage(
       "قُـم بتــعديل المــلف الشــخصي لك",
@@ -1047,6 +1138,30 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileKeywords": MessageLookupByLibrary.simpleMessage(
       "حساب,ملف,إعدادات,اعدادات,شخصي,معلومات,تفاصيل,بيانات,مستخدم,أنا,انا,لي,خاص,تفضيلات,إعداد,اعداد,خيارات,تعديل,تحديث,تغيير,نفسي,هويتي,سيرة,اسم,صورة,رقم,ايميل,بريد,كلمة سر,باسورد,رمز,هاتف,جوال,موبايل",
     ),
+    "profileLangArabic": MessageLookupByLibrary.simpleMessage("عربي"),
+    "profileLangEnglish": MessageLookupByLibrary.simpleMessage("EN"),
+    "profileLanguage": MessageLookupByLibrary.simpleMessage("اللغة"),
+    "profileLanguageValue": MessageLookupByLibrary.simpleMessage("العربية"),
+    "profileLogout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
+    "profileNotifApprovals": MessageLookupByLibrary.simpleMessage("الموافقات"),
+    "profileNotifNews": MessageLookupByLibrary.simpleMessage(
+      "الاخبار والتحديثات",
+    ),
+    "profileNotifRequestStatus": MessageLookupByLibrary.simpleMessage(
+      "حالة الطلبات",
+    ),
+    "profileSectionAccount": MessageLookupByLibrary.simpleMessage("الحساب"),
+    "profileSectionNotifications": MessageLookupByLibrary.simpleMessage(
+      "الاشعارات",
+    ),
+    "profileSectionPreferences": MessageLookupByLibrary.simpleMessage(
+      "التفضيلات",
+    ),
+    "profileSubtitle": MessageLookupByLibrary.simpleMessage(
+      "عرض كل بيانات الحساب والاعدادات",
+    ),
+    "profileThemeDark": MessageLookupByLibrary.simpleMessage("داكن"),
+    "profileThemeLight": MessageLookupByLibrary.simpleMessage("فاتح"),
     "projectName": MessageLookupByLibrary.simpleMessage("اسم المشروع"),
     "projectType": MessageLookupByLibrary.simpleMessage("نوع المشروع"),
     "provide": MessageLookupByLibrary.simpleMessage("يقدم بواسطة:"),
@@ -1118,6 +1233,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "requestData": MessageLookupByLibrary.simpleMessage("بيانات الطلب"),
     "requestDate": MessageLookupByLibrary.simpleMessage("تاريخ الطلب"),
     "requestDetails": MessageLookupByLibrary.simpleMessage("بيانات الطلب"),
+    "requestDetailsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "عرض كل مراحل تفاصيل الطلب",
+    ),
+    "requestDetailsTitle": MessageLookupByLibrary.simpleMessage("تفاصيل الطلب"),
+    "requestEdit": MessageLookupByLibrary.simpleMessage("تعديل"),
     "requestJustification": MessageLookupByLibrary.simpleMessage(
       "مبررات الطلب",
     ),
@@ -1167,6 +1287,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
     "returnOrder": MessageLookupByLibrary.simpleMessage(
       "إرجاع الطلب....يمكنك إرجاع صنف خلال 3 أيام بعد استلامه",
+    ),
+    "reviewApprove": MessageLookupByLibrary.simpleMessage("موافقة"),
+    "reviewReject": MessageLookupByLibrary.simpleMessage("رفض"),
+    "reviewReturnForEdit": MessageLookupByLibrary.simpleMessage(
+      "ارجاع للتعديل",
     ),
     "reviews": MessageLookupByLibrary.simpleMessage("التقيمات"),
     "rotate": MessageLookupByLibrary.simpleMessage("تدوير الجهاز"),
@@ -1354,7 +1479,19 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "serOffice": MessageLookupByLibrary.simpleMessage("مكتب خدمات"),
     "service": MessageLookupByLibrary.simpleMessage("مكتب خدمات:  165"),
+    "serviceCardDuration": MessageLookupByLibrary.simpleMessage("~ يوم واحد"),
+    "serviceCardSubtitle": MessageLookupByLibrary.simpleMessage(
+      "خدمة الموظفين عبر شئوني",
+    ),
     "services": MessageLookupByLibrary.simpleMessage("الخدمات"),
+    "servicesAll": MessageLookupByLibrary.simpleMessage("الكل"),
+    "servicesCount": MessageLookupByLibrary.simpleMessage("خدمة"),
+    "servicesNoResults": MessageLookupByLibrary.simpleMessage(
+      "لا توجد خدمات مطابقة",
+    ),
+    "servicesSearchHint": MessageLookupByLibrary.simpleMessage("ابحث عن خدمة"),
+    "servicesSubtitle": MessageLookupByLibrary.simpleMessage("عرض كل الخدمات"),
+    "servicesTitle": MessageLookupByLibrary.simpleMessage("الخدمات"),
     "settings": MessageLookupByLibrary.simpleMessage("الاعدادات"),
     "shipping": MessageLookupByLibrary.simpleMessage("الشحن"),
     "shippingBody": MessageLookupByLibrary.simpleMessage(
@@ -1375,11 +1512,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "souhoola": MessageLookupByLibrary.simpleMessage("سهولة"),
     "speakToUs": MessageLookupByLibrary.simpleMessage("تحدث إلينا"),
+    "splashFooter": MessageLookupByLibrary.simpleMessage("خدمات الموظفين"),
     "splashScreenText": MessageLookupByLibrary.simpleMessage(
       "مرحبا بك في متجر سمنتك، متجرك الشامل لجميع منتجات الأسمنت بأسعار منخفضة وجودة عالية",
     ),
+    "splashStart": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
     "splashSubtitle": MessageLookupByLibrary.simpleMessage(
       "شركة مطوفي حجاج تركيا و حجاج أوروبا وأمريكا واستراليا",
+    ),
+    "splashTagline": MessageLookupByLibrary.simpleMessage(
+      "كل خدمات الموظف في جيبك",
     ),
     "splashTitle": MessageLookupByLibrary.simpleMessage(
       "شركــة مطوفي حجاج تركيا و حجاج أوروبا وأمريكا واستراليا",

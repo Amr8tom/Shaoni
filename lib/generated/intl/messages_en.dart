@@ -20,6 +20,18 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
+  static String m0(count) => "Waiting ${count}d";
+
+  static String m1(count) => "Waiting ${count}h";
+
+  static String m2(days, hours) => "${days}d ${hours}h";
+
+  static String m3(hours) => "${hours}h";
+
+  static String m4(count) => "${count} requests";
+
+  static String m5(name, duration) => "With ${name} for ${duration}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "Application": MessageLookupByLibrary.simpleMessage("Application"),
@@ -98,6 +110,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "appName": MessageLookupByLibrary.simpleMessage("teaa"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Teaa Client"),
     "applicantName": MessageLookupByLibrary.simpleMessage("Applicant"),
+    "approvalsDone": MessageLookupByLibrary.simpleMessage("Decided"),
+    "approvalsEmptySubtitle": MessageLookupByLibrary.simpleMessage(
+      "New requests will appear here",
+    ),
+    "approvalsEmptyTitle": MessageLookupByLibrary.simpleMessage("No requests"),
+    "approvalsPending": MessageLookupByLibrary.simpleMessage(
+      "Awaiting decision",
+    ),
+    "approvalsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "View all approvals",
+    ),
+    "approvalsTitle": MessageLookupByLibrary.simpleMessage("Approvals"),
+    "approvalsWaitingDays": m0,
+    "approvalsWaitingHours": m1,
     "approvedLabel": MessageLookupByLibrary.simpleMessage("Approved"),
     "approvedRequest": MessageLookupByLibrary.simpleMessage("Approved Request"),
     "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
@@ -411,6 +437,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "   Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu",
     ),
     "duration": MessageLookupByLibrary.simpleMessage("Duration"),
+    "durationDaysHours": m2,
+    "durationHours": m3,
     "durationInHours": MessageLookupByLibrary.simpleMessage("Duration (Hours)"),
     "duringWorkHours": MessageLookupByLibrary.simpleMessage(
       "During working hours: leaving and returning on the same day (quick medical appointment).",
@@ -637,9 +665,45 @@ class MessageLookup extends MessageLookupByLibrary {
       "Hold your device flat",
     ),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "homeAttendanceProof": MessageLookupByLibrary.simpleMessage("Attendance"),
+    "homeCarPermission": MessageLookupByLibrary.simpleMessage("Car permission"),
+    "homeEdit": MessageLookupByLibrary.simpleMessage("Edit"),
+    "homeExitPermission": MessageLookupByLibrary.simpleMessage(
+      "Exit permission",
+    ),
+    "homeGoodEvening": MessageLookupByLibrary.simpleMessage("Good evening,"),
+    "homeGoodMorning": MessageLookupByLibrary.simpleMessage("Good morning,"),
     "homeKeywords": MessageLookupByLibrary.simpleMessage(
       "home,main,dashboard,start,beginning,initial,first,welcome,homepage,index,overview,summary,lobby,entrance,base,root",
     ),
+    "homeLatestRequests": MessageLookupByLibrary.simpleMessage(
+      "Latest requests",
+    ),
+    "homeNeedsYourAttention": MessageLookupByLibrary.simpleMessage(
+      "Needs your attention",
+    ),
+    "homeNoRequests": MessageLookupByLibrary.simpleMessage("No requests yet"),
+    "homeProductRequest": MessageLookupByLibrary.simpleMessage("New product"),
+    "homeQuickServices": MessageLookupByLibrary.simpleMessage("Quick services"),
+    "homeSampleRequesterName": MessageLookupByLibrary.simpleMessage(
+      "Omar Al-Harbi",
+    ),
+    "homeSampleReturnedNumber": MessageLookupByLibrary.simpleMessage("EP-1042"),
+    "homeSampleReturnedTitle": MessageLookupByLibrary.simpleMessage(
+      "Muath: Exit permission",
+    ),
+    "homeSampleSubstituteSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Coverage Nov 13-14",
+    ),
+    "homeSampleSubstituteTitle": MessageLookupByLibrary.simpleMessage(
+      "Substitute request from Omar Al-Harbi",
+    ),
+    "homeShowAll": MessageLookupByLibrary.simpleMessage("Show all"),
+    "homeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "All employee services in your pocket",
+    ),
+    "homeTitle": MessageLookupByLibrary.simpleMessage("Shaoni"),
+    "homeUsed": MessageLookupByLibrary.simpleMessage("Used"),
     "hour": MessageLookupByLibrary.simpleMessage("hour"),
     "hours": MessageLookupByLibrary.simpleMessage("Hours"),
     "hoursWorked": MessageLookupByLibrary.simpleMessage("Hours Worked"),
@@ -979,6 +1043,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "orderStatus": MessageLookupByLibrary.simpleMessage("Order Status"),
     "orderType": MessageLookupByLibrary.simpleMessage("Order Type"),
     "orders": MessageLookupByLibrary.simpleMessage("Orders"),
+    "ordersCount": m4,
+    "ordersEmptySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Your requests will appear here",
+    ),
+    "ordersEmptyTitle": MessageLookupByLibrary.simpleMessage("No requests"),
+    "ordersSearchHint": MessageLookupByLibrary.simpleMessage(
+      "Search by request number or service",
+    ),
+    "ordersSubtitle": MessageLookupByLibrary.simpleMessage("View all requests"),
+    "ordersTabActive": MessageLookupByLibrary.simpleMessage("Active"),
+    "ordersTabAll": MessageLookupByLibrary.simpleMessage("All"),
+    "ordersTabCompleted": MessageLookupByLibrary.simpleMessage("Completed"),
+    "ordersTabDrafts": MessageLookupByLibrary.simpleMessage("Drafts"),
+    "ordersTitle": MessageLookupByLibrary.simpleMessage("My requests"),
+    "ordersWithFor": m5,
+    "ordersYourRequests": MessageLookupByLibrary.simpleMessage("Your requests"),
     "orederPlaced": MessageLookupByLibrary.simpleMessage("Oreder Placed"),
     "orederPlacedBody": MessageLookupByLibrary.simpleMessage(
       "Oreder Placed and we review it ",
@@ -1108,6 +1188,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "productName": MessageLookupByLibrary.simpleMessage("Product Name"),
     "productOrder": MessageLookupByLibrary.simpleMessage("Product Order"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+    "profileAbout": MessageLookupByLibrary.simpleMessage("About Shaoni"),
+    "profileAppVersion": MessageLookupByLibrary.simpleMessage("v1.0.0"),
+    "profileAppearance": MessageLookupByLibrary.simpleMessage("Appearance"),
+    "profileBiometric": MessageLookupByLibrary.simpleMessage(
+      "Fingerprint unlock",
+    ),
+    "profileBiometricSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Fast and secure sign in",
+    ),
+    "profileChangePasscode": MessageLookupByLibrary.simpleMessage(
+      "Change passcode",
+    ),
+    "profileHelpSupport": MessageLookupByLibrary.simpleMessage(
+      "Help and support",
+    ),
     "profileInfo": MessageLookupByLibrary.simpleMessage("Profile Info"),
     "profileInfoDes": MessageLookupByLibrary.simpleMessage(
       "Make Changes to your profile Info",
@@ -1115,6 +1210,30 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileKeywords": MessageLookupByLibrary.simpleMessage(
       "profile,account,settings,personal,info,information,details,data,user,me,my,preferences,configuration,options,edit,update,change,modify,myself,identity,credentials,biography",
     ),
+    "profileLangArabic": MessageLookupByLibrary.simpleMessage("عربي"),
+    "profileLangEnglish": MessageLookupByLibrary.simpleMessage("EN"),
+    "profileLanguage": MessageLookupByLibrary.simpleMessage("Language"),
+    "profileLanguageValue": MessageLookupByLibrary.simpleMessage("English"),
+    "profileLogout": MessageLookupByLibrary.simpleMessage("Log out"),
+    "profileNotifApprovals": MessageLookupByLibrary.simpleMessage("Approvals"),
+    "profileNotifNews": MessageLookupByLibrary.simpleMessage(
+      "News and updates",
+    ),
+    "profileNotifRequestStatus": MessageLookupByLibrary.simpleMessage(
+      "Request status",
+    ),
+    "profileSectionAccount": MessageLookupByLibrary.simpleMessage("Account"),
+    "profileSectionNotifications": MessageLookupByLibrary.simpleMessage(
+      "Notifications",
+    ),
+    "profileSectionPreferences": MessageLookupByLibrary.simpleMessage(
+      "Preferences",
+    ),
+    "profileSubtitle": MessageLookupByLibrary.simpleMessage(
+      "View your account details and settings",
+    ),
+    "profileThemeDark": MessageLookupByLibrary.simpleMessage("Dark"),
+    "profileThemeLight": MessageLookupByLibrary.simpleMessage("Light"),
     "projectName": MessageLookupByLibrary.simpleMessage("Project Name"),
     "projectType": MessageLookupByLibrary.simpleMessage("Project Type"),
     "provide": MessageLookupByLibrary.simpleMessage("ProvideBy:"),
@@ -1191,6 +1310,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "requestData": MessageLookupByLibrary.simpleMessage("Request Data"),
     "requestDate": MessageLookupByLibrary.simpleMessage("Request Date"),
     "requestDetails": MessageLookupByLibrary.simpleMessage("Request Details"),
+    "requestDetailsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "View all the request stages",
+    ),
+    "requestDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "Request details",
+    ),
+    "requestEdit": MessageLookupByLibrary.simpleMessage("Edit"),
     "requestJustification": MessageLookupByLibrary.simpleMessage(
       "Request Justification",
     ),
@@ -1240,6 +1366,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
     "returnOrder": MessageLookupByLibrary.simpleMessage(
       "Return Order....You can return an item within 3 days after receiving it",
+    ),
+    "reviewApprove": MessageLookupByLibrary.simpleMessage("Approve"),
+    "reviewReject": MessageLookupByLibrary.simpleMessage("Reject"),
+    "reviewReturnForEdit": MessageLookupByLibrary.simpleMessage(
+      "Return for edit",
     ),
     "reviews": MessageLookupByLibrary.simpleMessage("Reviews"),
     "rotate": MessageLookupByLibrary.simpleMessage("Rotate Device"),
@@ -1445,7 +1576,23 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "serOffice": MessageLookupByLibrary.simpleMessage("Service Office"),
     "service": MessageLookupByLibrary.simpleMessage("Service Office:  165"),
+    "serviceCardDuration": MessageLookupByLibrary.simpleMessage("~ 1 day"),
+    "serviceCardSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Employee service via Shaoni",
+    ),
     "services": MessageLookupByLibrary.simpleMessage("services"),
+    "servicesAll": MessageLookupByLibrary.simpleMessage("All"),
+    "servicesCount": MessageLookupByLibrary.simpleMessage("services"),
+    "servicesNoResults": MessageLookupByLibrary.simpleMessage(
+      "No matching services",
+    ),
+    "servicesSearchHint": MessageLookupByLibrary.simpleMessage(
+      "Search for a service",
+    ),
+    "servicesSubtitle": MessageLookupByLibrary.simpleMessage(
+      "View all services",
+    ),
+    "servicesTitle": MessageLookupByLibrary.simpleMessage("Services"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "shipping": MessageLookupByLibrary.simpleMessage("shipping"),
     "shippingBody": MessageLookupByLibrary.simpleMessage(
@@ -1468,11 +1615,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "speakToUs": MessageLookupByLibrary.simpleMessage(
       "you can speak to a specialist",
     ),
+    "splashFooter": MessageLookupByLibrary.simpleMessage("Employee services"),
     "splashScreenText": MessageLookupByLibrary.simpleMessage(
       "Welcome to CementTech Store,your one-stop shop for all cement products with low price and high quality",
     ),
+    "splashStart": MessageLookupByLibrary.simpleMessage("Start now"),
     "splashSubtitle": MessageLookupByLibrary.simpleMessage(
       "Motawifs of Turkey Pilgrims and Pilgrims of Europe, America and Australia Company",
+    ),
+    "splashTagline": MessageLookupByLibrary.simpleMessage(
+      "All employee services in your pocket",
     ),
     "splashTitle": MessageLookupByLibrary.simpleMessage(
       "شركــة مطوفي حجاج تركيا و حجاج أوروبا وأمريكا واستراليا",

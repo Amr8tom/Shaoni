@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../constants/colors.dart';
+import '../theme.dart';
 
 class DTextTheme {
   DTextTheme._();
@@ -13,60 +14,60 @@ class DTextTheme {
         fontWeight: FontWeight.bold,
         color: ColorRes.black,
         // height: 1.2,
-        fontFamily: 'Cairo'),
+        fontFamily: DAppTheme.fontFamily),
     headlineMedium: TextStyle(
         fontSize: 22.sp,
         fontWeight: FontWeight.bold,
         color: ColorRes.black,
         // height: 1.2,
-        fontFamily: 'Cairo'),
+        fontFamily: DAppTheme.fontFamily),
     headlineSmall: TextStyle().copyWith(
         fontSize: 18.sp,
         fontWeight: FontWeight.w600,
         color: ColorRes.black,
         // height: 1.2,
-        fontFamily: 'Cairo'),
+        fontFamily: DAppTheme.fontFamily),
     titleLarge: TextStyle().copyWith(
-      fontFamily: 'Cairo',
+      fontFamily: DAppTheme.fontFamily,
       fontSize: 28.sp,
       fontWeight: FontWeight.w600,
       color: ColorRes.black,
     ),
     titleMedium: TextStyle().copyWith(
-        fontFamily: 'Cairo',
+        fontFamily: DAppTheme.fontFamily,
         fontSize: 24.sp,
         fontWeight: FontWeight.w500,
         color: ColorRes.black),
     titleSmall: TextStyle().copyWith(
-        fontFamily: 'Cairo',
+        fontFamily: DAppTheme.fontFamily,
         fontSize: 20.sp,
         fontWeight: FontWeight.w400,
         color: ColorRes.black),
     bodyLarge: TextStyle(overflow: TextOverflow.ellipsis).copyWith(
-        fontFamily: 'Cairo',
+        fontFamily: DAppTheme.fontFamily,
         fontSize: 16.sp,
         fontWeight: FontWeight.w500,
         // height: 1.5.h,
         color: ColorRes.black),
     bodyMedium: TextStyle(overflow: TextOverflow.ellipsis).copyWith(
-        fontFamily: 'Cairo',
+        fontFamily: DAppTheme.fontFamily,
         fontSize: 14.sp,
         fontWeight: FontWeight.normal,
         // height: 1.4.h,
         color: ColorRes.black),
     bodySmall: TextStyle().copyWith(
-        fontFamily: 'Cairo',
+        fontFamily: DAppTheme.fontFamily,
         fontSize: 12.sp,
         fontWeight: FontWeight.w500,
         // height: 1.3.h,
         color: ColorRes.black),
     labelLarge: TextStyle(
-        fontFamily: 'Cairo',
+        fontFamily: DAppTheme.fontFamily,
         fontSize: 44.sp,
         fontWeight: FontWeight.normal,
         color: ColorRes.black),
     labelMedium: TextStyle().copyWith(
-        fontFamily: 'Cairo',
+        fontFamily: DAppTheme.fontFamily,
         fontSize: 35.sp,
         fontWeight: FontWeight.normal,
         color: ColorRes.black),

@@ -24,26 +24,24 @@ class ServicesNames extends Equatable {
   static List<ServiceCode> salariesServiceKeys = [
     ServiceCode.salaryTransfer,
     ServiceCode.loan,
-
   ];
   static List<ServiceCode> reservationServiceKeys = [
     ServiceCode.visaRequest,
-        ServiceCode.employeeTicketBooking,
-
+    ServiceCode.employeeTicketBooking,
   ];
   static List<ServiceCode> leaveServiceKeys = [
-ServiceCode.leaveReplace,
+    ServiceCode.leaveReplace,
     ServiceCode.leave,
     ServiceCode.leaveInterruptionRequest,
   ];
 
   @override
   List<Object?> get props => [
-    hrServiceKeys,
-    studyServiceKeys,
-    productServiceKeys,
-    salariesServiceKeys,
-    reservationServiceKeys,
-    leaveServiceKeys,
-  ];
+        hrServiceKeys,
+        studyServiceKeys,
+        productServiceKeys,
+        salariesServiceKeys,
+        reservationServiceKeys,
+        leaveServiceKeys,
+      ];
 }

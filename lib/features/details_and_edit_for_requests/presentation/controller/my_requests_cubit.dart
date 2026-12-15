@@ -15,6 +15,7 @@ import 'package:shaoni/core/local_storage/session_storage/session_storage.dart';
 import '../../domain/entities/all_requests_with_stages.dart';
 import '../../domain/entities/request_with_stage.dart';
 import '../../domain/entities/status.dart';
+import '../helpers/request_status_group.dart';
 
 part 'my_requests_state.dart';
 
@@ -33,9 +34,7 @@ class MyRequestsCubit extends Cubit<MyRequestsState> {
   /// used by the requests screen (job title == 'manager').
   bool get isManagerUser =>
       _sessionStorage.jobTitle?.toLowerCase() == 'manager';
-  final ScrollController userScrollController = ScrollController();
-  final ScrollController managerScrollController = ScrollController();
-  final ScrollController kafeelScrollController = ScrollController();
+  final TextEditingController searchController = TextEditingController();
   int userPage = 1;
   int managerPage = 1;
   int kafeelPage = 1;
@@ -329,7 +328,82 @@ class MyRequestsCubit extends Cubit<MyRequestsState> {
       kafeelRequests: state.kafeelRequests,
       requestDetails: state.requestDetails,
       selectedServiceCode: null,
+      source: state.source,
+      statusTab: state.statusTab,
+      searchText: state.searchText,
+      isSearchOpen: state.isSearchOpen,
     ));
+  }
+
+  /// My requests / submitted (manager) / kafeel
+  void selectSource(RequestsSource source) =>
+      emit(state.copyWith(source: source));
+
+  /// All / active / completed / drafts
+  void selectStatusTab(RequestsStatusTab tab) =>
+      emit(state.copyWith(statusTab: tab));
+
+  /// Local search by request number or service name
+  void search(String text) => emit(state.copyWith(searchText: text));
+
+  void clearSearch() {
+    searchController.clear();
+    emit(state.copyWith(searchText: ''));
+  }
+
+  /// Search icon in the app bar: shows / hides the search field
+  void toggleSearch() {
+    if (state.isSearchOpen) searchController.clear();
+    emit(state.copyWith(isSearchOpen: !state.isSearchOpen, searchText: ''));
+  }
+
+  /// Next page of the selected source (when scrolled near the end)
+  void loadMore({required int employeeId, required int userId}) {
+    if (state.status.isPageLoading || state.status.isLoading) return;
+    switch (state.source) {
+      case RequestsSource.mine:
+        if ((state.userRequests?.totalPages ?? 0) > userPage - 1) {
+          getAllUserRequests(employeeId: employeeId, isFirestTime: false);
+        }
+      case RequestsSource.submitted:
+        if ((state.managerRequests?.totalPages ?? 0) > managerPage - 1) {
+          getAllManagerRequests(managerID: userId, isFirestTime: false);
+        }
+      case RequestsSource.kafeel:
+        if ((state.kafeelRequests?.totalPages ?? 0) > kafeelPage - 1) {
+          getAllKafeelRequests(userId: employeeId, isFirestTime: false);
+        }
+    }
+  }
+
+  /// Pull to refresh: reloads the selected source from the first page
+  Future<void> refreshSource({
+    required int employeeId,
+    required int userId,
+  }) async {
+    switch (state.source) {
+      case RequestsSource.mine:
+
+        /// a load is already running
+        if (_isUserDebouncing) return;
+        userPage = 1;
+        emit(state.copyWith(itemsUser: const []));
+        await getAllUserRequests(employeeId: employeeId);
+      case RequestsSource.submitted:
+
+        /// a load is already running
+        if (_isManagerDebouncing) return;
+        managerPage = 1;
+        emit(state.copyWith(itemsManager: const []));
+        await getAllManagerRequests(managerID: userId);
+      case RequestsSource.kafeel:
+
+        /// a load is already running
+        if (_isKafeelDebouncing) return;
+        kafeelPage = 1;
+        emit(state.copyWith(itemsKafeel: const []));
+        await getAllKafeelRequests(userId: employeeId);
+    }
   }
 
   /// Get unique service types from all loaded items (User, Manager, Kafeel)
@@ -359,9 +433,7 @@ class MyRequestsCubit extends Cubit<MyRequestsState> {
     _userDebounceTimer?.cancel();
     _managerDebounceTimer?.cancel();
     _kafeelDebounceTimer?.cancel();
-    userScrollController.dispose();
-    managerScrollController.dispose();
-    kafeelScrollController.dispose();
+    searchController.dispose();
     commentController.dispose();
     return super.close();
   }

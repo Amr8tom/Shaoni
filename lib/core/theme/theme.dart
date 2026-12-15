@@ -3,6 +3,7 @@ import '../constants/colors.dart';
 import 'custom_themes/appbar_theme.dart';
 import 'custom_themes/bottom_sheet_theme.dart';
 import 'custom_themes/checkbox_theme.dart';
+import 'custom_themes/colors_theme.dart';
 import 'custom_themes/chip_theme.dart';
 import 'custom_themes/elevated_button_theme.dart';
 import 'custom_themes/outlined_button_theme.dart';
@@ -13,9 +14,11 @@ import 'custom_themes/text_theme.dart';
 class DAppTheme {
   DAppTheme._();
 
-  static ThemeData lightTheme(BuildContext context) {
-    String fontFamily = 'Cairo';
+  /// App font (same as the Figma design). Cairo is still registered in
+  /// pubspec.yaml if we need to go back.
+  static const String fontFamily = 'IBMPlexSansArabic';
 
+  static ThemeData lightTheme(BuildContext context) {
     return ThemeData(
       useMaterial3: true,
       fontFamily: fontFamily,
@@ -33,19 +36,25 @@ class DAppTheme {
       elevatedButtonTheme: DElevatedButtonTheme.lightElevatedButtonTheme,
       outlinedButtonTheme: DOutlinedButtonTheme.lightOutlinedButtonTheme,
       inputDecorationTheme: DTextFormFieldTheme.lightInputDecorationTheme,
+      extensions: [DColorsTheme.light],
     );
   }
 
   static ThemeData darkTheme(BuildContext context) {
-    String fontFamily = 'Cairo';
     return ThemeData(
       useMaterial3: true,
       fontFamily: fontFamily,
       // cardTheme: DCardTheme.darkCardTheme,
       brightness: Brightness.dark,
-      primaryColor: ColorRes.black,
+      primaryColor: ColorRes.darkPrimary,
+      colorScheme: const ColorScheme.dark(
+        primary: ColorRes.darkPrimary,
+        surface: ColorRes.darkBackground,
+        onSurface: ColorRes.darkTextPrimary,
+      ),
       textTheme: DTextTheme.darkTextTheme,
-      scaffoldBackgroundColor: ColorRes.grey6,
+      scaffoldBackgroundColor: ColorRes.darkBackground,
+      dividerColor: ColorRes.darkBorder,
       appBarTheme: DAppBarTheme.darkAppBarTheme,
       textSelectionTheme: DTextSelectionTheme.darkTextSelection,
       checkboxTheme: DCheckBoxTheme.darkCheckboxTheme,
@@ -53,6 +62,7 @@ class DAppTheme {
       elevatedButtonTheme: DElevatedButtonTheme.darkElevatedButtonTheme,
       outlinedButtonTheme: DOutlinedButtonTheme.darkOutlinedButtonTheme,
       inputDecorationTheme: DTextFormFieldTheme.darkInputDecorationTheme,
+      extensions: const [DColorsTheme.dark],
     );
   }
 

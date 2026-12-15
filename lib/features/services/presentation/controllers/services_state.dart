@@ -10,6 +10,12 @@ final class ServicesState extends Equatable {
   final List<Service>? reservationsServices;
   final List<Service>? leavesServices;
 
+  /// Selected category chip
+  final ServicesCategory selectedCategory;
+
+  /// Text typed in the search field
+  final String searchText;
+
   const ServicesState({
     this.status = GeneralStatus.initialized,
     this.services,
@@ -19,7 +25,31 @@ final class ServicesState extends Equatable {
     this.leavesServices,
     this.salariesServices,
     this.reservationsServices,
+    this.selectedCategory = ServicesCategory.all,
+    this.searchText = '',
   });
+
+  /// Services of the selected category, filtered by the search text
+  List<Service> get filteredServices {
+    final list = switch (selectedCategory) {
+      ServicesCategory.all => services ?? [],
+      ServicesCategory.repositories => purchasesServices ?? [],
+      ServicesCategory.humanResources => hrServices ?? [],
+      ServicesCategory.salaries => salariesServices ?? [],
+      ServicesCategory.registration => reservationsServices ?? [],
+      ServicesCategory.study => studyServices ?? [],
+      ServicesCategory.leaves => leavesServices ?? [],
+    };
+
+    final query = searchText.trim().toLowerCase();
+    if (query.isEmpty) return list;
+
+    return list
+        .where((service) =>
+            (service.nameAr ?? '').toLowerCase().contains(query) ||
+            (service.nameEn ?? '').toLowerCase().contains(query))
+        .toList();
+  }
 
   /// copy with method
   ServicesState copyWith({
@@ -31,6 +61,8 @@ final class ServicesState extends Equatable {
     List<Service>? salariesServices,
     List<Service>? reservationsServices,
     List<Service>? leavesServices,
+    ServicesCategory? selectedCategory,
+    String? searchText,
   }) {
     return ServicesState(
       status: status ?? this.status,
@@ -41,6 +73,8 @@ final class ServicesState extends Equatable {
       salariesServices: salariesServices ?? this.salariesServices,
       reservationsServices: reservationsServices ?? this.reservationsServices,
       leavesServices: leavesServices ?? this.leavesServices,
+      selectedCategory: selectedCategory ?? this.selectedCategory,
+      searchText: searchText ?? this.searchText,
     );
   }
 
@@ -53,6 +87,8 @@ final class ServicesState extends Equatable {
         purchasesServices,
         salariesServices,
         reservationsServices,
-        leavesServices
+        leavesServices,
+        selectedCategory,
+        searchText,
       ];
 }

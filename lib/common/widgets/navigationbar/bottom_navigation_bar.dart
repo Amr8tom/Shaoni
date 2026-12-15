@@ -1,156 +1,86 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:shaoni/core/constants/app_sizes.dart';
-import 'package:shaoni/core/device/device_utility.dart';
 
+import '../../../core/constants/app_sizes.dart';
 import '../../../core/constants/asset_resources.dart';
 import '../../../core/constants/colors.dart';
+import '../../../core/extensions/theme_extension.dart';
+import '../../../features/approvals/presentation/controller/approvals_cubit.dart';
 import '../../../features/navigation/presentation/controllers/navigation_cubit.dart';
+import '../../../features/navigation/presentation/helpers/user_role.dart';
 import '../../../generated/l10n.dart';
+import 'nav_bar_item.dart';
+import 'nav_bar_item_data.dart';
 
+/// Floating white bottom bar with the 5 main tabs.
+/// The order must match [NavigationState.screens].
 class CustomBottomNavigationBar extends StatelessWidget {
   const CustomBottomNavigationBar({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = context.watch<NavigationCubit>();
+    final currentIndex = context.watch<NavigationCubit>().indx;
+    final pendingCount = context.select(
+      (ApprovalsCubit cubit) => cubit.state.pending.length,
+    );
+
+    final isManager = context.select(
+      (NavigationCubit cubit) => cubit.state.user.isManager,
+    );
 
     final items = [
-      _NavItem(
-        icon: AssetRes.home,
-        activeIcon: AssetRes.activeHome,
+      NavBarItemData(
+        index: 0,
         label: S.current.home,
+        iconPath: AssetRes.navHomeIcon,
       ),
-      _NavItem(
-        icon: AssetRes.services,
-        activeIcon: AssetRes.services,
+      NavBarItemData(
+        index: 1,
         label: S.current.services,
+        iconPath: AssetRes.navServicesIcon,
       ),
-      _NavItem(
-        icon: AssetRes.groups,
-        activeIcon: AssetRes.activeGroups,
-        label: S.current.orders,
+      NavBarItemData(
+        index: 2,
+        label: S.current.myOrders,
+        iconPath: AssetRes.navOrdersIcon,
       ),
-      _NavItem(
-        icon: AssetRes.profile,
-        activeIcon: AssetRes.activeProfile,
-        label: S.current.profile,
-      ),
+
+      /// Approvals only for managers
+      if (isManager)
+        NavBarItemData(
+          index: 3,
+          label: S.current.approvalsTitle,
+          iconPath: AssetRes.navApprovalsIcon,
+          badgeCount: pendingCount,
+        ),
+      NavBarItemData(index: 4, label: S.current.profile),
     ];
 
-    return ClipRect(
-      clipBehavior: Clip.hardEdge,
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-        child: Container(
-          height: DDeviceUtils.getBottomNavigationBarHeight() * 1.3.sp,
-          margin: const EdgeInsets.only(bottom: 0),
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSizes.padding / 3,
-            vertical: AppSizes.padding / 3,
+    return Container(
+      height: AppSizes.navBarHeight,
+      decoration: BoxDecoration(
+        color: context.colors.surface,
+        borderRadius: BorderRadius.circular(AppSizes.borderRadiusCard),
+        border: Border.all(color: context.colors.border),
+        boxShadow: [
+          BoxShadow(
+            color: ColorRes.textNavy.withValues(alpha: 0.06),
+            blurRadius: 16,
+            offset: const Offset(0, 4),
           ),
-          decoration: BoxDecoration(
-            color: ColorRes.primary.withValues(alpha: 0.79),
-            borderRadius: BorderRadius.all(
-              Radius.circular(AppSizes.borderRadiusXXLg * 2),
-            ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: List.generate(items.length, (index) {
-              final isActive = controller.indx == index;
-              return _buildNavItem(
-                context: context,
-                item: items[index],
-                isActive: isActive,
-                onTap: () {
-                  context.read<NavigationCubit>().changeIndex(index);
-                },
-              );
-              // }
-            }),
-          ),
-        ),
+        ],
       ),
-    );
-  }
-
-  Widget _buildNavItem({
-    required BuildContext context,
-    required _NavItem item,
-    required bool isActive,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Column(
+      child: Row(
         children: [
-          AnimatedContainer(
-            width: AppSizes.widthcontainer / 3.2,
-            height: AppSizes.heightcontainer * 0.8,
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeOutCubic,
-            padding: EdgeInsets.symmetric(
-              horizontal: 10.w,
-              // vertical: 10.h,
+          for (final item in items)
+            NavBarItem(
+              item: item,
+              isActive: currentIndex == item.index,
+              onTap: () =>
+                  context.read<NavigationCubit>().changeIndex(item.index),
             ),
-            decoration: BoxDecoration(
-              color: isActive ? ColorRes.white : ColorRes.transparent,
-              borderRadius: BorderRadius.all(
-                Radius.circular(AppSizes.borderRadiusXXLg * 4),
-              ),
-              boxShadow: isActive
-                  ? [
-                      BoxShadow(
-                        color: ColorRes.white.withValues(alpha: 0.3),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
-                      ),
-                    ]
-                  : null,
-            ),
-            child: TweenAnimationBuilder<double>(
-              duration: const Duration(milliseconds: 800),
-              tween: Tween(begin: 1.0, end: isActive ? 1.15 : 1.0),
-              builder: (context, scale, child) {
-                return SvgPicture.asset(
-                  isActive ? item.activeIcon : item.icon,
-                  // height: 200.h,
-                  // width: 200.w,
-                  colorFilter: ColorFilter.mode(
-                    isActive
-                        ? ColorRes.iconBorderPrimary
-                        : ColorRes.white.withValues(alpha: 0.6),
-                    BlendMode.srcIn,
-                  ),
-                );
-              },
-            ),
-          ),
-          Text(
-            item.label,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: isActive
-                      ? ColorRes.white
-                      : ColorRes.white.withValues(alpha: 0.6),
-                  fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-                ),
-          ),
         ],
       ),
     );
   }
-}
-
-class _NavItem {
-  final String icon;
-  final String activeIcon;
-  final String label;
-
-  _NavItem({required this.icon, required this.activeIcon, required this.label});
 }

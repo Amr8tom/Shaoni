@@ -8553,6 +8553,701 @@ class S {
   String get and {
     return Intl.message('and', name: 'and', desc: '', args: []);
   }
+
+  /// `Shaoni`
+  String get homeTitle {
+    return Intl.message('Shaoni', name: 'homeTitle', desc: '', args: []);
+  }
+
+  /// `All employee services in your pocket`
+  String get homeSubtitle {
+    return Intl.message(
+      'All employee services in your pocket',
+      name: 'homeSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good morning,`
+  String get homeGoodMorning {
+    return Intl.message(
+      'Good morning,',
+      name: 'homeGoodMorning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good evening,`
+  String get homeGoodEvening {
+    return Intl.message(
+      'Good evening,',
+      name: 'homeGoodEvening',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Quick services`
+  String get homeQuickServices {
+    return Intl.message(
+      'Quick services',
+      name: 'homeQuickServices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Needs your attention`
+  String get homeNeedsYourAttention {
+    return Intl.message(
+      'Needs your attention',
+      name: 'homeNeedsYourAttention',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Latest requests`
+  String get homeLatestRequests {
+    return Intl.message(
+      'Latest requests',
+      name: 'homeLatestRequests',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show all`
+  String get homeShowAll {
+    return Intl.message('Show all', name: 'homeShowAll', desc: '', args: []);
+  }
+
+  /// `Used`
+  String get homeUsed {
+    return Intl.message('Used', name: 'homeUsed', desc: '', args: []);
+  }
+
+  /// `Edit`
+  String get homeEdit {
+    return Intl.message('Edit', name: 'homeEdit', desc: '', args: []);
+  }
+
+  /// `New product`
+  String get homeProductRequest {
+    return Intl.message(
+      'New product',
+      name: 'homeProductRequest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Attendance`
+  String get homeAttendanceProof {
+    return Intl.message(
+      'Attendance',
+      name: 'homeAttendanceProof',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Exit permission`
+  String get homeExitPermission {
+    return Intl.message(
+      'Exit permission',
+      name: 'homeExitPermission',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Car permission`
+  String get homeCarPermission {
+    return Intl.message(
+      'Car permission',
+      name: 'homeCarPermission',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No requests yet`
+  String get homeNoRequests {
+    return Intl.message(
+      'No requests yet',
+      name: 'homeNoRequests',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Omar Al-Harbi`
+  String get homeSampleRequesterName {
+    return Intl.message(
+      'Omar Al-Harbi',
+      name: 'homeSampleRequesterName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Substitute request from Omar Al-Harbi`
+  String get homeSampleSubstituteTitle {
+    return Intl.message(
+      'Substitute request from Omar Al-Harbi',
+      name: 'homeSampleSubstituteTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Coverage Nov 13-14`
+  String get homeSampleSubstituteSubtitle {
+    return Intl.message(
+      'Coverage Nov 13-14',
+      name: 'homeSampleSubstituteSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Muath: Exit permission`
+  String get homeSampleReturnedTitle {
+    return Intl.message(
+      'Muath: Exit permission',
+      name: 'homeSampleReturnedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `EP-1042`
+  String get homeSampleReturnedNumber {
+    return Intl.message(
+      'EP-1042',
+      name: 'homeSampleReturnedNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Services`
+  String get servicesTitle {
+    return Intl.message('Services', name: 'servicesTitle', desc: '', args: []);
+  }
+
+  /// `View all services`
+  String get servicesSubtitle {
+    return Intl.message(
+      'View all services',
+      name: 'servicesSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search for a service`
+  String get servicesSearchHint {
+    return Intl.message(
+      'Search for a service',
+      name: 'servicesSearchHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All`
+  String get servicesAll {
+    return Intl.message('All', name: 'servicesAll', desc: '', args: []);
+  }
+
+  /// `services`
+  String get servicesCount {
+    return Intl.message('services', name: 'servicesCount', desc: '', args: []);
+  }
+
+  /// `No matching services`
+  String get servicesNoResults {
+    return Intl.message(
+      'No matching services',
+      name: 'servicesNoResults',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Employee service via Shaoni`
+  String get serviceCardSubtitle {
+    return Intl.message(
+      'Employee service via Shaoni',
+      name: 'serviceCardSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `~ 1 day`
+  String get serviceCardDuration {
+    return Intl.message(
+      '~ 1 day',
+      name: 'serviceCardDuration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approvals`
+  String get approvalsTitle {
+    return Intl.message(
+      'Approvals',
+      name: 'approvalsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View all approvals`
+  String get approvalsSubtitle {
+    return Intl.message(
+      'View all approvals',
+      name: 'approvalsSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Awaiting decision`
+  String get approvalsPending {
+    return Intl.message(
+      'Awaiting decision',
+      name: 'approvalsPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Decided`
+  String get approvalsDone {
+    return Intl.message('Decided', name: 'approvalsDone', desc: '', args: []);
+  }
+
+  /// `No requests`
+  String get approvalsEmptyTitle {
+    return Intl.message(
+      'No requests',
+      name: 'approvalsEmptyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New requests will appear here`
+  String get approvalsEmptySubtitle {
+    return Intl.message(
+      'New requests will appear here',
+      name: 'approvalsEmptySubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting {count}h`
+  String approvalsWaitingHours(Object count) {
+    return Intl.message(
+      'Waiting ${count}h',
+      name: 'approvalsWaitingHours',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Waiting {count}d`
+  String approvalsWaitingDays(Object count) {
+    return Intl.message(
+      'Waiting ${count}d',
+      name: 'approvalsWaitingDays',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `My requests`
+  String get ordersTitle {
+    return Intl.message('My requests', name: 'ordersTitle', desc: '', args: []);
+  }
+
+  /// `View all requests`
+  String get ordersSubtitle {
+    return Intl.message(
+      'View all requests',
+      name: 'ordersSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View your account details and settings`
+  String get profileSubtitle {
+    return Intl.message(
+      'View your account details and settings',
+      name: 'profileSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Preferences`
+  String get profileSectionPreferences {
+    return Intl.message(
+      'Preferences',
+      name: 'profileSectionPreferences',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Language`
+  String get profileLanguage {
+    return Intl.message(
+      'Language',
+      name: 'profileLanguage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `English`
+  String get profileLanguageValue {
+    return Intl.message(
+      'English',
+      name: 'profileLanguageValue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `عربي`
+  String get profileLangArabic {
+    return Intl.message('عربي', name: 'profileLangArabic', desc: '', args: []);
+  }
+
+  /// `EN`
+  String get profileLangEnglish {
+    return Intl.message('EN', name: 'profileLangEnglish', desc: '', args: []);
+  }
+
+  /// `Appearance`
+  String get profileAppearance {
+    return Intl.message(
+      'Appearance',
+      name: 'profileAppearance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Light`
+  String get profileThemeLight {
+    return Intl.message('Light', name: 'profileThemeLight', desc: '', args: []);
+  }
+
+  /// `Dark`
+  String get profileThemeDark {
+    return Intl.message('Dark', name: 'profileThemeDark', desc: '', args: []);
+  }
+
+  /// `Fingerprint unlock`
+  String get profileBiometric {
+    return Intl.message(
+      'Fingerprint unlock',
+      name: 'profileBiometric',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fast and secure sign in`
+  String get profileBiometricSubtitle {
+    return Intl.message(
+      'Fast and secure sign in',
+      name: 'profileBiometricSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notifications`
+  String get profileSectionNotifications {
+    return Intl.message(
+      'Notifications',
+      name: 'profileSectionNotifications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approvals`
+  String get profileNotifApprovals {
+    return Intl.message(
+      'Approvals',
+      name: 'profileNotifApprovals',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Request status`
+  String get profileNotifRequestStatus {
+    return Intl.message(
+      'Request status',
+      name: 'profileNotifRequestStatus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `News and updates`
+  String get profileNotifNews {
+    return Intl.message(
+      'News and updates',
+      name: 'profileNotifNews',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account`
+  String get profileSectionAccount {
+    return Intl.message(
+      'Account',
+      name: 'profileSectionAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change passcode`
+  String get profileChangePasscode {
+    return Intl.message(
+      'Change passcode',
+      name: 'profileChangePasscode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Help and support`
+  String get profileHelpSupport {
+    return Intl.message(
+      'Help and support',
+      name: 'profileHelpSupport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `About Shaoni`
+  String get profileAbout {
+    return Intl.message(
+      'About Shaoni',
+      name: 'profileAbout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `v1.0.0`
+  String get profileAppVersion {
+    return Intl.message(
+      'v1.0.0',
+      name: 'profileAppVersion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Log out`
+  String get profileLogout {
+    return Intl.message('Log out', name: 'profileLogout', desc: '', args: []);
+  }
+
+  /// `All`
+  String get ordersTabAll {
+    return Intl.message('All', name: 'ordersTabAll', desc: '', args: []);
+  }
+
+  /// `Active`
+  String get ordersTabActive {
+    return Intl.message('Active', name: 'ordersTabActive', desc: '', args: []);
+  }
+
+  /// `Completed`
+  String get ordersTabCompleted {
+    return Intl.message(
+      'Completed',
+      name: 'ordersTabCompleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Drafts`
+  String get ordersTabDrafts {
+    return Intl.message('Drafts', name: 'ordersTabDrafts', desc: '', args: []);
+  }
+
+  /// `Your requests`
+  String get ordersYourRequests {
+    return Intl.message(
+      'Your requests',
+      name: 'ordersYourRequests',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} requests`
+  String ordersCount(Object count) {
+    return Intl.message(
+      '$count requests',
+      name: 'ordersCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Search by request number or service`
+  String get ordersSearchHint {
+    return Intl.message(
+      'Search by request number or service',
+      name: 'ordersSearchHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No requests`
+  String get ordersEmptyTitle {
+    return Intl.message(
+      'No requests',
+      name: 'ordersEmptyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your requests will appear here`
+  String get ordersEmptySubtitle {
+    return Intl.message(
+      'Your requests will appear here',
+      name: 'ordersEmptySubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `With {name} for {duration}`
+  String ordersWithFor(Object name, Object duration) {
+    return Intl.message(
+      'With $name for $duration',
+      name: 'ordersWithFor',
+      desc: '',
+      args: [name, duration],
+    );
+  }
+
+  /// `{days}d {hours}h`
+  String durationDaysHours(Object days, Object hours) {
+    return Intl.message(
+      '${days}d ${hours}h',
+      name: 'durationDaysHours',
+      desc: '',
+      args: [days, hours],
+    );
+  }
+
+  /// `{hours}h`
+  String durationHours(Object hours) {
+    return Intl.message(
+      '${hours}h',
+      name: 'durationHours',
+      desc: '',
+      args: [hours],
+    );
+  }
+
+  /// `All employee services in your pocket`
+  String get splashTagline {
+    return Intl.message(
+      'All employee services in your pocket',
+      name: 'splashTagline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Employee services`
+  String get splashFooter {
+    return Intl.message(
+      'Employee services',
+      name: 'splashFooter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start now`
+  String get splashStart {
+    return Intl.message('Start now', name: 'splashStart', desc: '', args: []);
+  }
+
+  /// `Request details`
+  String get requestDetailsTitle {
+    return Intl.message(
+      'Request details',
+      name: 'requestDetailsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View all the request stages`
+  String get requestDetailsSubtitle {
+    return Intl.message(
+      'View all the request stages',
+      name: 'requestDetailsSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Edit`
+  String get requestEdit {
+    return Intl.message('Edit', name: 'requestEdit', desc: '', args: []);
+  }
+
+  /// `Approve`
+  String get reviewApprove {
+    return Intl.message('Approve', name: 'reviewApprove', desc: '', args: []);
+  }
+
+  /// `Return for edit`
+  String get reviewReturnForEdit {
+    return Intl.message(
+      'Return for edit',
+      name: 'reviewReturnForEdit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reject`
+  String get reviewReject {
+    return Intl.message('Reject', name: 'reviewReject', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

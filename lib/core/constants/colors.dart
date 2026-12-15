@@ -87,6 +87,35 @@ class ColorRes {
 
   static const Color transparent = Colors.transparent;
 
+  /// New Home Design Colors
+  static const Color primaryDeep = Color(0xFF004940);
+  static const Color textNavy = Color(0xFF0B1B33);
+  static const Color textHint = Color(0xFF9AA9C0);
+  static const Color mintLight = Color(0xFFE2F3EF);
+  static const Color borderLight = Color(0xFFE4E8EF);
+  static const Color surfaceLight = Color(0xFFF5F7FA);
+  static const Color pendingOrange = Color(0xFFD97706);
+  static const Color peachLight = Color(0xFFFFE8D5);
+  static const Color successLight = Color(0xFFDFF6E2);
+  static const Color initialsBlue = Color(0xFF2563EB);
+  static const Color rejectedRed = Color(0xFFDC2626);
+  static const Color cardSurface = Color(0xFFF8F9FA);
+  static const Color infoBlueLight = Color(0xFFDFF0F6);
+  static const Color logoutRedLight = Color(0xFFFFE6E3);
+  static const Color switchOffGrey = Color(0xFFE0E0E0);
+
+  /// Dark (black) theme colors — used through [DColorsTheme.dark]
+  static const Color darkBackground = Color(0xFF0E1116);
+  static const Color darkSurface = Color(0xFF1F252D);
+  static const Color darkCard = Color(0xFF171C22);
+  static const Color darkBorder = Color(0xFF2A313A);
+  static const Color darkTextPrimary = Color(0xFFE8ECF2);
+  static const Color darkTextSecondary = Color(0xFFA3ADBB);
+  static const Color darkTextHint = Color(0xFF7D8897);
+  static const Color darkMint = Color(0xFF133A34);
+  static const Color darkPrimary = Color(0xFF1F9C8A);
+  static const Color darkLogoutRed = Color(0xFF3A1D1D);
+
   /// Gradient Colors
   static const Gradient linerGradient = LinearGradient(
     begin: Alignment(0, 0),
@@ -95,6 +124,13 @@ class ColorRes {
       Color(0xFFB91C1C), // Dark Red
       Color(0xFF111827), // Strong Black
     ],
+  );
+
+  /// Home leave balance card gradient
+  static const Gradient leaveBalanceGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [primaryDeep, primary],
   );
 
   /// Gradient Lists
