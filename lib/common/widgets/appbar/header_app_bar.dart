@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shaoni/core/extensions/theme_extension.dart';
-import 'package:shaoni/core/extensions/navigation_extension.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/constants/asset_resources.dart';
-import '../../../core/routing/route_names.dart';
+import '../../../features/notifications/presentation/widget/notifications_sheet.dart';
 import 'app_bar_back_button.dart';
 import 'app_bar_icon_button.dart';
 import 'header_title.dart';
@@ -72,8 +71,7 @@ class DHeaderAppBar extends StatelessWidget implements PreferredSizeWidget {
                   AppBarIconButton(
                     iconPath: AssetRes.homeBellIcon,
                     showDot: showNotificationDot,
-                    onTap: () =>
-                        context.pushNamed(DRoutesName.notificationsRoute),
+                    onTap: () => showNotificationsSheet(context),
                   ),
               ],
             ),

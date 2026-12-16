@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/core/extensions/navigation_extension.dart';
 import 'package:shaoni/features/human_resources/presentation/attendance/widget/attendance_request_data_widget.dart';
-import '../../../../../common/widgets/appbar/appbar.dart';
+import '../../../../../common/widgets/appbar/header_app_bar.dart';
 import '../../../../../common/widgets/dialogs/custom_dialog_img_title_des.dart';
 import '../../../../../common/widgets/sized_boxes/sizer.dart';
 import '../../../../../core/constants/app_sizes.dart';
@@ -34,10 +34,9 @@ class CreateAttendanceRequestForm extends StatelessWidget {
     return BlocProvider(
       create: (context) => serviceLocator<AttendanceCubit>(),
       child: Scaffold(
-        appBar: DAppBar(
-          showMenu: false,
-          showBackArrow: true,
+        appBar: DHeaderAppBar(
           title: _isEditMode ? S.current.editRequest : S.current.attendance,
+          showBackButton: true,
         ),
         backgroundColor: ColorRes.grey6,
         body: Builder(

@@ -28,9 +28,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(hours) => "${hours}h";
 
-  static String m4(count) => "${count} requests";
+  static String m4(count) => "${count} alerts";
 
-  static String m5(name, duration) => "With ${name} for ${duration}";
+  static String m5(count) => "${count} requests";
+
+  static String m6(name, duration) => "With ${name} for ${duration}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -159,6 +161,31 @@ class MessageLookup extends MessageLookupByLibrary {
     "attendanceWillAppearHere": MessageLookupByLibrary.simpleMessage(
       "Your attendance records and check-in information will appear here",
     ),
+    "authConfirmPasswordLabel": MessageLookupByLibrary.simpleMessage(
+      "Confirm password",
+    ),
+    "authForgotPassword": MessageLookupByLibrary.simpleMessage(
+      "Forgot password?",
+    ),
+    "authLoginButton": MessageLookupByLibrary.simpleMessage("Log in"),
+    "authLoginSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Sign in to reach your employee services",
+    ),
+    "authNewPasswordLabel": MessageLookupByLibrary.simpleMessage(
+      "New password",
+    ),
+    "authNewPasswordSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Lost your password? Set a new one",
+    ),
+    "authNewPasswordTitle": MessageLookupByLibrary.simpleMessage(
+      "Set a new password",
+    ),
+    "authPasswordLabel": MessageLookupByLibrary.simpleMessage("Password"),
+    "authSaveButton": MessageLookupByLibrary.simpleMessage("Confirm and save"),
+    "authUsernameLabel": MessageLookupByLibrary.simpleMessage(
+      "Employee number / username",
+    ),
+    "authWelcomeBack": MessageLookupByLibrary.simpleMessage("Welcome back"),
     "authenticationError": MessageLookupByLibrary.simpleMessage(
       "User name or password is incorrect",
     ),
@@ -235,6 +262,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "change": MessageLookupByLibrary.simpleMessage("change"),
     "changeColor": MessageLookupByLibrary.simpleMessage("Change Color"),
+    "changePasswordSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Choose a new password for your account",
+    ),
+    "changePasswordTitle": MessageLookupByLibrary.simpleMessage(
+      "Change password",
+    ),
     "chatUs": MessageLookupByLibrary.simpleMessage("Chat US"),
     "checkIn": MessageLookupByLibrary.simpleMessage("Check In"),
     "checkInFromRecord": MessageLookupByLibrary.simpleMessage(
@@ -998,6 +1031,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "notesLabel": MessageLookupByLibrary.simpleMessage("Notes"),
     "notification": MessageLookupByLibrary.simpleMessage("Notifications"),
     "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
+    "notificationsCount": m4,
+    "notificationsEmptySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Your notifications will appear here",
+    ),
+    "notificationsEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "No notifications",
+    ),
+    "notificationsTitle": MessageLookupByLibrary.simpleMessage("Notifications"),
     "odooRequestNumber": MessageLookupByLibrary.simpleMessage(
       "Odoo Request Number",
     ),
@@ -1043,7 +1084,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "orderStatus": MessageLookupByLibrary.simpleMessage("Order Status"),
     "orderType": MessageLookupByLibrary.simpleMessage("Order Type"),
     "orders": MessageLookupByLibrary.simpleMessage("Orders"),
-    "ordersCount": m4,
+    "ordersCount": m5,
     "ordersEmptySubtitle": MessageLookupByLibrary.simpleMessage(
       "Your requests will appear here",
     ),
@@ -1057,7 +1098,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ordersTabCompleted": MessageLookupByLibrary.simpleMessage("Completed"),
     "ordersTabDrafts": MessageLookupByLibrary.simpleMessage("Drafts"),
     "ordersTitle": MessageLookupByLibrary.simpleMessage("My requests"),
-    "ordersWithFor": m5,
+    "ordersWithFor": m6,
     "ordersYourRequests": MessageLookupByLibrary.simpleMessage("Your requests"),
     "orederPlaced": MessageLookupByLibrary.simpleMessage("Oreder Placed"),
     "orederPlacedBody": MessageLookupByLibrary.simpleMessage(

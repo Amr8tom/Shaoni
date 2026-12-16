@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/features/human_resources/presentation/car_permission/widget/car_request_data_widget.dart';
-import '../../../../common/widgets/appbar/appbar.dart';
+import '../../../../common/widgets/appbar/header_app_bar.dart';
 import '../../../../common/widgets/dialogs/custom_dialog_img_title_des.dart';
 import '../../../../common/widgets/sized_boxes/sizer.dart';
 import '../../../../core/constants/app_sizes.dart';
@@ -31,11 +31,10 @@ class CreateCarPermissionScreen extends StatelessWidget {
     return BlocProvider(
       create: (_) => serviceLocator<CarPermissionCubit>(),
       child: Scaffold(
-        appBar: DAppBar(
+        appBar: DHeaderAppBar(
           title:
               _isEditMode ? S.current.editRequest : S.current.carPermitRequest,
-          showMenu: false,
-          showBackArrow: true,
+          showBackButton: true,
         ),
         backgroundColor: ColorRes.grey6,
         body: Builder(

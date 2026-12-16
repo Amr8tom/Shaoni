@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/features/human_resources/presentation/attendance/widget/attendance_missing_item.dart';
-import '../../../../../common/widgets/appbar/appbar.dart';
-import '../../../../../core/constants/app_sizes.dart';
+import '../../../../../common/widgets/appbar/header_app_bar.dart';
 import '../../../../../core/constants/colors.dart';
 import '../../../../../core/service_locator/service_locator.dart';
 import '../../../../../generated/l10n.dart';
@@ -17,12 +16,10 @@ class MissingAttendanceHistoryScreen extends StatelessWidget {
       create: (_) => serviceLocator<AttendanceCubit>(),
       child: Scaffold(
         backgroundColor: ColorRes.grey6,
-        appBar: DAppBar(
-          showBackArrow: true,
-          showMenu: false,
+        appBar: DHeaderAppBar(
           title: S.current.attendanceHistories,
-          fontSize: AppSizes.fontSizeMd,
-          actions: const [],
+          showBackButton: true,
+          showNotification: false,
         ),
         body: const AttendanceMissingItem(),
       ),

@@ -31,7 +31,6 @@ import '../../features/human_resources/presentation/complaint_request/create_com
 import '../../features/human_resources/presentation/exit/create_exit_request_form.dart';
 import '../../features/human_resources/presentation/screens/faq_information.dart';
 import '../../features/navigation/presentation/screens/navigation_menu_screen.dart';
-import '../../features/notifications/presentation/notification_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../../features/services/presentation/no_data_screen.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
@@ -71,12 +70,6 @@ class RouteGenerator {
         );
 
       /// notification Screen
-      case DRoutesName.notificationsRoute:
-        return PageTransition(
-          child: const NotificationScreen(),
-          type: PageTransitionType.rightToLeft,
-          settings: settings,
-        );
 
       /// faq information Screen
       case DRoutesName.requestCertainService:

@@ -9248,6 +9248,171 @@ class S {
   String get reviewReject {
     return Intl.message('Reject', name: 'reviewReject', desc: '', args: []);
   }
+
+  /// `Welcome back`
+  String get authWelcomeBack {
+    return Intl.message(
+      'Welcome back',
+      name: 'authWelcomeBack',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in to reach your employee services`
+  String get authLoginSubtitle {
+    return Intl.message(
+      'Sign in to reach your employee services',
+      name: 'authLoginSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Employee number / username`
+  String get authUsernameLabel {
+    return Intl.message(
+      'Employee number / username',
+      name: 'authUsernameLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password`
+  String get authPasswordLabel {
+    return Intl.message(
+      'Password',
+      name: 'authPasswordLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forgot password?`
+  String get authForgotPassword {
+    return Intl.message(
+      'Forgot password?',
+      name: 'authForgotPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Log in`
+  String get authLoginButton {
+    return Intl.message('Log in', name: 'authLoginButton', desc: '', args: []);
+  }
+
+  /// `Set a new password`
+  String get authNewPasswordTitle {
+    return Intl.message(
+      'Set a new password',
+      name: 'authNewPasswordTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lost your password? Set a new one`
+  String get authNewPasswordSubtitle {
+    return Intl.message(
+      'Lost your password? Set a new one',
+      name: 'authNewPasswordSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New password`
+  String get authNewPasswordLabel {
+    return Intl.message(
+      'New password',
+      name: 'authNewPasswordLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm password`
+  String get authConfirmPasswordLabel {
+    return Intl.message(
+      'Confirm password',
+      name: 'authConfirmPasswordLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm and save`
+  String get authSaveButton {
+    return Intl.message(
+      'Confirm and save',
+      name: 'authSaveButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notifications`
+  String get notificationsTitle {
+    return Intl.message(
+      'Notifications',
+      name: 'notificationsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} alerts`
+  String notificationsCount(Object count) {
+    return Intl.message(
+      '$count alerts',
+      name: 'notificationsCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `No notifications`
+  String get notificationsEmptyTitle {
+    return Intl.message(
+      'No notifications',
+      name: 'notificationsEmptyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your notifications will appear here`
+  String get notificationsEmptySubtitle {
+    return Intl.message(
+      'Your notifications will appear here',
+      name: 'notificationsEmptySubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change password`
+  String get changePasswordTitle {
+    return Intl.message(
+      'Change password',
+      name: 'changePasswordTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose a new password for your account`
+  String get changePasswordSubtitle {
+    return Intl.message(
+      'Choose a new password for your account',
+      name: 'changePasswordSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

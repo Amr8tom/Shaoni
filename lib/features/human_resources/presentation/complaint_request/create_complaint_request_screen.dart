@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/features/human_resources/presentation/complaint_request/widgets/complaint_request_data_widget.dart';
-import '../../../../common/widgets/appbar/appbar.dart';
+import '../../../../common/widgets/appbar/header_app_bar.dart';
 import '../../../../common/widgets/dialogs/custom_dialog_img_title_des.dart';
 import '../../../../common/widgets/sized_boxes/sizer.dart';
 import '../../../../core/constants/app_sizes.dart';
@@ -25,10 +25,9 @@ class CreateComplaintRequestScreen extends StatelessWidget {
     return BlocProvider(
       create: (_) => serviceLocator<ComplaintRequestCubit>(),
       child: Scaffold(
-        appBar: DAppBar(
+        appBar: DHeaderAppBar(
           title: S.current.complaintRequest,
-          showMenu: false,
-          showBackArrow: true,
+          showBackButton: true,
         ),
         backgroundColor: ColorRes.grey6,
         body: Builder(

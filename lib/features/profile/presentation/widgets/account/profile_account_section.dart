@@ -26,7 +26,10 @@ class ProfileAccountSection extends StatelessWidget {
           icon: const SettingsIconTile(iconPath: AssetRes.profilePasscodeIcon),
           title: S.current.profileChangePasscode,
           trailing: const RowChevron(),
-          onTap: () => context.pushNamed(DRoutesName.addNewPasswordRoute),
+          onTap: () => context.pushNamed(
+            DRoutesName.addNewPasswordRoute,
+            arguments: const {'fromProfile': true},
+          ),
         ),
         SettingsTile(
           icon: const SettingsIconTile(iconPath: AssetRes.profileHelpIcon),

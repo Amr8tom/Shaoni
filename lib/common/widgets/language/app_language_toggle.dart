@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../common/widgets/sized_boxes/sizer.dart';
-import '../../../../core/constants/app_sizes.dart';
-import '../../../../core/constants/asset_resources.dart';
-import '../../../../core/constants/colors.dart';
-import '../../../../generated/l10n.dart';
-import '../../../language/presentation/controller/language_cubit.dart';
+import '../sized_boxes/sizer.dart';
+import '../../../core/constants/app_sizes.dart';
+import '../../../core/constants/asset_resources.dart';
+import '../../../core/constants/colors.dart';
+import '../../../generated/l10n.dart';
+import '../../../features/language/presentation/controller/language_cubit.dart';
 
-/// "English 文A" at the top: switches to the other language right away.
+/// "English 文A" (splash, login, new password): switches the language.
 /// Arabic is the default, so it shows "English" until the user switches.
-class SplashLanguageToggle extends StatelessWidget {
-  const SplashLanguageToggle({super.key});
+class AppLanguageToggle extends StatelessWidget {
+  const AppLanguageToggle({super.key});
 
   @override
   Widget build(BuildContext context) {

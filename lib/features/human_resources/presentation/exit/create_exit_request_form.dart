@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shaoni/common/widgets/appbar/appbar.dart';
+import 'package:shaoni/common/widgets/appbar/header_app_bar.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
 import 'package:shaoni/core/constants/app_sizes.dart';
 import 'package:shaoni/core/constants/colors.dart';
@@ -29,12 +29,11 @@ class ExitRequestDetailsScreen extends StatelessWidget {
     return BlocProvider(
       create: (context) => serviceLocator<ExitRequestServiceCubit>(),
       child: Scaffold(
-        appBar: DAppBar(
-          showMenu: false,
-          showBackArrow: true,
+        appBar: DHeaderAppBar(
           title: _isEditMode
               ? S.current.editRequest
               : S.current.exitPermissionRequest,
+          showBackButton: true,
         ),
         backgroundColor: ColorRes.grey6,
         body: Builder(

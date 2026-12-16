@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../common/widgets/appbar/appbar.dart';
+import '../../../../common/widgets/appbar/header_app_bar.dart';
 import '../../../../common/widgets/sized_boxes/sizer.dart';
 import '../../../../core/constants/app_sizes.dart';
 import '../../../../core/constants/colors.dart';
@@ -21,10 +21,10 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorRes.grey6,
-      appBar: DAppBar(
+      appBar: DHeaderAppBar(
         title: S.current.settings,
-        showBackArrow: true,
-        actions: const [],
+        showBackButton: true,
+        showNotification: false,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -44,7 +44,10 @@ class SettingsScreen extends StatelessWidget {
                 icon: Icons.lock_outline_rounded,
                 title: S.current.password,
                 subtitle: S.current.createNewPassword,
-                onTap: () => context.pushNamed(DRoutesName.addNewPasswordRoute),
+                onTap: () => context.pushNamed(
+                  DRoutesName.addNewPasswordRoute,
+                  arguments: const {'fromProfile': true},
+                ),
               ),
 
               const Sizer(height: 24),

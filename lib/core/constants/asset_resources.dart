@@ -321,6 +321,11 @@ class AssetRes {
   static const String reviewRejectIcon =
       'assets/images/svgs/request_details/ic_reject.svg';
 
+  /// Auth + notifications (new design)
+  static const String authEyeIcon = 'assets/images/svgs/auth/ic_eye.svg';
+  static const String notificationBellIcon =
+      'assets/images/svgs/auth/ic_notification_bell.svg';
+
   /// Splash (new design)
   static const String splashMwlLogo = 'assets/images/pngs/splash/splash_logo.png';
   static const String splashStartArrowIcon =

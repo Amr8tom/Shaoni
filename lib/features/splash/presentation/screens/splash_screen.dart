@@ -11,7 +11,7 @@ import '../../../../core/routing/route_names.dart';
 import '../../../../core/service_locator/service_locator.dart';
 import '../../../../generated/l10n.dart';
 import '../widgets/splash_brand.dart';
-import '../widgets/splash_language_toggle.dart';
+import '../../../../common/widgets/language/app_language_toggle.dart';
 import '../widgets/splash_start_button.dart';
 
 /// Splash: logo + app name.
@@ -81,7 +81,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   alignment: AlignmentDirectional.centerEnd,
                   child: _isAuthenticated
                       ? const SizedBox.shrink()
-                      : const SplashLanguageToggle(),
+                      : const AppLanguageToggle(),
                 ),
 
                 const Expanded(child: Center(child: SplashBrand())),

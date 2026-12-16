@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shaoni/common/widgets/appbar/appbar.dart';
+import 'package:shaoni/common/widgets/appbar/header_app_bar.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
 import 'package:shaoni/core/constants/app_sizes.dart';
 import 'package:shaoni/core/constants/colors.dart';
@@ -29,13 +29,11 @@ class CreateMedicalInsuranceForm extends StatelessWidget {
     return BlocProvider(
       create: (context) => serviceLocator<MedicalInsuranceCubit>(),
       child: Scaffold(
-        appBar: DAppBar(
-          showMenu: false,
-          showBackArrow: true,
+        appBar: DHeaderAppBar(
           title:
               _isEditMode ? S.current.editRequest : S.current.medicalInsurance,
+          showBackButton: true,
         ),
-        extendBodyBehindAppBar: true,
         backgroundColor: ColorRes.grey6,
         body: Builder(
           builder: (context) {
@@ -95,7 +93,7 @@ class CreateMedicalInsuranceForm extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Sizer(height: 220),
+                              const Sizer(height: 20),
 
                               /// Date
                               const DateDataWidget(),

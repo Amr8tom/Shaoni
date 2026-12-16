@@ -1161,5 +1161,22 @@
   "requestEdit": "Edit",
   "reviewApprove": "Approve",
   "reviewReturnForEdit": "Return for edit",
-  "reviewReject": "Reject"
+  "reviewReject": "Reject",
+  "authWelcomeBack": "Welcome back",
+  "authLoginSubtitle": "Sign in to reach your employee services",
+  "authUsernameLabel": "Employee number / username",
+  "authPasswordLabel": "Password",
+  "authForgotPassword": "Forgot password?",
+  "authLoginButton": "Log in",
+  "authNewPasswordTitle": "Set a new password",
+  "authNewPasswordSubtitle": "Lost your password? Set a new one",
+  "authNewPasswordLabel": "New password",
+  "authConfirmPasswordLabel": "Confirm password",
+  "authSaveButton": "Confirm and save",
+  "notificationsTitle": "Notifications",
+  "notificationsCount": "{count} alerts",
+  "notificationsEmptyTitle": "No notifications",
+  "notificationsEmptySubtitle": "Your notifications will appear here",
+  "changePasswordTitle": "Change password",
+  "changePasswordSubtitle": "Choose a new password for your account"
 }

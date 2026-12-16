@@ -2,14 +2,13 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shaoni/common/widgets/appbar/appbar.dart';
+import 'package:shaoni/common/widgets/appbar/header_app_bar.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
 import 'package:shaoni/core/constants/app_sizes.dart';
 import 'package:shaoni/core/constants/colors.dart';
 import 'package:shaoni/core/extensions/navigation_extension.dart';
 import 'package:shaoni/core/routing/route_names.dart';
 import 'package:shaoni/core/service_locator/service_locator.dart';
-import '../../../../core/device/device_utility.dart';
 import '../../../../generated/l10n.dart';
 import '../controller/exit_permission/exit_request_service_cubit.dart';
 import '../exit/widgets/services_information_gridview.dart';
@@ -23,15 +22,11 @@ class FAQInformation extends StatelessWidget {
       create: (context) => serviceLocator<ExitRequestServiceCubit>(),
       child: Scaffold(
         backgroundColor: ColorRes.grey6,
-        extendBodyBehindAppBar: true,
-        appBar: DAppBar(
-          showBackArrow: true,
-        ),
+        appBar: DHeaderAppBar(title: S.current.faq, showBackButton: true),
         body: Padding(
           padding: EdgeInsets.only(
             left: AppSizes.padding,
             right: AppSizes.padding,
-            top: DDeviceUtils.getAppBarHeight() * 3.1,
           ),
           child: Stack(
             children: [

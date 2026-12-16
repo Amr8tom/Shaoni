@@ -94,6 +94,9 @@ class AppSizes {
   static final double splashButtonHeight = 57.h;
   static final double appBarBackButtonSize = 40.w;
   static final double actionButtonHeight = 44.h;
+  static final double authLogoWidth = 205.w;
+  static final double sheetHandleWidth = 40.w;
+  static final double borderRadiusSheet = 30.r;
 
   /// Product item dimensions
   static final double productImageSize = 120.sp;

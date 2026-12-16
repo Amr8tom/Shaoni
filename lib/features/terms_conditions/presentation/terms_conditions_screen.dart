@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import '../../../common/widgets/appbar/appbar.dart';
+import '../../../common/widgets/appbar/header_app_bar.dart';
 import '../../../core/constants/api_constants.dart';
-import '../../../core/constants/app_sizes.dart';
 import '../../../generated/l10n.dart';
 
 class TermsConditionsScreen extends StatefulWidget {
@@ -25,10 +24,9 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: DAppBar(
+      appBar: DHeaderAppBar(
         title: S.current.privacyPolicy,
-        showBackArrow: true,
-        fontSize: AppSizes.fontSizeMd,
+        showBackButton: true,
       ),
       body: WebViewWidget(
         controller: _controller, // Assign the controller to WebViewWidget

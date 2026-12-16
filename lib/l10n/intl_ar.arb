@@ -1165,5 +1165,22 @@
   "requestEdit": "تعديل",
   "reviewApprove": "موافقة",
   "reviewReturnForEdit": "ارجاع للتعديل",
-  "reviewReject": "رفض"
+  "reviewReject": "رفض",
+  "authWelcomeBack": "مرحباً بعودتك",
+  "authLoginSubtitle": "سجّل الدخول للوصول إلى خدماتك الوظيفية",
+  "authUsernameLabel": "الرقم الوظيفي / اسم المستخدم",
+  "authPasswordLabel": "كلمة المرور",
+  "authForgotPassword": "نسيت كلمة المرور؟",
+  "authLoginButton": "تسجيل الدخول",
+  "authNewPasswordTitle": "تعيين كلمة مرور جديدة",
+  "authNewPasswordSubtitle": "فقدت كلمة المرور؟ قم بتعين كلمة مرور جديدة",
+  "authNewPasswordLabel": "كلمة المرور الجديدة",
+  "authConfirmPasswordLabel": "تأكيد كلمة المرور",
+  "authSaveButton": "تأكيد وحفظ",
+  "notificationsTitle": "الإشعارات",
+  "notificationsCount": "{count} تنبيهات",
+  "notificationsEmptyTitle": "لا توجد إشعارات",
+  "notificationsEmptySubtitle": "ستظهر إشعاراتك هنا",
+  "changePasswordTitle": "تغيير كلمة المرور",
+  "changePasswordSubtitle": "اختر كلمة مرور جديدة لحسابك"
 }

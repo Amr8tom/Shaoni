@@ -28,9 +28,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(hours) => "${hours}س";
 
-  static String m4(count) => "${count} طلبات";
+  static String m4(count) => "${count} تنبيهات";
 
-  static String m5(name, duration) => "لدى ${name} منذ ${duration}";
+  static String m5(count) => "${count} طلبات";
+
+  static String m6(name, duration) => "لدى ${name} منذ ${duration}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -151,6 +153,31 @@ class MessageLookup extends MessageLookupByLibrary {
     "attendanceWillAppearHere": MessageLookupByLibrary.simpleMessage(
       "ستظهر سجلات الحضور ومعلومات تسجيل الدخول الخاصة بك هنا",
     ),
+    "authConfirmPasswordLabel": MessageLookupByLibrary.simpleMessage(
+      "تأكيد كلمة المرور",
+    ),
+    "authForgotPassword": MessageLookupByLibrary.simpleMessage(
+      "نسيت كلمة المرور؟",
+    ),
+    "authLoginButton": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+    "authLoginSubtitle": MessageLookupByLibrary.simpleMessage(
+      "سجّل الدخول للوصول إلى خدماتك الوظيفية",
+    ),
+    "authNewPasswordLabel": MessageLookupByLibrary.simpleMessage(
+      "كلمة المرور الجديدة",
+    ),
+    "authNewPasswordSubtitle": MessageLookupByLibrary.simpleMessage(
+      "فقدت كلمة المرور؟ قم بتعين كلمة مرور جديدة",
+    ),
+    "authNewPasswordTitle": MessageLookupByLibrary.simpleMessage(
+      "تعيين كلمة مرور جديدة",
+    ),
+    "authPasswordLabel": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
+    "authSaveButton": MessageLookupByLibrary.simpleMessage("تأكيد وحفظ"),
+    "authUsernameLabel": MessageLookupByLibrary.simpleMessage(
+      "الرقم الوظيفي / اسم المستخدم",
+    ),
+    "authWelcomeBack": MessageLookupByLibrary.simpleMessage("مرحباً بعودتك"),
     "authenticationError": MessageLookupByLibrary.simpleMessage(
       "اسم المستخدم او كلمه السر غير صحيحه",
     ),
@@ -221,6 +248,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "change": MessageLookupByLibrary.simpleMessage(" تغيير "),
     "changeColor": MessageLookupByLibrary.simpleMessage("تغيير اللون"),
+    "changePasswordSubtitle": MessageLookupByLibrary.simpleMessage(
+      "اختر كلمة مرور جديدة لحسابك",
+    ),
+    "changePasswordTitle": MessageLookupByLibrary.simpleMessage(
+      "تغيير كلمة المرور",
+    ),
     "chatUs": MessageLookupByLibrary.simpleMessage("تحدث الينا "),
     "checkIn": MessageLookupByLibrary.simpleMessage("تسجيل الدخـول"),
     "checkInFromRecord": MessageLookupByLibrary.simpleMessage(
@@ -942,6 +975,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "notesLabel": MessageLookupByLibrary.simpleMessage("ملاحظات"),
     "notification": MessageLookupByLibrary.simpleMessage("الإشعارات"),
     "notifications": MessageLookupByLibrary.simpleMessage("الاشعارات"),
+    "notificationsCount": m4,
+    "notificationsEmptySubtitle": MessageLookupByLibrary.simpleMessage(
+      "ستظهر إشعاراتك هنا",
+    ),
+    "notificationsEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "لا توجد إشعارات",
+    ),
+    "notificationsTitle": MessageLookupByLibrary.simpleMessage("الإشعارات"),
     "odooRequestNumber": MessageLookupByLibrary.simpleMessage(
       "رقم الطلب (Odoo)",
     ),
@@ -983,7 +1024,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "orderStatus": MessageLookupByLibrary.simpleMessage("حالة الطلب"),
     "orderType": MessageLookupByLibrary.simpleMessage("نوع الطلب"),
     "orders": MessageLookupByLibrary.simpleMessage("الطلبات"),
-    "ordersCount": m4,
+    "ordersCount": m5,
     "ordersEmptySubtitle": MessageLookupByLibrary.simpleMessage(
       "ستظهر طلباتك هنا",
     ),
@@ -997,7 +1038,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ordersTabCompleted": MessageLookupByLibrary.simpleMessage("مكتملة"),
     "ordersTabDrafts": MessageLookupByLibrary.simpleMessage("مسودات"),
     "ordersTitle": MessageLookupByLibrary.simpleMessage("طلباتي"),
-    "ordersWithFor": m5,
+    "ordersWithFor": m6,
     "ordersYourRequests": MessageLookupByLibrary.simpleMessage("طلباتك"),
     "orederPlaced": MessageLookupByLibrary.simpleMessage("تم الطلب"),
     "orederPlacedBody": MessageLookupByLibrary.simpleMessage(
