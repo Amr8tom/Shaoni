@@ -25,6 +25,19 @@ class DAppTheme {
       // iconTheme: ,
       brightness: Brightness.light,
       primaryColor: ColorRes.black,
+
+      /// App green as the default color, so default widgets (loading
+      /// circles, switches, focused fields, dialog buttons) are not purple
+      colorScheme: const ColorScheme.light(
+        primary: ColorRes.primary,
+        onPrimary: ColorRes.white,
+        secondary: ColorRes.primary,
+        onSecondary: ColorRes.white,
+        surface: ColorRes.white,
+        onSurface: ColorRes.textNavy,
+      ),
+      progressIndicatorTheme:
+          const ProgressIndicatorThemeData(color: ColorRes.primary),
       scaffoldBackgroundColor: ColorRes.grey6,
       textTheme: DTextTheme.lightTextTheme,
       chipTheme: DChipTheme.lightChipTheme,
@@ -52,6 +65,8 @@ class DAppTheme {
         surface: ColorRes.darkBackground,
         onSurface: ColorRes.darkTextPrimary,
       ),
+      progressIndicatorTheme:
+          const ProgressIndicatorThemeData(color: ColorRes.darkPrimary),
       textTheme: DTextTheme.darkTextTheme,
       scaffoldBackgroundColor: ColorRes.darkBackground,
       dividerColor: ColorRes.darkBorder,

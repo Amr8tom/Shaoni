@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../common/widgets/forms/form_styles.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/intl.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
@@ -22,9 +23,7 @@ class DateDataWidget extends StatelessWidget {
         /// dates titles and text fields
         Text(
           S.current.date,
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
+          style: DFormStyles.label(context),
         ),
         const Sizer(
           height: 8,
@@ -37,12 +36,12 @@ class DateDataWidget extends StatelessWidget {
             /// birthDate time
             Flexible(
               child: AuthTextField(
-                borderRadius: AppSizes.borderRadiusMd,
+                borderRadius: AppSizes.borderRadiusIcon,
                 hint: S.current.dateBirth,
                 suffixIcon: Icon(
                   Icons.date_range,
-                  size: AppSizes.fontSizeMd,
-                  color: ColorRes.grey2.withValues(alpha: 0.5),
+                  size: AppSizes.iconSm,
+                  color: ColorRes.primary,
                 ),
                 controller: TextEditingController(
                   text: DateFormat('dd/MM/yyyy', S.current.localeee)
@@ -61,12 +60,12 @@ class DateDataWidget extends StatelessWidget {
             /// hijriDate Time
             Flexible(
               child: AuthTextField(
-                borderRadius: AppSizes.borderRadiusMd,
+                borderRadius: AppSizes.borderRadiusIcon,
                 hint: S.current.hijriDate,
                 suffixIcon: Icon(
                   Icons.date_range,
-                  size: AppSizes.fontSizeMd,
-                  color: ColorRes.grey2.withValues(alpha: 0.5),
+                  size: AppSizes.iconSm,
+                  color: ColorRes.primary,
                 ),
                 controller: TextEditingController(
                   text: today.toFormat("yyyy/MMMM/dd"),

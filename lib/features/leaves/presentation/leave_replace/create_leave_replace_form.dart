@@ -35,7 +35,7 @@ class CreateLeaveReplaceForm extends StatelessWidget {
               : S.current.leaveReplaceRequest,
           showBackButton: true,
         ),
-        backgroundColor: ColorRes.grey6,
+        backgroundColor: ColorRes.white,
         body: Builder(
           builder: (context) {
             final controller = context.read<LeaveReplaceCubit>();

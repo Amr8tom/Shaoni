@@ -35,7 +35,7 @@ class CreateVisaRequestForm extends StatelessWidget {
           title: _isEditMode ? S.current.editRequest : S.current.visaRequest,
           showBackButton: true,
         ),
-        backgroundColor: ColorRes.grey6,
+        backgroundColor: ColorRes.white,
         body: Builder(
           builder: (context) {
             final controller = context.read<VisaRequestCubit>();

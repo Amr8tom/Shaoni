@@ -34,7 +34,6 @@ class RequestDataWidget extends StatelessWidget {
                   /// date
                   Flexible(
                     child: AuthTextField(
-                      borderRadius: AppSizes.borderRadiusMd,
                       hint: S.current.permissionDate,
                       suffixIcon: Icon(
                         Icons.date_range,
@@ -73,7 +72,6 @@ class RequestDataWidget extends StatelessWidget {
                   /// time
                   Flexible(
                     child: AuthTextField(
-                      borderRadius: AppSizes.borderRadiusMd,
                       hint: S.current.durationInHours,
                       suffixIcon: Icon(
                         Icons.hourglass_bottom_sharp,
@@ -215,7 +213,6 @@ class RequestDataWidget extends StatelessWidget {
 
               /// request reason (notes) — optional
               AuthTextField(
-                borderRadius: AppSizes.borderRadiusMd,
                 hint: S.current.orderReason,
                 controller: controller.notesController,
                 keyboardType: TextInputType.multiline,

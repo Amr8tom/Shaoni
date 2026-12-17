@@ -239,6 +239,10 @@ class URL {
       '$baseUrl/Request/with-stages/paged/for-outside-working-employee';
   static const String approveRequest = '$baseUrl/Request/status/';
 
+  /// Home "Needs your attention": items waiting on the current user
+  /// (approvals, replacement / kafeel requests, returned for edit).
+  static const String needsAttention = '$baseUrl/NeedsAttention';
+
   /// Ordered workflow statuses for a service (append `?serviceId=`).
   static const String getStatusByServiceId =
       '$baseUrl/Service/get-status-by-serviceId';

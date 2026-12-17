@@ -56,7 +56,8 @@ class QuickServicesSection extends StatelessWidget {
 
         /// Services list (scrolls edge to edge like the design)
         SizedBox(
-          height: AppSizes.quickServiceTileSize * 1.6,
+          /// Room for a 2 line title (long English names)
+          height: AppSizes.quickServiceTileSize * 1.95,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),

@@ -1,8 +1,13 @@
+import 'package:shaoni/core/utils/helpers/service_display_name.dart';
+import 'dart:convert';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/core/constants/service_codes.dart';
 import 'package:shaoni/core/utils/enums/general_status.dart';
+import '../../../../core/local_storage/local_storage.dart';
+import '../../../../core/local_storage/storage_keys.dart';
 import '../../../../core/utils/usecases/base_usecase.dart';
 import '../../domain/entity/service.dart';
 import '../../domain/entity/services_category.dart';
@@ -13,10 +18,38 @@ part 'services_state.dart';
 
 class ServicesCubit extends Cubit<ServicesState> {
   final GetAllPermissionServicesUseCase _getAllServicesUseCase;
+  final LocalStorage _storage;
 
-  ServicesCubit(this._getAllServicesUseCase) : super(const ServicesState()) {
+  ServicesCubit(this._getAllServicesUseCase, this._storage)
+      : super(const ServicesState()) {
+    _loadFavourites();
     getAllServices();
   }
+
+  static final String _favouritesKey = StorageKeys.favouriteServices.name;
+
+  /// Favourites saved on the phone (no API yet)
+  void _loadFavourites() {
+    try {
+      final saved = jsonDecode(_storage.getString(key: _favouritesKey) ?? '[]');
+      if (saved is List) {
+        emit(state.copyWith(favouriteKeys: saved.whereType<String>().toList()));
+      }
+    } catch (_) {}
+  }
+
+  /// Star on a service card
+  Future<void> toggleFavourite(Service service) async {
+    final key = ServicesState.favouriteKeyOf(service);
+    final keys = [...state.favouriteKeys];
+    keys.contains(key) ? keys.remove(key) : keys.add(key);
+    emit(state.copyWith(favouriteKeys: keys));
+    await _storage.cacheString(key: _favouritesKey, value: jsonEncode(keys));
+  }
+
+  /// Star next to the count: show only favourites / show all
+  void toggleFavouritesOnly() =>
+      emit(state.copyWith(showFavouritesOnly: !state.showFavouritesOnly));
 
   /// Search field controller
   final TextEditingController searchController = TextEditingController();

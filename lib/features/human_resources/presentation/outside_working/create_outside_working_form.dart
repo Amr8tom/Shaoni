@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../common/widgets/forms/form_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:shaoni/common/widgets/appbar/header_app_bar.dart';
@@ -47,7 +48,7 @@ class CreateOutsideWorkingForm extends StatelessWidget {
               : S.current.outsideWorkingRequest,
           showBackButton: true,
         ),
-        backgroundColor: ColorRes.grey6,
+        backgroundColor: ColorRes.white,
         body: Builder(
           builder: (context) {
             final cubit = context.read<OutsideWorkingCubit>();
@@ -133,9 +134,7 @@ class CreateOutsideWorkingForm extends StatelessWidget {
                                 /// ── request data ──────────────────────────
                                 Text(
                                   S.current.requestDetails,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium,
+                                  style: DFormStyles.label(context),
                                 ),
                                 const Sizer(height: 12),
                                 const OutsideWorkingRequestDataWidget(),
@@ -144,9 +143,7 @@ class CreateOutsideWorkingForm extends StatelessWidget {
                                 /// ──attendance  ────────────────────
                                 Text(
                                   S.current.duration,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium,
+                                  style: DFormStyles.label(context),
                                 ),
                                 const Sizer(height: 12),
                                 const OutsideWorkingDurationWidget(),
@@ -155,9 +152,7 @@ class CreateOutsideWorkingForm extends StatelessWidget {
                                 /// ── employess ───────────────────────────────
                                 Text(
                                   S.current.employees,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium,
+                                  style: DFormStyles.label(context),
                                 ),
                                 const Sizer(height: 12),
                                 const OutsideWorkingEmployeesWidget(),
@@ -166,9 +161,7 @@ class CreateOutsideWorkingForm extends StatelessWidget {
                                 /// ── tasks ───────────────────────
                                 Text(
                                   S.current.tasksPerEmployee,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium,
+                                  style: DFormStyles.label(context),
                                 ),
                                 const Sizer(height: 12),
                                 const OutsideWorkingTasksWidget(),

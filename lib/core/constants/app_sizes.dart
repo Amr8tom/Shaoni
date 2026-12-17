@@ -97,6 +97,7 @@ class AppSizes {
   static final double authLogoWidth = 205.w;
   static final double sheetHandleWidth = 40.w;
   static final double borderRadiusSheet = 30.r;
+  static final double borderRadiusField = 21.r;
 
   /// Product item dimensions
   static final double productImageSize = 120.sp;

@@ -7,6 +7,7 @@ import 'package:shaoni/core/theme/theme.dart';
 import 'package:shaoni/features/theme/presentation/controller/theme_cubit.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/presentation/controller/my_requests_cubit.dart';
 import 'package:shaoni/features/home/presentation/controller/home_cubit.dart';
+import 'package:shaoni/features/home/presentation/controller/needs_attention/needs_attention_cubit.dart';
 import 'package:upgrader/upgrader.dart';
 
 import '../../../../core/connection/check_for_updates.dart';
@@ -37,6 +38,11 @@ class NavigationMenuScreen extends StatelessWidget {
         BlocProvider(create: (context) => serviceLocator<MyRequestsCubit>()),
         BlocProvider(
           create: (context) => serviceLocator<HomeCubit>(),
+        ),
+
+        /// home "Needs your attention" section
+        BlocProvider(
+          create: (context) => serviceLocator<NeedsAttentionCubit>(),
         ),
 
         /// shared by the approvals tab, its app bar count and the nav badge

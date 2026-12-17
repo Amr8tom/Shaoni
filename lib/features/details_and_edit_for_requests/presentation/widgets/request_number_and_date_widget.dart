@@ -70,10 +70,13 @@ class RequestNumberAndDateWidget extends StatelessWidget {
               ],
             ),
             const Sizer(height: 12),
-            Row(
+
+            /// Side by side when they fit, else one under the other
+            Wrap(
+              spacing: AppSizes.padding,
+              runSpacing: 12,
               children: [
                 OrderTextCard(title: S.current.hijriDate, result: hijriDate),
-                const Sizer(width: 3),
                 OrderTextCard(title: S.current.dateBirth, result: date),
               ],
             ),

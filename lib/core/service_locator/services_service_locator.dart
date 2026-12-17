@@ -34,7 +34,7 @@ class ServicesServiceLocator {
 
     /// controller
     serviceLocator.registerFactory<ServicesCubit>(
-      () => ServicesCubit(serviceLocator()),
+      () => ServicesCubit(serviceLocator(), serviceLocator()),
     );
   }
 }

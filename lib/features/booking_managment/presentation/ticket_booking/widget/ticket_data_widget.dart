@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../common/widgets/forms/form_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
 import 'package:shaoni/core/constants/app_sizes.dart';
@@ -22,7 +23,7 @@ class TicketDataWidget extends StatelessWidget {
           children: [
             Text(
               S.current.requestData,
-              style: Theme.of(context).textTheme.headlineMedium,
+              style: DFormStyles.label(context),
             ),
             const Sizer(height: 16),
 
@@ -59,7 +60,6 @@ class TicketDataWidget extends StatelessWidget {
               label: S.current.taskType,
               hint: S.current.taskType,
               controller: controller.taskTypeController,
-              borderRadius: AppSizes.borderRadiusMd,
               validator: (value) =>
                   (value?.isEmpty ?? true) ? S.current.pleaseEndterValue : null,
             ),
@@ -70,7 +70,6 @@ class TicketDataWidget extends StatelessWidget {
               label: S.current.itinerary,
               hint: S.current.itinerary,
               controller: controller.directionController,
-              borderRadius: AppSizes.borderRadiusMd,
               validator: (value) =>
                   (value?.isEmpty ?? true) ? S.current.pleaseEndterValue : null,
             ),
@@ -81,7 +80,6 @@ class TicketDataWidget extends StatelessWidget {
               label: S.current.notes,
               hint: S.current.notes,
               controller: controller.noteController,
-              borderRadius: AppSizes.borderRadiusMd,
             ),
           ],
         );

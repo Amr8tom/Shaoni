@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../common/widgets/forms/form_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
 import 'package:shaoni/features/booking_managment/presentation/controller/visa_request/visa_request_cubit.dart';
@@ -23,7 +24,7 @@ class VisaDurationWidget extends StatelessWidget {
           children: [
             Text(
               S.current.duration,
-              style: Theme.of(context).textTheme.headlineMedium,
+              style: DFormStyles.label(context),
             ),
             const Sizer(height: 16),
             Row(

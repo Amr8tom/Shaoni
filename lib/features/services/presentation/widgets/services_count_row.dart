@@ -5,8 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/app_sizes.dart';
 import '../../../../generated/l10n.dart';
 import '../controllers/services_cubit.dart';
+import 'services_favourites_filter.dart';
 
-/// "N services" line above the grid.
+/// "N services" + favourites filter above the grid.
 class ServicesCountRow extends StatelessWidget {
   const ServicesCountRow({super.key});
 
@@ -16,16 +17,21 @@ class ServicesCountRow extends StatelessWidget {
       (ServicesCubit cubit) => cubit.state.filteredServices.length,
     );
 
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: Text(
-        '$count ${S.current.servicesCount}',
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: context.colors.textPrimary,
-              fontWeight: FontWeight.w500,
-              fontSize: AppSizes.iconXs,
-            ),
-      ),
+    return Row(
+      children: [
+        Text(
+          '$count ${S.current.servicesCount}',
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: context.colors.textPrimary,
+                fontWeight: FontWeight.w500,
+                fontSize: AppSizes.iconXs,
+              ),
+        ),
+        const Spacer(),
+
+        /// Favourites filter
+        const ServicesFavouritesFilter(),
+      ],
     );
   }
 }

@@ -5,9 +5,12 @@ import '../../../../../core/constants/colors.dart';
 
 /// Round avatar with the first letters of the requester's name (e.g. "OA").
 class RequesterInitials extends StatelessWidget {
-  const RequesterInitials({super.key, required this.name});
+  const RequesterInitials({super.key, required this.name, this.initials});
 
   final String name;
+
+  /// Ready-made letters from the API (e.g. "OA"); built from [name] if empty
+  final String? initials;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +34,8 @@ class RequesterInitials extends StatelessWidget {
   }
 
   String _initials() {
+    final given = initials?.trim() ?? '';
+    if (given.isNotEmpty) return given.toUpperCase();
     final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty);
     if (parts.isEmpty) return '';
     final first = parts.first[0];

@@ -20,19 +20,23 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(count) => "Waiting ${count}d";
+  static String m0(done, total) => "Approval ${done} of ${total}";
 
-  static String m1(count) => "Waiting ${count}h";
+  static String m1(count) => "Waiting ${count}d";
 
-  static String m2(days, hours) => "${days}d ${hours}h";
+  static String m2(count) => "Waiting ${count}h";
 
-  static String m3(hours) => "${hours}h";
+  static String m3(days, hours) => "${days}d ${hours}h";
 
-  static String m4(count) => "${count} alerts";
+  static String m4(hours) => "${hours}h";
 
-  static String m5(count) => "${count} requests";
+  static String m5(number) => "Approve request ${number}?";
 
-  static String m6(name, duration) => "With ${name} for ${duration}";
+  static String m6(count) => "${count} alerts";
+
+  static String m7(count) => "${count} requests";
+
+  static String m8(name, duration) => "With ${name} for ${duration}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -112,6 +116,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "appName": MessageLookupByLibrary.simpleMessage("teaa"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Teaa Client"),
     "applicantName": MessageLookupByLibrary.simpleMessage("Applicant"),
+    "approvalPath": MessageLookupByLibrary.simpleMessage("Approval path"),
+    "approvalStepOf": m0,
     "approvalsDone": MessageLookupByLibrary.simpleMessage("Decided"),
     "approvalsEmptySubtitle": MessageLookupByLibrary.simpleMessage(
       "New requests will appear here",
@@ -124,8 +130,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "View all approvals",
     ),
     "approvalsTitle": MessageLookupByLibrary.simpleMessage("Approvals"),
-    "approvalsWaitingDays": m0,
-    "approvalsWaitingHours": m1,
+    "approvalsWaitingDays": m1,
+    "approvalsWaitingHours": m2,
     "approvedLabel": MessageLookupByLibrary.simpleMessage("Approved"),
     "approvedRequest": MessageLookupByLibrary.simpleMessage("Approved Request"),
     "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
@@ -388,7 +394,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "date": MessageLookupByLibrary.simpleMessage("date"),
     "date05": MessageLookupByLibrary.simpleMessage("05/17/2024  06:30PM"),
     "date15": MessageLookupByLibrary.simpleMessage("15/04/2024"),
-    "dateBirth": MessageLookupByLibrary.simpleMessage("Date of Brith"),
+    "dateBirth": MessageLookupByLibrary.simpleMessage("Gregorian Date"),
     "day": MessageLookupByLibrary.simpleMessage("day"),
     "days": MessageLookupByLibrary.simpleMessage("days"),
     "delayedCash": MessageLookupByLibrary.simpleMessage("Delayed Cash"),
@@ -470,8 +476,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "   Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu",
     ),
     "duration": MessageLookupByLibrary.simpleMessage("Duration"),
-    "durationDaysHours": m2,
-    "durationHours": m3,
+    "durationDaysHours": m3,
+    "durationHours": m4,
     "durationInHours": MessageLookupByLibrary.simpleMessage("Duration (Hours)"),
     "duringWorkHours": MessageLookupByLibrary.simpleMessage(
       "During working hours: leaving and returning on the same day (quick medical appointment).",
@@ -630,6 +636,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Forget Password",
     ),
     "forgetReason": MessageLookupByLibrary.simpleMessage("Forget Reason"),
+    "formAttachFile": MessageLookupByLibrary.simpleMessage("Attach file"),
     "foul": MessageLookupByLibrary.simpleMessage("Foul and Falafel"),
     "found": MessageLookupByLibrary.simpleMessage("Lost & found"),
     "full": MessageLookupByLibrary.simpleMessage("Full Name"),
@@ -699,6 +706,19 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
     "homeAttendanceProof": MessageLookupByLibrary.simpleMessage("Attendance"),
+    "homeAttentionApproveConfirm": m5,
+    "homeAttentionApproved": MessageLookupByLibrary.simpleMessage(
+      "Request approved",
+    ),
+    "homeAttentionEmpty": MessageLookupByLibrary.simpleMessage(
+      "Nothing needs your attention right now",
+    ),
+    "homeAttentionReasonRequired": MessageLookupByLibrary.simpleMessage(
+      "Please write the rejection reason",
+    ),
+    "homeAttentionRejected": MessageLookupByLibrary.simpleMessage(
+      "Request rejected",
+    ),
     "homeCarPermission": MessageLookupByLibrary.simpleMessage("Car permission"),
     "homeEdit": MessageLookupByLibrary.simpleMessage("Edit"),
     "homeExitPermission": MessageLookupByLibrary.simpleMessage(
@@ -718,19 +738,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "homeNoRequests": MessageLookupByLibrary.simpleMessage("No requests yet"),
     "homeProductRequest": MessageLookupByLibrary.simpleMessage("New product"),
     "homeQuickServices": MessageLookupByLibrary.simpleMessage("Quick services"),
-    "homeSampleRequesterName": MessageLookupByLibrary.simpleMessage(
-      "Omar Al-Harbi",
-    ),
-    "homeSampleReturnedNumber": MessageLookupByLibrary.simpleMessage("EP-1042"),
-    "homeSampleReturnedTitle": MessageLookupByLibrary.simpleMessage(
-      "Muath: Exit permission",
-    ),
-    "homeSampleSubstituteSubtitle": MessageLookupByLibrary.simpleMessage(
-      "Coverage Nov 13-14",
-    ),
-    "homeSampleSubstituteTitle": MessageLookupByLibrary.simpleMessage(
-      "Substitute request from Omar Al-Harbi",
-    ),
     "homeShowAll": MessageLookupByLibrary.simpleMessage("Show all"),
     "homeSubtitle": MessageLookupByLibrary.simpleMessage(
       "All employee services in your pocket",
@@ -1031,7 +1038,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "notesLabel": MessageLookupByLibrary.simpleMessage("Notes"),
     "notification": MessageLookupByLibrary.simpleMessage("Notifications"),
     "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
-    "notificationsCount": m4,
+    "notificationsCount": m6,
     "notificationsEmptySubtitle": MessageLookupByLibrary.simpleMessage(
       "Your notifications will appear here",
     ),
@@ -1084,7 +1091,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "orderStatus": MessageLookupByLibrary.simpleMessage("Order Status"),
     "orderType": MessageLookupByLibrary.simpleMessage("Order Type"),
     "orders": MessageLookupByLibrary.simpleMessage("Orders"),
-    "ordersCount": m5,
+    "ordersCount": m7,
     "ordersEmptySubtitle": MessageLookupByLibrary.simpleMessage(
       "Your requests will appear here",
     ),
@@ -1098,7 +1105,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ordersTabCompleted": MessageLookupByLibrary.simpleMessage("Completed"),
     "ordersTabDrafts": MessageLookupByLibrary.simpleMessage("Drafts"),
     "ordersTitle": MessageLookupByLibrary.simpleMessage("My requests"),
-    "ordersWithFor": m6,
+    "ordersWithFor": m8,
     "ordersYourRequests": MessageLookupByLibrary.simpleMessage("Your requests"),
     "orederPlaced": MessageLookupByLibrary.simpleMessage("Oreder Placed"),
     "orederPlacedBody": MessageLookupByLibrary.simpleMessage(
@@ -1673,6 +1680,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "srAbd": MessageLookupByLibrary.simpleMessage(
       "Supervisor:  Abdelsalam Sleim",
     ),
+    "stageRejected": MessageLookupByLibrary.simpleMessage("Rejected"),
     "stagnantCategories": MessageLookupByLibrary.simpleMessage(
       "Stagnant categories",
     ),

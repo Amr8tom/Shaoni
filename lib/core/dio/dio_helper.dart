@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shaoni/core/local_storage/local_storage.dart';
 import 'package:shaoni/core/local_storage/storage_keys.dart';
 import '../error/failure.dart';
+import '../../generated/l10n.dart';
 
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
@@ -36,6 +37,45 @@ class DioHelper {
         "App-Language": _language,
       };
 
+  bool _isSuccess(int? code) => code != null && code >= 200 && code < 300;
+
+  /// Reads a readable message from an error response body
+  ServerFailure _failureFromResponse(Response? response) {
+    final data = response?.data;
+    String? message;
+    if (data is Map) {
+      final errors = data['errors'];
+      message = data['message']?.toString() ??
+          data['title']?.toString() ??
+          (errors is List && errors.isNotEmpty
+              ? errors.first.toString()
+              : null);
+    } else if (data is String && data.trim().isNotEmpty && data.length < 300) {
+      message = data;
+    }
+    return ServerFailure(
+      message: (message == null || message.trim().isEmpty)
+          ? S.current.error
+          : message,
+    );
+  }
+
+  /// Turns a Dio error (no internet, timeout, bad status) into a ServerFailure
+  /// so every repository's `on ServerFailure` catch receives it.
+  ServerFailure _failureFromDio(DioException e) {
+    switch (e.type) {
+      case DioExceptionType.connectionError:
+      case DioExceptionType.connectionTimeout:
+      case DioExceptionType.sendTimeout:
+      case DioExceptionType.receiveTimeout:
+        return ServerFailure(message: S.current.noInternetConnection);
+      case DioExceptionType.badResponse:
+        return _failureFromResponse(e.response);
+      default:
+        return ServerFailure(message: S.current.error);
+    }
+  }
+
   Future getData({
     required String url,
     bool isHeader = true,
@@ -54,10 +94,8 @@ class DioHelper {
       if (response.statusCode == 200) {
         return response.data;
       }
-    } on DioException {
-      throw ServerFailure(
-        message: '================== server failure =============',
-      );
+    } on DioException catch (e) {
+      throw _failureFromDio(e);
     }
   }
 
@@ -76,25 +114,13 @@ class DioHelper {
           headers: _headers,
         ),
       );
-      if (response.statusCode == 204 ||
-          response.statusCode == 200 ||
-          response.statusCode == 201) {
-        return response.data;
-      } else if (response.statusCode == 403 ||
-          response.statusCode == 401 ||
-          response.statusCode == 400) {
-        if (response is String) {
-          throw ServerFailure.fromString(response.data);
-        } else {
-          throw ServerFailure.fromMap(response.data);
-        }
-      } else if (response.statusCode == 400) {
-        throw ServerFailure(message: "server failure");
+      if (_isSuccess(response.statusCode)) {
+        return response.data is Map<String, dynamic> ? response.data : null;
       }
-    } on DioException {
-      rethrow;
+      throw _failureFromResponse(response);
+    } on DioException catch (e) {
+      throw _failureFromDio(e);
     }
-    return null;
   }
 
   Future<dynamic> postDataWithStringBody({
@@ -151,17 +177,12 @@ class DioHelper {
           },
         ),
       );
-      if (response.statusCode == 204 ||
-          response.statusCode == 200 ||
-          response.statusCode == 201) {
-      } else if (response.statusCode == 403) {
-        throw ServerFailure(
-          message: '================== server failure =============',
-        );
+      if (!_isSuccess(response.statusCode)) {
+        throw _failureFromResponse(response);
       }
-      return response.data;
-    } on DioException {
-      rethrow;
+      return response.data is Map<String, dynamic> ? response.data : null;
+    } on DioException catch (e) {
+      throw _failureFromDio(e);
     }
   }
 
@@ -202,13 +223,17 @@ class DioHelper {
     required String url,
     Map<String, dynamic>? body,
   }) async {
-    return await dio.put(
-      url,
-      data: body,
-      options: Options(
-        headers: _headers,
-      ),
-    );
+    try {
+      return await dio.put(
+        url,
+        data: body,
+        options: Options(
+          headers: _headers,
+        ),
+      );
+    } on DioException catch (e) {
+      throw _failureFromDio(e);
+    }
   }
 
   Future<Response> patchData({

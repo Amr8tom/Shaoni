@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../common/widgets/forms/form_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/features/human_resources/presentation/car_permission/widget/car_request_data_widget.dart';
 import '../../../../common/widgets/appbar/header_app_bar.dart';
@@ -36,7 +37,7 @@ class CreateCarPermissionScreen extends StatelessWidget {
               _isEditMode ? S.current.editRequest : S.current.carPermitRequest,
           showBackButton: true,
         ),
-        backgroundColor: ColorRes.grey6,
+        backgroundColor: ColorRes.white,
         body: Builder(
           builder: (context) {
             final controller = context.read<CarPermissionCubit>();
@@ -133,8 +134,7 @@ class CreateCarPermissionScreen extends StatelessWidget {
                               /// Request details title
                               Text(
                                 S.current.requestDetails,
-                                style:
-                                    Theme.of(context).textTheme.headlineMedium,
+                                style: DFormStyles.label(context),
                               ),
                               const Sizer(height: 16),
 

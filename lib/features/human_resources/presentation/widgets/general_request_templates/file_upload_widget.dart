@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../../../../common/widgets/forms/form_styles.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shaoni/core/constants/asset_resources.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
 import 'package:shaoni/core/constants/app_sizes.dart';
 import 'package:shaoni/core/constants/colors.dart';
@@ -31,9 +34,9 @@ class _FileUploadWidgetState extends State<FileUploadWidget> {
         if (widget.title != '')
           Text(
             widget.title ?? S.current.attachments,
-            style: Theme.of(context).textTheme.headlineMedium,
+            style: DFormStyles.label(context),
           ),
-        if (widget.title != '') const Sizer(height: 16),
+        if (widget.title != '') const Sizer(height: 8),
 
         /// Upload box
         GestureDetector(
@@ -66,36 +69,35 @@ class _FileUploadWidgetState extends State<FileUploadWidget> {
               if (!mounted) return;
             }
           },
+
+          /// "+ إرفاق ملف" row (new design)
           child: Container(
             width: double.infinity,
-            padding: EdgeInsets.all(AppSizes.padding * 1.5),
+            height: AppSizes.actionButtonHeight * 0.95,
+            padding: EdgeInsets.symmetric(horizontal: AppSizes.padding),
             decoration: BoxDecoration(
-              border: Border.all(
-                color: ColorRes.primary.withValues(alpha: 0.3),
-                width: 2,
-              ),
-              borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
-              color: ColorRes.primary.withValues(alpha: 0.05),
+              border: Border.all(color: ColorRes.borderLight),
+              borderRadius: BorderRadius.circular(AppSizes.borderRadiusIcon),
+              color: ColorRes.surfaceLight,
             ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
+            child: Row(
               children: [
-                Icon(
-                  Icons.cloud_upload_outlined,
-                  size: 48,
-                  color: ColorRes.primary,
+                SvgPicture.asset(
+                  AssetRes.formAttachPlusIcon,
+                  width: AppSizes.iconSm,
+                  height: AppSizes.iconSm,
+                  colorFilter: const ColorFilter.mode(
+                    ColorRes.primary,
+                    BlendMode.srcIn,
+                  ),
                 ),
-                const Sizer(height: 12),
+                const Sizer(width: 8),
                 Text(
-                  S.current.uploadFileSelect,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: ColorRes.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                  textAlign: TextAlign.center,
+                  S.current.formAttachFile,
+                  style: DFormStyles.hint(context)?.copyWith(
+                    fontSize: AppSizes.iconXs * 0.83,
+                  ),
                 ),
-                const Sizer(height: 8),
               ],
             ),
           ),
@@ -103,22 +105,23 @@ class _FileUploadWidgetState extends State<FileUploadWidget> {
 
         /// Display selected file
         if (_pickedFile != null) ...[
-          const Sizer(height: 16),
+          const Sizer(height: 10),
           Container(
-            padding: EdgeInsets.all(AppSizes.padding),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSizes.padding,
+              vertical: AppSizes.padding * 0.6,
+            ),
             decoration: BoxDecoration(
-              border: Border.all(
-                color: ColorRes.grey2.withValues(alpha: 0.2),
-              ),
-              borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
-              color: ColorRes.grey6,
+              border: Border.all(color: ColorRes.borderLight),
+              borderRadius: BorderRadius.circular(AppSizes.borderRadiusIcon),
+              color: ColorRes.surfaceLight,
             ),
             child: Row(
               children: [
                 Icon(
                   _getFileIcon(_pickedFile!.extension ?? ''),
                   color: ColorRes.primary,
-                  size: 32,
+                  size: AppSizes.iconMd,
                 ),
                 const Sizer(width: 12),
                 Expanded(
@@ -127,17 +130,15 @@ class _FileUploadWidgetState extends State<FileUploadWidget> {
                     children: [
                       Text(
                         _pickedFile!.name,
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
+                        style: DFormStyles.value(context),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
                         _formatFileSize(_pickedFile!.size),
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: ColorRes.grey2.withValues(alpha: 0.6),
-                            ),
+                        style: DFormStyles.hint(context)?.copyWith(
+                          fontSize: AppSizes.fontSizeTiny,
+                        ),
                       ),
                     ],
                   ),
@@ -157,7 +158,8 @@ class _FileUploadWidgetState extends State<FileUploadWidget> {
                   },
                   child: Icon(
                     Icons.close,
-                    color: ColorRes.grey2.withValues(alpha: 0.5),
+                    size: AppSizes.iconSm * 1.1,
+                    color: ColorRes.textHint,
                   ),
                 ),
               ],

@@ -123,6 +123,11 @@ final class MyRequestsState extends Equatable {
         item.request?.requestNumber,
         item.service?.nameAr,
         item.service?.nameEn,
+        serviceDisplayName(
+          nameAr: item.service?.nameAr,
+          nameEn: item.service?.nameEn,
+          code: item.service?.code,
+        ),
       ].any((text) => (text ?? '').toLowerCase().contains(query));
     }).toList();
   }

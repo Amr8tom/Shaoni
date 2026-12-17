@@ -1101,11 +1101,12 @@
   "homeExitPermission": "إذن خروج",
   "homeCarPermission": "تصريح مركبة",
   "homeNoRequests": "لا توجد طلبات حالياً",
-  "homeSampleRequesterName": "Omar Al-Harbi",
-  "homeSampleSubstituteTitle": "طلب بديل من عمر الحربي",
-  "homeSampleSubstituteSubtitle": "تغطية 13-14 نوفمبر",
-  "homeSampleReturnedTitle": "مُعاذ: إذن خروج",
-  "homeSampleReturnedNumber": "EP-1042",
+  "homeAttentionEmpty": "لا يوجد ما يحتاج انتباهك حالياً",
+  "homeAttentionApproved": "تمت الموافقة على الطلب",
+  "homeAttentionRejected": "تم رفض الطلب",
+  "homeAttentionApproveConfirm": "هل تريد الموافقة على الطلب {number}؟",
+  "@homeAttentionApproveConfirm": {"placeholders": {"number": {"type": "String"}}},
+  "homeAttentionReasonRequired": "يرجى كتابة سبب الرفض",
   "servicesTitle": "الخدمات",
   "servicesSubtitle": "عرض كل الخدمات",
   "servicesSearchHint": "ابحث عن خدمة",
@@ -1182,5 +1183,15 @@
   "notificationsEmptyTitle": "لا توجد إشعارات",
   "notificationsEmptySubtitle": "ستظهر إشعاراتك هنا",
   "changePasswordTitle": "تغيير كلمة المرور",
-  "changePasswordSubtitle": "اختر كلمة مرور جديدة لحسابك"
+  "changePasswordSubtitle": "اختر كلمة مرور جديدة لحسابك",
+  "formAttachFile": "إرفاق ملف",
+  "approvalPath": "مسار الموافقات",
+  "approvalStepOf": "الموافقة {done} من {total}",
+  "@approvalStepOf": {
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "stageRejected": "مرفوض"
 }

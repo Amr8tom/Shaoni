@@ -13,6 +13,7 @@ import '../../../home/presentation/widgets/order_text_card.dart';
 import '../../domain/entities/outside_working_details.dart';
 import '../../domain/use_cases/outside_working_line_action_use_case.dart';
 import '../controller/my_requests_cubit.dart';
+import 'review_actions/review_action_pill.dart';
 
 class OutsideWorkingDetailsWidget extends StatelessWidget {
   const OutsideWorkingDetailsWidget({super.key});
@@ -363,34 +364,24 @@ class _LineActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final isManager = context.read<MyRequestsCubit>().isManagerUser;
 
+    /// Same buttons as the request review actions (approve / reject)
     return Row(
       children: [
         Expanded(
-          child: OutlinedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: ColorRes.primary,
-              foregroundColor: ColorRes.white,
-            ),
-            onPressed: () => _run(
-              context,
-              action: _approveAction(isManager),
-            ),
-            child: Text(isManager ? S.current.managerAccept : S.current.accept,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: ColorRes.white, fontWeight: FontWeight.bold)),
+          child: ReviewActionPill(
+            label: isManager ? S.current.managerAccept : S.current.accept,
+            iconPath: AssetRes.reviewApproveIcon,
+            style: ReviewActionStyle.approve,
+            onTap: () => _run(context, action: _approveAction(isManager)),
           ),
         ),
-        const Sizer(width: 10),
+        const Sizer(width: 12),
         Expanded(
-          child: OutlinedButton(
-            style: OutlinedButton.styleFrom(
-              foregroundColor: ColorRes.error,
-              side: BorderSide(color: ColorRes.error),
-            ),
-            onPressed: () => _refuse(context, isManager),
-            child: Text(isManager ? S.current.managerReject : S.current.reject,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: ColorRes.error, fontWeight: FontWeight.bold)),
+          child: ReviewActionPill(
+            label: isManager ? S.current.managerReject : S.current.reject,
+            iconPath: AssetRes.reviewRejectIcon,
+            style: ReviewActionStyle.danger,
+            onTap: () => _refuse(context, isManager),
           ),
         ),
       ],

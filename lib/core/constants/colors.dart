@@ -99,6 +99,7 @@ class ColorRes {
   static const Color successLight = Color(0xFFDFF6E2);
   static const Color initialsBlue = Color(0xFF2563EB);
   static const Color rejectedRed = Color(0xFFDC2626);
+  static const Color stageLine = Color(0xFFCDD0D5);
   static const Color cardSurface = Color(0xFFF8F9FA);
   static const Color infoBlueLight = Color(0xFFDFF0F6);
   static const Color logoutRedLight = Color(0xFFFFE6E3);

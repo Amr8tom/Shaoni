@@ -44,13 +44,14 @@ class ComplaintRequestDetailsWidget extends StatelessWidget {
               const Sizer(height: 12),
 
               /// Row 1 — request status + complaint type.
-              Row(
+              Wrap(
+                spacing: AppSizes.padding,
+                runSpacing: 12,
                 children: [
                   OrderTextCard(
                     title: S.current.requestState,
                     result: complaint?.state ?? '',
                   ),
-                  const Sizer(width: 10),
                   OrderTextCard(
                     title: S.current.complaintTypeLabel,
                     result: complaint?.complaintType ?? '',

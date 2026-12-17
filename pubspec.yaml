@@ -133,6 +133,7 @@ flutter:
     - assets/images/svgs/splash/
     - assets/images/svgs/request_details/
     - assets/images/svgs/auth/
+    - assets/images/svgs/forms/
     - assets/images/pngs/splash/
     - assets/images/jpg/
     - assets/images/pngs/social_images/

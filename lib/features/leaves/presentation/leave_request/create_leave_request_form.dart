@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../common/widgets/forms/form_styles.dart';
 import 'package:shaoni/core/utils/helpers/form_validation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/widgets/appbar/header_app_bar.dart';
@@ -36,7 +37,7 @@ class CreateLeaveRequestForm extends StatelessWidget {
               _isEditMode ? S.current.editRequest : S.current.leaveRequestTitle,
           showBackButton: true,
         ),
-        backgroundColor: ColorRes.grey6,
+        backgroundColor: ColorRes.white,
         body: Builder(
           builder: (context) {
             final controller = context.read<LeaveRequestCubit>();
@@ -103,9 +104,7 @@ class CreateLeaveRequestForm extends StatelessWidget {
                               const LeaveRequestDataWidget(),
                               const Sizer(height: 35),
                               Text(S.current.attachments,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium),
+                                  style: DFormStyles.label(context)),
                               const Sizer(height: 16),
                               FileUploadWidget(
                                 title: '',

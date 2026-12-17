@@ -154,12 +154,11 @@ class _TicketLineCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
         border: Border.all(color: ColorRes.grey5),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Wrap(
+        spacing: AppSizes.padding,
+        runSpacing: 12,
         children: [
           Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
             children: [
               OrderTextCard(
                 title: S.current.employee,

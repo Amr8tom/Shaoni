@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../common/widgets/sized_boxes/sizer.dart';
 import '../../../../core/constants/app_sizes.dart';
-import '../../../../core/constants/asset_resources.dart';
 import '../../../../core/constants/colors.dart';
 import '../models/onboarding_model.dart';
 
+/// One onboarding page: illustration on a soft mint panel,
+/// gold line (like the splash), title and description.
 class OnboardingPageWidget extends StatelessWidget {
   final OnboardingModel page;
 
@@ -12,94 +15,62 @@ class OnboardingPageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: double.infinity,
-      color: ColorRes.yellow,
-      child: Stack(
+    final textTheme = Theme.of(context).textTheme;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: AppSizes.screenPadding),
+      child: Column(
         children: [
-          ///  Background Image
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: Image.asset(
-              AssetRes.backGroundImage,
-              width: AppSizes.fullWidth,
-              fit: BoxFit.fitWidth,
+          /// Illustration
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(AppSizes.padding * 1.5),
+              decoration: BoxDecoration(
+                color: ColorRes.mintLight,
+                borderRadius: BorderRadius.circular(AppSizes.borderRadiusXXLg),
+              ),
+              child: Image.asset(page.imagePath, fit: BoxFit.contain),
             ),
           ),
+          const Sizer(height: 28),
 
-          Column(
-            children: [
-              /// Top section with illustration
-              Expanded(
-                flex: 10,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: AppSizes.xl,
-                    vertical: AppSizes.xl,
-                  ),
-                  child: Center(
-                    child: Image.asset(page.imagePath, fit: BoxFit.contain),
-                  ),
-                ),
-              ),
+          /// Gold line
+          Container(
+            width: AppSizes.splashDividerWidth,
+            height: AppSizes.splashDividerHeight,
+            decoration: BoxDecoration(
+              color: ColorRes.iconBorderPrimary,
+              borderRadius: BorderRadius.circular(AppSizes.splashDividerHeight),
+            ),
+          ),
+          const Sizer(height: 16),
 
-              /// Bottom section with text content
-              Expanded(
-                flex: 5,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: ColorRes.white,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(40),
-                      topRight: Radius.circular(40),
-                    ),
-                  ),
-                  width: double.infinity,
-                  padding: EdgeInsets.only(
-                    left: AppSizes.xl,
-                    right: AppSizes.xl,
-                    top: AppSizes.xl,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Sizer(
-                        height: 10,
-                      ),
+          /// Title
+          Text(
+            page.title,
+            textAlign: TextAlign.center,
+            style: textTheme.headlineMedium?.copyWith(
+              color: ColorRes.textNavy,
+              fontWeight: FontWeight.w700,
+              fontSize: 22.sp,
+              overflow: TextOverflow.visible,
+            ),
+          ),
+          const Sizer(height: 12),
 
-                      /// Title
-                      Text(
-                        page.title,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.headlineLarge!.copyWith(letterSpacing: 1.2),
-                        textAlign: TextAlign.center,
-                        maxLines: 5,
-                      ),
-
-                      const Sizer(height: 40),
-
-                      /// Description
-                      Flexible(
-                        fit: FlexFit.tight,
-                        child: Text(
-                          page.description,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge!
-                              .copyWith(color: ColorRes.darkGrey, height: 1.5),
-                          maxLines: 7,
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+          /// Description: full text on as many lines as needed
+          /// (the app text style has an ellipsis, so turn it off here)
+          Text(
+            page.description,
+            textAlign: TextAlign.center,
+            softWrap: true,
+            style: textTheme.bodyMedium?.copyWith(
+              color: ColorRes.textNavy.withValues(alpha: 0.6),
+              fontSize: 14.sp,
+              height: 1.7,
+              overflow: TextOverflow.visible,
+            ),
           ),
         ],
       ),

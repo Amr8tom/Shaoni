@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../../common/widgets/sized_boxes/sizer.dart';
-import '../../../../../core/constants/app_sizes.dart';
 import '../../../../../core/utils/helpers/arabic_to_english_number_formatter.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../../auth/presentation/widgets/auth_text_filed.dart';
@@ -24,7 +23,6 @@ class LoanPaymentPeriodField extends StatelessWidget {
         AuthTextField(
           hint: S.current.loanPaymentPeriod,
           controller: cubit.paymentPeriodController,
-          borderRadius: AppSizes.borderRadiusMd,
           keyboardType: TextInputType.number,
           inputFormatters: [
             ArabicToEnglishNumberFormatter(),

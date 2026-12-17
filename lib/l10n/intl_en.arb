@@ -229,7 +229,7 @@
   "submitRequest": "Submit Request",
   "forget": "Forget Password ?",
   "verifiedAccount": "Verified Account",
-  "dateBirth": "Date of Brith",
+  "dateBirth": "Gregorian Date",
   "mm": "MM-DD-YYYY",
   "verify": "Verify Account",
   "supervisor": "Supervisor:",
@@ -1097,11 +1097,12 @@
   "homeExitPermission": "Exit permission",
   "homeCarPermission": "Car permission",
   "homeNoRequests": "No requests yet",
-  "homeSampleRequesterName": "Omar Al-Harbi",
-  "homeSampleSubstituteTitle": "Substitute request from Omar Al-Harbi",
-  "homeSampleSubstituteSubtitle": "Coverage Nov 13-14",
-  "homeSampleReturnedTitle": "Muath: Exit permission",
-  "homeSampleReturnedNumber": "EP-1042",
+  "homeAttentionEmpty": "Nothing needs your attention right now",
+  "homeAttentionApproved": "Request approved",
+  "homeAttentionRejected": "Request rejected",
+  "homeAttentionApproveConfirm": "Approve request {number}?",
+  "@homeAttentionApproveConfirm": {"placeholders": {"number": {"type": "String"}}},
+  "homeAttentionReasonRequired": "Please write the rejection reason",
   "servicesTitle": "Services",
   "servicesSubtitle": "View all services",
   "servicesSearchHint": "Search for a service",
@@ -1178,5 +1179,15 @@
   "notificationsEmptyTitle": "No notifications",
   "notificationsEmptySubtitle": "Your notifications will appear here",
   "changePasswordTitle": "Change password",
-  "changePasswordSubtitle": "Choose a new password for your account"
+  "changePasswordSubtitle": "Choose a new password for your account",
+  "formAttachFile": "Attach file",
+  "approvalPath": "Approval path",
+  "approvalStepOf": "Approval {done} of {total}",
+  "@approvalStepOf": {
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "stageRejected": "Rejected"
 }

@@ -9,7 +9,7 @@ import '../../../../../core/extensions/theme_extension.dart';
 /// Look of a review button
 enum ReviewActionStyle { approve, neutral, danger }
 
-/// Rounded review button (approve / return for edit / reject).
+/// Review button (approve / return for edit / reject) in the app button style.
 class ReviewActionPill extends StatelessWidget {
   const ReviewActionPill({
     super.key,
@@ -26,6 +26,10 @@ class ReviewActionPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Same colors as the app buttons in the design:
+    // approve = solid green (login / submit button),
+    // reject = light red tile with red text (profile logout),
+    // neutral = white with a light border.
     final (background, border, foreground) = switch (style) {
       ReviewActionStyle.approve => (
           context.colors.primary,
@@ -38,12 +42,12 @@ class ReviewActionPill extends StatelessWidget {
           context.colors.textSecondary,
         ),
       ReviewActionStyle.danger => (
-          ColorRes.rejectedRed.withValues(alpha: 0.1),
-          ColorRes.rejectedRed,
+          context.colors.logoutTile,
+          context.colors.logoutTile,
           ColorRes.rejectedRed,
         ),
     };
-    final radius = BorderRadius.circular(AppSizes.actionButtonHeight / 2);
+    final radius = BorderRadius.circular(AppSizes.borderRadiusLg);
     final iconSize = AppSizes.iconSm;
 
     return Material(
@@ -69,15 +73,20 @@ class ReviewActionPill extends StatelessWidget {
                 colorFilter: ColorFilter.mode(foreground, BlendMode.srcIn),
               ),
               const Sizer(width: 6),
+
+              /// shrink long labels (e.g. "Return for edit") instead of cutting
               Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: foreground,
-                        fontSize: AppSizes.iconXs,
-                      ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: foreground,
+                          fontSize: AppSizes.iconXs,
+                          fontWeight: FontWeight.w500,
+                        ),
+                  ),
                 ),
               ),
             ],

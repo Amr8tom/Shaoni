@@ -270,6 +270,10 @@ class AssetRes {
       'assets/images/svgs/home/ic_fingerprint_small.svg';
 
   /// Services (new design)
+  static const String serviceStarOutlineIcon =
+      'assets/images/svgs/services/ic_star_outline.svg';
+  static const String serviceStarFilledIcon =
+      'assets/images/svgs/services/ic_star_filled.svg';
   static const String servicesSearchIcon =
       'assets/images/svgs/services/ic_search.svg';
   static const String serviceProductRequestIcon =
@@ -320,11 +324,21 @@ class AssetRes {
       'assets/images/svgs/request_details/ic_return_edit.svg';
   static const String reviewRejectIcon =
       'assets/images/svgs/request_details/ic_reject.svg';
+  static const String stagePendingIcon =
+      'assets/images/svgs/request_details/ic_stage_pending.svg';
+  static const String stageDoneIcon =
+      'assets/images/svgs/request_details/ic_stage_done.svg';
 
   /// Auth + notifications (new design)
   static const String authEyeIcon = 'assets/images/svgs/auth/ic_eye.svg';
   static const String notificationBellIcon =
       'assets/images/svgs/auth/ic_notification_bell.svg';
+
+  /// Request forms (new design)
+  static const String formSubmitArrowIcon =
+      'assets/images/svgs/forms/ic_submit_arrow.svg';
+  static const String formAttachPlusIcon =
+      'assets/images/svgs/forms/ic_attach_plus.svg';
 
   /// Splash (new design)
   static const String splashMwlLogo = 'assets/images/pngs/splash/splash_logo.png';

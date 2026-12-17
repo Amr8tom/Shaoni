@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:shaoni/features/details_and_edit_for_requests/domain/entities/request.dart';
 import '../../../services/domain/entity/service.dart';
 import 'current_status.dart';
+import 'elapsed_time.dart';
 import 'extra_data.dart';
 import 'history.dart';
 
@@ -15,6 +16,9 @@ class RequestWithStage extends Equatable {
   final List<History>? histories;
   final CurrentStatus? currentStatus;
 
+  /// Time since the request was created (from the server)
+  final ElapsedTime? elapsedTime;
+
   const RequestWithStage({
     required this.odooStageId,
     this.extraData,
@@ -24,6 +28,7 @@ class RequestWithStage extends Equatable {
     this.service,
     this.histories,
     this.currentStatus,
+    this.elapsedTime,
   });
 
   @override
@@ -36,5 +41,6 @@ class RequestWithStage extends Equatable {
         request,
         service,
         histories,
+        elapsedTime,
       ];
 }

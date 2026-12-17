@@ -53,15 +53,20 @@ class LanguageSegment extends StatelessWidget {
           color: isSelected ? context.colors.mint : null,
           borderRadius: BorderRadius.circular(AppSizes.langSegmentHeight),
         ),
-        child: Text(
-          label,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: isSelected
-                    ? context.colors.primary
-                    : context.colors.textSecondary,
-                fontWeight: FontWeight.w500,
-                fontSize: AppSizes.iconXs,
-              ),
+        padding: EdgeInsets.symmetric(horizontal: AppSizes.xs),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            label,
+            maxLines: 1,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: isSelected
+                      ? context.colors.primary
+                      : context.colors.textSecondary,
+                  fontWeight: FontWeight.w500,
+                  fontSize: AppSizes.iconXs,
+                ),
+          ),
         ),
       ),
     );

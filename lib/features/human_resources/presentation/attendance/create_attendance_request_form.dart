@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../common/widgets/forms/form_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/core/extensions/navigation_extension.dart';
 import 'package:shaoni/features/human_resources/presentation/attendance/widget/attendance_request_data_widget.dart';
@@ -38,7 +39,7 @@ class CreateAttendanceRequestForm extends StatelessWidget {
           title: _isEditMode ? S.current.editRequest : S.current.attendance,
           showBackButton: true,
         ),
-        backgroundColor: ColorRes.grey6,
+        backgroundColor: ColorRes.white,
         body: Builder(
           builder: (context) {
             final controller = context.read<AttendanceCubit>();
@@ -115,8 +116,7 @@ class CreateAttendanceRequestForm extends StatelessWidget {
                               const Sizer(height: 35),
                               Text(
                                 S.current.requestDetails,
-                                style:
-                                    Theme.of(context).textTheme.headlineMedium,
+                                style: DFormStyles.label(context),
                               ),
                               const Sizer(height: 16),
 

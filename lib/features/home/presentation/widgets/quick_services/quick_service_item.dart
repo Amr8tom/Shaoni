@@ -53,12 +53,13 @@ class QuickServiceItem extends StatelessWidget {
             /// Title
             Text(
               title,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: context.colors.textPrimary,
                     fontSize: AppSizes.iconXs * 0.92,
+                    height: 1.25,
                   ),
             ),
           ],

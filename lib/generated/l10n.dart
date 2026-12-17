@@ -1899,9 +1899,14 @@ class S {
     );
   }
 
-  /// `Date of Brith`
+  /// `Gregorian Date`
   String get dateBirth {
-    return Intl.message('Date of Brith', name: 'dateBirth', desc: '', args: []);
+    return Intl.message(
+      'Gregorian Date',
+      name: 'dateBirth',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `MM-DD-YYYY`
@@ -8684,51 +8689,51 @@ class S {
     );
   }
 
-  /// `Omar Al-Harbi`
-  String get homeSampleRequesterName {
+  /// `Nothing needs your attention right now`
+  String get homeAttentionEmpty {
     return Intl.message(
-      'Omar Al-Harbi',
-      name: 'homeSampleRequesterName',
+      'Nothing needs your attention right now',
+      name: 'homeAttentionEmpty',
       desc: '',
       args: [],
     );
   }
 
-  /// `Substitute request from Omar Al-Harbi`
-  String get homeSampleSubstituteTitle {
+  /// `Request approved`
+  String get homeAttentionApproved {
     return Intl.message(
-      'Substitute request from Omar Al-Harbi',
-      name: 'homeSampleSubstituteTitle',
+      'Request approved',
+      name: 'homeAttentionApproved',
       desc: '',
       args: [],
     );
   }
 
-  /// `Coverage Nov 13-14`
-  String get homeSampleSubstituteSubtitle {
+  /// `Request rejected`
+  String get homeAttentionRejected {
     return Intl.message(
-      'Coverage Nov 13-14',
-      name: 'homeSampleSubstituteSubtitle',
+      'Request rejected',
+      name: 'homeAttentionRejected',
       desc: '',
       args: [],
     );
   }
 
-  /// `Muath: Exit permission`
-  String get homeSampleReturnedTitle {
+  /// `Approve request {number}?`
+  String homeAttentionApproveConfirm(String number) {
     return Intl.message(
-      'Muath: Exit permission',
-      name: 'homeSampleReturnedTitle',
+      'Approve request $number?',
+      name: 'homeAttentionApproveConfirm',
       desc: '',
-      args: [],
+      args: [number],
     );
   }
 
-  /// `EP-1042`
-  String get homeSampleReturnedNumber {
+  /// `Please write the rejection reason`
+  String get homeAttentionReasonRequired {
     return Intl.message(
-      'EP-1042',
-      name: 'homeSampleReturnedNumber',
+      'Please write the rejection reason',
+      name: 'homeAttentionReasonRequired',
       desc: '',
       args: [],
     );
@@ -9412,6 +9417,41 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Attach file`
+  String get formAttachFile {
+    return Intl.message(
+      'Attach file',
+      name: 'formAttachFile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approval path`
+  String get approvalPath {
+    return Intl.message(
+      'Approval path',
+      name: 'approvalPath',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approval {done} of {total}`
+  String approvalStepOf(int done, int total) {
+    return Intl.message(
+      'Approval $done of $total',
+      name: 'approvalStepOf',
+      desc: '',
+      args: [done, total],
+    );
+  }
+
+  /// `Rejected`
+  String get stageRejected {
+    return Intl.message('Rejected', name: 'stageRejected', desc: '', args: []);
   }
 }
 

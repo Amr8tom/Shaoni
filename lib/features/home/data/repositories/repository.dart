@@ -7,6 +7,7 @@ import 'package:shaoni/features/home/data/data_sources/local_data_sources.dart';
 import 'package:shaoni/features/home/data/data_sources/remote_data_sources.dart';
 import 'package:shaoni/features/home/domain/entities/all_status_count.dart';
 import 'package:shaoni/features/home/domain/entities/annual_leave_balance.dart';
+import 'package:shaoni/features/home/domain/entities/needs_attention.dart';
 import 'package:shaoni/features/home/domain/entities/request_chart_data.dart';
 import 'package:shaoni/features/home/domain/use_cases/get_request_chart_data_use_case.dart';
 
@@ -99,6 +100,19 @@ class HomeRepositoriesImp extends HomeRepositories {
       return Right(cached);
     } on CacheFailure {
       return Left(fallback);
+    }
+  }
+
+  @override
+  Future<Either<Failure, NeedsAttention>> getNeedsAttention() async {
+    if (!await _networkInfo.isConnected) return Left(CacheFailure());
+    try {
+      return Right(await _remoteDataSources.getNeedsAttention());
+    } on ServerFailure catch (failure) {
+      return Left(ServerFailure(message: failure.message));
+    } catch (_) {
+      // Unexpected shape: show the error state instead of crashing
+      return Left(ServerFailure(message: 'No Data'));
     }
   }
 }

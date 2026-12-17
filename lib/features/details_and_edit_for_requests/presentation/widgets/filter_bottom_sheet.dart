@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shaoni/core/utils/helpers/service_display_name.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
 import 'package:shaoni/core/constants/app_sizes.dart';
@@ -82,9 +83,10 @@ class FilterBottomSheet extends StatelessWidget {
                   return ListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text(
-                      S.current.localeee == 'ar'
-                          ? service['nameAr']!
-                          : service['nameEn']!,
+                      serviceDisplayName(
+                        nameAr: service['nameAr'],
+                        nameEn: service['nameEn'],
+                      ),
                       style: TextStyle(
                         color: isSelected ? ColorRes.primary : ColorRes.black,
                         fontWeight:

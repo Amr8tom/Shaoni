@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import '../../../../../common/widgets/forms/form_styles.dart';
 import 'package:shaoni/core/local_storage/session_storage/session_storage.dart';
 import 'package:shaoni/core/service_locator/service_locator.dart';
 import 'package:shaoni/features/auth/domain/entities/office.dart';
 import 'package:shaoni/features/auth/data/model/office_model.dart';
 import '../../../../../common/widgets/sized_boxes/sizer.dart';
-import '../../../../../core/constants/app_sizes.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../../auth/presentation/widgets/auth_text_filed.dart';
 import '../../attendance/widget/attendance_dropdown_field.dart';
@@ -48,8 +48,7 @@ class _ApplicantDataWidgetState extends State<ApplicantDataWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(S.current.requestApplicantData,
-            style: Theme.of(context).textTheme.headlineMedium),
+        Text(S.current.requestApplicantData, style: DFormStyles.label(context)),
         const Sizer(
           height: 8,
         ),
@@ -57,7 +56,6 @@ class _ApplicantDataWidgetState extends State<ApplicantDataWidget> {
           hint: S.current.applicantName,
           readOnly: true,
           controller: TextEditingController(text: _sessionStorage.userName),
-          borderRadius: AppSizes.borderRadiusMd,
           prefixIcon: const Icon(Icons.person),
           validator: (value) =>
               (value?.isEmpty ?? true) ? S.current.pleaseEndterValue : null,
@@ -68,7 +66,6 @@ class _ApplicantDataWidgetState extends State<ApplicantDataWidget> {
           readOnly: true,
           controller:
               TextEditingController(text: _sessionStorage.departmentAddress),
-          borderRadius: AppSizes.borderRadiusMd,
           prefixIcon: const Icon(Icons.home_work),
         ),
         const Sizer(height: 8),
@@ -89,7 +86,6 @@ class _ApplicantDataWidgetState extends State<ApplicantDataWidget> {
             readOnly: true,
             controller:
                 TextEditingController(text: _sessionStorage.registrationNumber),
-            borderRadius: AppSizes.borderRadiusMd,
             prefixIcon: const Icon(Icons.assignment_ind_outlined),
           ),
         ],
@@ -105,7 +101,6 @@ class _ApplicantDataWidgetState extends State<ApplicantDataWidget> {
                     readOnly: true,
                     controller:
                         TextEditingController(text: _sessionStorage.jobNumber),
-                    borderRadius: AppSizes.borderRadiusMd,
                     prefixIcon: const Icon(Icons.badge_outlined),
                   ),
                 ),
@@ -119,7 +114,6 @@ class _ApplicantDataWidgetState extends State<ApplicantDataWidget> {
                     readOnly: true,
                     controller:
                         TextEditingController(text: _sessionStorage.jobTitle),
-                    borderRadius: AppSizes.borderRadiusMd,
                     prefixIcon: const Icon(Icons.work_outline),
                   ),
                 ),

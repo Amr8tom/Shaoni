@@ -20,6 +20,16 @@ class RequestRowInfo {
     }
   }
 
+  /// "Nov 5, 2026 · 6d 6h 2m" for active requests (time since it was
+  /// created, from the server `elapsedTime`), only the date otherwise.
+  static String dateWithElapsed(RequestWithStage item) {
+    final elapsed = item.elapsedTime?.text ?? '';
+    final isActive =
+        RequestStatusGroup.of(item.currentStatus) == RequestStatusGroup.active;
+    if (!isActive || elapsed.isEmpty) return date(item);
+    return '${date(item)} · $elapsed';
+  }
+
   /// "With Omar for 1d 4h · Nov 5, 2026" for active requests,
   /// only the date otherwise.
   static String details(RequestWithStage item) {

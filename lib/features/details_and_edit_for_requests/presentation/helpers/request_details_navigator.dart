@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shaoni/core/utils/helpers/service_display_name.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/core/extensions/navigation_extension.dart';
 
@@ -71,8 +72,11 @@ class RequestDetailsNavigator {
         'orderNumber': item.request?.requestNumber ?? '',
         'date': item.request?.createdAt?.substring(0, 10) ?? '',
         'permissionType': exitPermission?.permissionType.toString(),
-        'serviceName':
-            isEn ? item.service?.nameEn ?? '' : item.service?.nameAr ?? '',
+        'serviceName': serviceDisplayName(
+          nameAr: item.service?.nameAr,
+          nameEn: item.service?.nameEn,
+          code: item.service?.code,
+        ),
         'serviceCode': item.service?.nameEn ?? '',
         'numberOfHours': exitPermission?.numberOfHours.toString(),
         'permissionDate': exitPermission?.exitDate?.substring(0, 10) ?? '',

@@ -47,9 +47,10 @@ void customDialogImgTitleDes({
                     color: ColorRes.grey2,
                     size: AppSizes.iconMd,
                   ),
-                  onPressed: () {
-                    context.pop();
-                  },
+
+                  /// Closing a success dialog takes the user to their
+                  /// requests (button 1) instead of leaving them on the form
+                  onPressed: onTab1 ?? () => context.pop(),
                 ),
               ),
               Column(

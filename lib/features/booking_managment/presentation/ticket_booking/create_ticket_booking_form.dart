@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../common/widgets/forms/form_styles.dart';
 import 'package:shaoni/core/utils/helpers/form_validation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/widgets/appbar/header_app_bar.dart';
@@ -35,7 +36,7 @@ class CreateTicketBookingForm extends StatelessWidget {
           title: _isEditMode ? S.current.editRequest : S.current.ticketBooking,
           showBackButton: true,
         ),
-        backgroundColor: ColorRes.grey6,
+        backgroundColor: ColorRes.white,
         body: Builder(
           builder: (context) {
             final controller = context.read<TicketBookingCubit>();
@@ -111,8 +112,7 @@ class CreateTicketBookingForm extends StatelessWidget {
                               /// General attachments (optional)
                               Text(
                                 S.current.generalAttachments,
-                                style:
-                                    Theme.of(context).textTheme.headlineMedium,
+                                style: DFormStyles.label(context),
                               ),
                               const Sizer(height: 16),
                               FileUploadWidget(

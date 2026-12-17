@@ -99,7 +99,19 @@ class RequestDetailsScreen extends StatelessWidget {
             return SingleChildScrollView(
               child: Column(
                 children: [
-                  const Sizer(height: 12),
+                  /// Figma 76:4: 24 below the header
+                  const Sizer(height: 24),
+
+                  /// status banner + approval path (top, like the design)
+                  RequestStageCard(
+                    status: currentStatus,
+                    serviceType: serviceCode,
+                    serviceStatuses: state.serviceStatuses,
+                    histories: state.requestDetails?.histories,
+                    orderNumber: orderNumber,
+                    serviceName: serviceName,
+                  ),
+                  const Sizer(height: 24),
 
                   /// request number and date
                   RequestNumberAndDateWidget(
@@ -114,28 +126,20 @@ class RequestDetailsScreen extends StatelessWidget {
                   /// request-specific details widget
                   getRequestDetailsWidget(serviceCode: serviceCode),
 
-                  const Sizer(height: 20),
-
                   /// comment field — shown to the reviewer (manager or kafeel)
                   /// while the request is pending their approval
-                  if (canReview)
+                  if (canReview) ...[
+                    const Sizer(height: 20),
                     CommentWritingWidget(onCommentSubmit: (comment) {
                       context.read<EditCubit>().editNotesController.text =
                           comment;
                       context.read<MyRequestsCubit>().commentController.text =
                           comment;
-                    })
-                  else
-                    const Sizer(),
+                    }),
+                  ],
 
-                  /// stages timeline
-                  RequestStageCard(
-                    status: currentStatus,
-                    serviceType: serviceCode,
-                    serviceStatuses: state.serviceStatuses,
-                  ),
-
-                  const Sizer(height: 20),
+                  /// Figma 76:4: 27 between the info card and the buttons
+                  const Sizer(height: 27),
 
                   /// reviewer (manager or kafeel): accept/reject + edit
                   if (canReview) ...[

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../common/widgets/forms/form_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
@@ -21,8 +22,7 @@ class LeaveRequestDataWidget extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(S.current.requestData,
-                style: Theme.of(context).textTheme.headlineMedium),
+            Text(S.current.requestData, style: DFormStyles.label(context)),
             const Sizer(height: 16),
 
             /// Leave type
@@ -66,8 +66,7 @@ class LeaveRequestDataWidget extends StatelessWidget {
             const Sizer(height: 24),
 
             /// From date
-            Text(S.current.startDate,
-                style: Theme.of(context).textTheme.headlineMedium),
+            Text(S.current.startDate, style: DFormStyles.label(context)),
             const Sizer(height: 12),
             LeaveDateField(
               label: S.current.date,
@@ -77,8 +76,7 @@ class LeaveRequestDataWidget extends StatelessWidget {
             const Sizer(height: 24),
 
             /// To date
-            Text(S.current.endDate,
-                style: Theme.of(context).textTheme.headlineMedium),
+            Text(S.current.endDate, style: DFormStyles.label(context)),
             const Sizer(height: 12),
             LeaveDateField(
               label: S.current.date,
@@ -90,7 +88,7 @@ class LeaveRequestDataWidget extends StatelessWidget {
             if (state.appointments.isNotEmpty) ...[
               const Sizer(height: 24),
               Text(S.current.preBookedLeaves,
-                  style: Theme.of(context).textTheme.headlineMedium),
+                  style: DFormStyles.label(context)),
               const Sizer(height: 12),
               ...state.appointments.map((a) => Container(
                     width: double.infinity,
@@ -137,8 +135,7 @@ class LeaveRequestDataWidget extends StatelessWidget {
             /// Existing attachments (edit mode) — open or remove
             if (state.existingAttachments.isNotEmpty) ...[
               const Sizer(height: 24),
-              Text(S.current.attachments,
-                  style: Theme.of(context).textTheme.headlineMedium),
+              Text(S.current.attachments, style: DFormStyles.label(context)),
               const Sizer(height: 12),
               ...state.existingAttachments.map((a) => Container(
                     width: double.infinity,

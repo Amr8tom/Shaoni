@@ -12,6 +12,7 @@ class AttentionRequestCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.trailing,
+    this.onTap,
   });
 
   final Widget leading;
@@ -19,17 +20,33 @@ class AttentionRequestCard extends StatelessWidget {
   final String subtitle;
   final Widget trailing;
 
+  /// Opens the request (null = not tappable)
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
+    final radius = BorderRadius.circular(AppSizes.borderRadiusCard);
+
+    return Material(
+      color: ColorRes.surfaceLight,
+      borderRadius: radius,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: radius,
+        child: _content(textTheme),
+      ),
+    );
+  }
+
+  Widget _content(TextTheme textTheme) {
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: AppSizes.padding,
         vertical: AppSizes.padding * 1.1,
       ),
       decoration: BoxDecoration(
-        color: ColorRes.surfaceLight,
         borderRadius: BorderRadius.circular(AppSizes.borderRadiusCard),
         border: Border.all(color: ColorRes.borderLight),
       ),

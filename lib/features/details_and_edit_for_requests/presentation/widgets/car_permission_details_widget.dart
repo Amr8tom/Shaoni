@@ -54,13 +54,14 @@ class CarPermissionDetailsWidget extends StatelessWidget {
               const Sizer(height: 12),
 
               /// Row 1 — request status + car type (brand).
-              Row(
+              Wrap(
+                spacing: AppSizes.padding,
+                runSpacing: 12,
                 children: [
                   OrderTextCard(
                     title: S.current.requestState,
                     result: car?.state ?? '',
                   ),
-                  const Sizer(width: 10),
                   OrderTextCard(
                     title: S.current.carType,
                     result: car?.carType ?? '',
@@ -70,13 +71,14 @@ class CarPermissionDetailsWidget extends StatelessWidget {
               const Sizer(height: 12),
 
               /// Row 2 — car color + plate number.
-              Row(
+              Wrap(
+                spacing: AppSizes.padding,
+                runSpacing: 12,
                 children: [
                   OrderTextCard(
                     title: S.current.carColor,
                     result: car?.carColor ?? '',
                   ),
-                  const Sizer(width: 20),
                   OrderTextCard(
                     title: S.current.plateNumber,
                     result: car?.carNumber ?? '',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../common/widgets/forms/form_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
 import 'package:shaoni/core/constants/app_sizes.dart';
@@ -23,7 +24,7 @@ class LeaveInterruptionDataWidget extends StatelessWidget {
           children: [
             Text(
               S.current.requestData,
-              style: Theme.of(context).textTheme.headlineMedium,
+              style: DFormStyles.label(context),
             ),
             const Sizer(height: 16),
 
@@ -101,7 +102,7 @@ class LeaveInterruptionDataWidget extends StatelessWidget {
             /// Interruption date
             Text(
               S.current.interruptionDate,
-              style: Theme.of(context).textTheme.headlineMedium,
+              style: DFormStyles.label(context),
             ),
             const Sizer(height: 12),
             LeaveDateField(
@@ -114,13 +115,12 @@ class LeaveInterruptionDataWidget extends StatelessWidget {
             /// Justifications (optional)
             Text(
               S.current.requestJustifications,
-              style: Theme.of(context).textTheme.headlineMedium,
+              style: DFormStyles.label(context),
             ),
             const Sizer(height: 12),
             AuthTextField(
               hint: S.current.interruptionReasonHint,
               controller: controller.reasonsController,
-              borderRadius: AppSizes.borderRadiusMd,
             ),
           ],
         );

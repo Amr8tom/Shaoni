@@ -24,12 +24,11 @@ class LoanFirstInstallmentDateField extends StatelessWidget {
           hint: S.current.selectDate,
           controller: cubit.firstInstallmentDateController,
           readOnly: true,
-          borderRadius: AppSizes.borderRadiusMd,
+          borderRadius: AppSizes.borderRadiusIcon,
           suffixIcon: const Icon(Icons.calendar_today_outlined),
           onTap: () => cubit.pickFirstInstallmentDate(context),
           validator: (v) =>
               (v == null || v.isEmpty) ? S.current.thisFieldRequired : null,
-
         ),
       ],
     );

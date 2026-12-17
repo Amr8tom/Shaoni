@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../common/widgets/forms/form_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/widgets/appbar/header_app_bar.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
@@ -33,7 +34,7 @@ class CreateProductOrderForm extends StatelessWidget {
           title: _isEditMode ? S.current.editRequest : S.current.productOrder,
           showBackButton: true,
         ),
-        backgroundColor: ColorRes.grey6,
+        backgroundColor: ColorRes.white,
         body: Builder(
           builder: (context) {
             final controller = context.read<ProductOrderCubit>();
@@ -110,8 +111,7 @@ class CreateProductOrderForm extends StatelessWidget {
                               /// Section label
                               Text(
                                 S.current.requestDetails,
-                                style:
-                                    Theme.of(context).textTheme.headlineMedium,
+                                style: DFormStyles.label(context),
                               ),
                               const Sizer(height: 16),
 

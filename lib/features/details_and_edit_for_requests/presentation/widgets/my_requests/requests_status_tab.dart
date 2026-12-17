@@ -35,7 +35,7 @@ class RequestsStatusTab extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             height: AppSizes.langSegmentHeight + 2.h,
-            padding: EdgeInsets.symmetric(horizontal: AppSizes.iconPadding),
+            padding: EdgeInsets.symmetric(horizontal: AppSizes.xs * 1.5),
             decoration: BoxDecoration(
               color: isSelected ? context.colors.mint : null,
               borderRadius: BorderRadius.circular(AppSizes.xs * 1.25),
@@ -46,12 +46,19 @@ class RequestsStatusTab extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  title,
-                  style: textTheme.bodySmall?.copyWith(
-                    color: color,
-                    fontWeight: FontWeight.w500,
-                    fontSize: AppSizes.iconXs,
+                /// Shrinks a little when the word is long (e.g. "Completed")
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: color,
+                        fontWeight: FontWeight.w500,
+                        fontSize: AppSizes.iconXs,
+                      ),
+                    ),
                   ),
                 ),
                 if (count > 0) ...[

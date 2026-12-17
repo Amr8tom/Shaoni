@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../common/widgets/forms/form_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
 import 'package:shaoni/core/constants/colors.dart';
@@ -102,9 +103,7 @@ class StudyRequestDataWidget extends StatelessWidget {
         const Sizer(height: 20),
         Text(
           S.current.requestJustification,
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.w900,
-              ),
+          style: DFormStyles.label(context),
         ),
         const Sizer(height: 12),
 

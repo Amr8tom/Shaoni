@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../common/widgets/forms/form_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
 import 'package:shaoni/core/constants/app_sizes.dart';
@@ -22,7 +23,7 @@ class LeaveReplaceDataWidget extends StatelessWidget {
           children: [
             Text(
               S.current.requestData,
-              style: Theme.of(context).textTheme.headlineMedium,
+              style: DFormStyles.label(context),
             ),
             const Sizer(height: 16),
 
@@ -80,7 +81,7 @@ class LeaveReplaceDataWidget extends StatelessWidget {
             /// Start date
             Text(
               S.current.startDate,
-              style: Theme.of(context).textTheme.headlineMedium,
+              style: DFormStyles.label(context),
             ),
             const Sizer(height: 12),
             LeaveDateField(
@@ -93,7 +94,7 @@ class LeaveReplaceDataWidget extends StatelessWidget {
             /// End date
             Text(
               S.current.endDate,
-              style: Theme.of(context).textTheme.headlineMedium,
+              style: DFormStyles.label(context),
             ),
             const Sizer(height: 12),
             LeaveDateField(

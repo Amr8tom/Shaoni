@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../common/widgets/forms/form_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
 import 'package:shaoni/core/constants/app_sizes.dart';
@@ -22,7 +23,7 @@ class VisaEmployeesWidget extends StatelessWidget {
           children: [
             Text(
               S.current.employees,
-              style: Theme.of(context).textTheme.headlineMedium,
+              style: DFormStyles.label(context),
             ),
             const Sizer(height: 12),
 
@@ -42,7 +43,6 @@ class VisaEmployeesWidget extends StatelessWidget {
                 label: S.current.search,
                 hint: S.current.searchByName,
                 controller: controller.searchController,
-                borderRadius: AppSizes.borderRadiusMd,
                 prefixIcon: const Icon(Icons.search),
                 onChanged: controller.setSearchQuery,
               ),
@@ -84,7 +84,7 @@ class VisaEmployeesWidget extends StatelessWidget {
                 const Sizer(height: 24),
                 Text(
                   S.current.visaDatesPerEmployee,
-                  style: Theme.of(context).textTheme.headlineMedium,
+                  style: DFormStyles.label(context),
                 ),
                 const Sizer(height: 12),
                 ...state.lines.map(

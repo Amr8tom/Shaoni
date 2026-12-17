@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../common/widgets/forms/form_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shaoni/common/widgets/sized_boxes/sizer.dart';
 import 'package:shaoni/core/constants/app_sizes.dart';
@@ -28,7 +29,7 @@ class TicketEmployeesWidget extends StatelessWidget {
                 Expanded(
                   child: Text(
                     S.current.employeesData,
-                    style: Theme.of(context).textTheme.headlineMedium,
+                    style: DFormStyles.label(context),
                   ),
                 ),
                 TextButton.icon(

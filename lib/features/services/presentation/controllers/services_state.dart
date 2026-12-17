@@ -16,6 +16,10 @@ final class ServicesState extends Equatable {
   /// Text typed in the search field
   final String searchText;
 
+  /// Favourite services (saved on the phone) and the "favourites only" filter
+  final List<String> favouriteKeys;
+  final bool showFavouritesOnly;
+
   const ServicesState({
     this.status = GeneralStatus.initialized,
     this.services,
@@ -27,7 +31,16 @@ final class ServicesState extends Equatable {
     this.reservationsServices,
     this.selectedCategory = ServicesCategory.all,
     this.searchText = '',
+    this.favouriteKeys = const [],
+    this.showFavouritesOnly = false,
   });
+
+  /// Id used to save a service as favourite
+  static String favouriteKeyOf(Service service) =>
+      service.code ?? service.nameEn ?? '${service.id}';
+
+  bool isFavourite(Service service) =>
+      favouriteKeys.contains(favouriteKeyOf(service));
 
   /// Services of the selected category, filtered by the search text
   List<Service> get filteredServices {
@@ -41,13 +54,20 @@ final class ServicesState extends Equatable {
       ServicesCategory.leaves => leavesServices ?? [],
     };
 
-    final query = searchText.trim().toLowerCase();
-    if (query.isEmpty) return list;
+    final shown = showFavouritesOnly ? list.where(isFavourite).toList() : list;
 
-    return list
+    final query = searchText.trim().toLowerCase();
+    if (query.isEmpty) return shown;
+
+    return shown
         .where((service) =>
             (service.nameAr ?? '').toLowerCase().contains(query) ||
-            (service.nameEn ?? '').toLowerCase().contains(query))
+            (service.nameEn ?? '').toLowerCase().contains(query) ||
+            serviceDisplayName(
+              nameAr: service.nameAr,
+              nameEn: service.nameEn,
+              code: service.code,
+            ).toLowerCase().contains(query))
         .toList();
   }
 
@@ -63,8 +83,12 @@ final class ServicesState extends Equatable {
     List<Service>? leavesServices,
     ServicesCategory? selectedCategory,
     String? searchText,
+    List<String>? favouriteKeys,
+    bool? showFavouritesOnly,
   }) {
     return ServicesState(
+      favouriteKeys: favouriteKeys ?? this.favouriteKeys,
+      showFavouritesOnly: showFavouritesOnly ?? this.showFavouritesOnly,
       status: status ?? this.status,
       services: services ?? this.services,
       hrServices: hrServices ?? this.hrServices,
@@ -89,6 +113,8 @@ final class ServicesState extends Equatable {
         reservationsServices,
         leavesServices,
         selectedCategory,
+        favouriteKeys,
+        showFavouritesOnly,
         searchText,
       ];
 }

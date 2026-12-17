@@ -38,7 +38,7 @@ class VisaDateField extends StatelessWidget {
           hint: 'dd/MM/yyyy',
           controller: controller,
           readOnly: true,
-          borderRadius: AppSizes.borderRadiusMd,
+          borderRadius: AppSizes.borderRadiusIcon,
           suffixIcon: Icon(
             Icons.date_range,
             size: AppSizes.fontSizeMd,

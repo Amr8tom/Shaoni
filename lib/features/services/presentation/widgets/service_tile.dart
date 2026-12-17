@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shaoni/core/utils/helpers/service_display_name.dart';
 import 'package:shaoni/core/extensions/theme_extension.dart';
 import 'package:shaoni/core/extensions/navigation_extension.dart';
 
@@ -7,9 +8,10 @@ import '../../../../core/constants/app_sizes.dart';
 import '../../../../core/routing/service_route_resolver.dart';
 import '../../../../generated/l10n.dart';
 import '../../domain/entity/service.dart';
+import 'service_favourite_star.dart';
 import 'service_tile_icon.dart';
 
-/// White service card: icon, name, fixed subtitle and fixed duration.
+/// White service card: icon, favourite star, name, subtitle and duration.
 /// Opens the service screen.
 class ServiceTile extends StatelessWidget {
   const ServiceTile({super.key, required this.service});
@@ -19,9 +21,11 @@ class ServiceTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final title = S.current.localeee == 'en'
-        ? (service.nameEn ?? service.nameAr ?? '')
-        : (service.nameAr ?? service.nameEn ?? '');
+    final title = serviceDisplayName(
+      nameAr: service.nameAr,
+      nameEn: service.nameEn,
+      code: service.code,
+    );
     final radius = BorderRadius.circular(AppSizes.borderRadiusCard);
     final greyStyle = textTheme.bodySmall?.copyWith(
       color: context.colors.textSecondary,
@@ -52,8 +56,15 @@ class ServiceTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              /// Service icon
-              ServiceTileIcon(serviceCode: service.nameEn),
+              /// Service icon + favourite star on the other side
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ServiceTileIcon(serviceCode: service.nameEn),
+                  const Spacer(),
+                  ServiceFavouriteStar(service: service),
+                ],
+              ),
               const Sizer(height: 7),
 
               /// Service name

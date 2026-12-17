@@ -50,4 +50,5 @@ enum StorageKeys {
   notificationsPage,
   otpVerified,
   loginUserName,
+  favouriteServices,
 }

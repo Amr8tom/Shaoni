@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../../common/widgets/sized_boxes/sizer.dart';
 import '../../../../../../core/constants/app_sizes.dart';
 import '../../../../../../core/constants/colors.dart';
+import '../../../../../../common/widgets/forms/form_styles.dart';
 
 class DDropdownField extends StatelessWidget {
   const DDropdownField({
@@ -32,16 +33,14 @@ class DDropdownField extends StatelessWidget {
       children: [
         label?.trim() == ''
             ? const Sizer()
-            : Text(
-                label!,
-                textAlign: TextAlign.end,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: ColorRes.grey2,
-                      fontSize: AppSizes.fontSizeSm * 0.85,
-                      fontWeight: FontWeight.w600,
-                    ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+            : Padding(
+                padding: EdgeInsets.only(bottom: AppSizes.xs * 2),
+                child: Text(
+                  label!,
+                  style: DFormStyles.label(context),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
         DropdownButtonFormField<String>(
           value: (value != null && value!.isNotEmpty) ? value : null,
@@ -49,25 +48,18 @@ class DDropdownField extends StatelessWidget {
           onChanged: onChanged,
           validator: validator,
           isExpanded: true,
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: ColorRes.black,
-                fontWeight: FontWeight.w700,
-                fontSize: AppSizes.fontSizeSm,
-              ),
+          style: DFormStyles.value(context),
           icon: Icon(
             Icons.keyboard_arrow_down_rounded,
-            color: ColorRes.grey2,
-            size: AppSizes.iconMd,
+            color: ColorRes.textNavy,
+            size: AppSizes.iconMd * 0.83,
           ),
           dropdownColor: ColorRes.white,
-          borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
+          borderRadius: BorderRadius.circular(AppSizes.borderRadiusIcon),
           decoration: InputDecoration(
             isDense: true,
             hintText: hint,
-            hintStyle: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: ColorRes.grey2.withValues(alpha: 0.6),
-                  fontSize: AppSizes.fontSizeSm,
-                ),
+            hintStyle: DFormStyles.hint(context),
             // prefixIcon: Padding(
             //   padding: EdgeInsets.symmetric(horizontal: AppSizes.padding * 0.8),
             //   child: Icon(
@@ -81,30 +73,30 @@ class DDropdownField extends StatelessWidget {
               minHeight: AppSizes.iconLg,
             ),
             contentPadding: EdgeInsets.symmetric(
-              horizontal: AppSizes.padding * 0.8,
-              vertical: AppSizes.padding * 0.6,
+              horizontal: AppSizes.padding,
+              vertical: AppSizes.padding * 0.8,
             ),
             filled: true,
-            fillColor: ColorRes.white,
+            fillColor: ColorRes.surfaceLight,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
-              borderSide: BorderSide(color: ColorRes.grey5, width: 1),
+              borderRadius: BorderRadius.circular(AppSizes.borderRadiusField),
+              borderSide: const BorderSide(color: ColorRes.borderLight),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
-              borderSide: BorderSide(color: ColorRes.grey5, width: 1),
+              borderRadius: BorderRadius.circular(AppSizes.borderRadiusField),
+              borderSide: const BorderSide(color: ColorRes.borderLight),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
-              borderSide: BorderSide(color: ColorRes.primary, width: 1.5),
+              borderRadius: BorderRadius.circular(AppSizes.borderRadiusField),
+              borderSide: const BorderSide(color: ColorRes.primary),
             ),
             errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
-              borderSide: BorderSide(color: ColorRes.error, width: 1),
+              borderRadius: BorderRadius.circular(AppSizes.borderRadiusField),
+              borderSide: const BorderSide(color: ColorRes.rejectedRed),
             ),
             focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppSizes.borderRadiusMd),
-              borderSide: BorderSide(color: ColorRes.error, width: 1.5),
+              borderRadius: BorderRadius.circular(AppSizes.borderRadiusField),
+              borderSide: const BorderSide(color: ColorRes.rejectedRed),
             ),
           ),
         ),

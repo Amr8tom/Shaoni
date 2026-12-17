@@ -61,13 +61,14 @@ class StudyRequestDetailsWidget extends StatelessWidget {
               ],
 
               /// Row 3 — start date + end date
-              Row(
+              Wrap(
+                spacing: AppSizes.padding,
+                runSpacing: 12,
                 children: [
                   OrderTextCard(
                     title: S.current.startDate,
                     result: _formatDate(study?.studyStartDate),
                   ),
-                  const Sizer(width: 10),
                   OrderTextCard(
                     title: S.current.endDate,
                     result: _formatDate(study?.studyEndDate),

@@ -4,6 +4,7 @@ import '../../../../common/widgets/sized_boxes/sizer.dart';
 import '../../../../core/constants/colors.dart';
 import '../../../../core/constants/app_sizes.dart';
 import '../../../../core/utils/helpers/arabic_to_english_number_formatter.dart';
+import '../../../../common/widgets/forms/form_styles.dart';
 
 class AuthTextField extends StatefulWidget {
   final String? label;
@@ -67,13 +68,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
         children: [
           /// Label
           if (widget.label != null) ...[
-            Text(
-              widget.label!,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: ColorRes.black,
-                    fontSize: AppSizes.fontSizeSm / 1.1,
-                  ),
-            ),
+            Text(widget.label!, style: DFormStyles.label(context)),
             const Sizer(height: 8),
           ],
 
@@ -87,58 +82,42 @@ class _AuthTextFieldState extends State<AuthTextField> {
             keyboardType: _getKeyboardType(),
             inputFormatters: _getFormatters(),
             validator: widget.validator,
+            style: DFormStyles.value(context),
+
+            /// New design: grey rounded field with a light border
             decoration: InputDecoration(
               hintText: widget.hint,
-              hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: ColorRes.grey2.withValues(alpha: 0.7),
-                    fontSize: AppSizes.fontSizeSm * 1,
-                  ),
+              hintStyle: DFormStyles.hint(context),
               prefixIcon: widget.prefixIcon ?? _getDefaultIcon(),
               suffixIcon: widget.suffixIcon ?? _getSuffixIcon(),
+              prefixIconColor: ColorRes.textHint,
+              suffixIconColor: ColorRes.textHint,
+              isDense: true,
               contentPadding: EdgeInsets.symmetric(
-                horizontal: AppSizes.spaceBetweenIcon * 3,
+                horizontal: AppSizes.padding,
+                vertical: AppSizes.padding * 0.8,
               ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  widget.borderRadius ?? AppSizes.borderRadiusXXLg,
-                ),
-                borderSide: const BorderSide(color: ColorRes.primary, width: 2),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  widget.borderRadius ?? AppSizes.borderRadiusXXLg,
-                ),
-                borderSide: BorderSide(
-                  color: widget.borderColor ?? ColorRes.greyF707340,
-                  width: 1,
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  widget.borderRadius ?? AppSizes.borderRadiusXXLg,
-                ),
-                borderSide: const BorderSide(color: ColorRes.primary, width: 1),
-              ),
-              errorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  widget.borderRadius ?? AppSizes.borderRadiusXXLg,
-                ),
-                borderSide: const BorderSide(color: ColorRes.error, width: 1),
-              ),
-              focusedErrorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  widget.borderRadius ?? AppSizes.borderRadiusXXLg,
-                ),
-                borderSide: const BorderSide(color: ColorRes.error, width: 1),
-              ),
+              border: _border(widget.borderColor ?? ColorRes.borderLight),
+              enabledBorder:
+                  _border(widget.borderColor ?? ColorRes.borderLight),
+              focusedBorder: _border(ColorRes.primary),
+              errorBorder: _border(ColorRes.rejectedRed),
+              focusedErrorBorder: _border(ColorRes.rejectedRed),
               filled: true,
-              fillColor: widget.formColor ?? ColorRes.white,
+              fillColor: widget.formColor ?? ColorRes.surfaceLight,
             ),
           ),
         ],
       ),
     );
   }
+
+  OutlineInputBorder _border(Color color) => OutlineInputBorder(
+        borderRadius: BorderRadius.circular(
+          widget.borderRadius ?? AppSizes.borderRadiusField,
+        ),
+        borderSide: BorderSide(color: color),
+      );
 
   Widget? _getDefaultIcon() {
     if (widget.isEmail) {

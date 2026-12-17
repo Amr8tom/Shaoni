@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shaoni/core/utils/helpers/service_display_name.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../../common/widgets/sized_boxes/sizer.dart';
@@ -25,20 +26,25 @@ class RequestRow extends StatelessWidget {
   final RequestWithStage item;
   final VoidCallback onTap;
 
-  /// true = "with X for 1d 4h · date", false = only the date
+  /// true = "with X for 1d 4h · date",
+  /// false = the date (+ elapsed time for active requests)
   final bool showDetails;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final isEn = S.current.localeee == 'en';
-    final serviceName =
-        isEn ? item.service?.nameEn ?? '' : item.service?.nameAr ?? '';
+    final serviceName = serviceDisplayName(
+      nameAr: item.service?.nameAr,
+      nameEn: item.service?.nameEn,
+      code: item.service?.code,
+    );
     final statusName = isEn
         ? item.currentStatus?.nameEn ?? ''
         : item.currentStatus?.nameAr ?? '';
-    final info =
-        showDetails ? RequestRowInfo.details(item) : RequestRowInfo.date(item);
+    final info = showDetails
+        ? RequestRowInfo.details(item)
+        : RequestRowInfo.dateWithElapsed(item);
 
     return InkWell(
       onTap: onTap,

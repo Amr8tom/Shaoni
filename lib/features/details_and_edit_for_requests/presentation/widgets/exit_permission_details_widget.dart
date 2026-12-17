@@ -38,7 +38,9 @@ class ExitPermissionDetailsWidget extends StatelessWidget {
               ),
               Divider(color: ColorRes.grey4),
               const Sizer(height: 12),
-              Row(
+              Wrap(
+                spacing: AppSizes.padding,
+                runSpacing: 12,
                 children: [
                   OrderTextCard(
                     title: S.current.permissionDate,
@@ -47,7 +49,6 @@ class ExitPermissionDetailsWidget extends StatelessWidget {
                             ?.substring(0, 10) ??
                         '',
                   ),
-                  const Sizer(width: 10),
                   OrderTextCard(
                     title: S.current.permissionTime,
                     result: controller.state.requestDetails?.extraData
@@ -57,7 +58,9 @@ class ExitPermissionDetailsWidget extends StatelessWidget {
                 ],
               ),
               const Sizer(height: 12),
-              Row(
+              Wrap(
+                spacing: AppSizes.padding,
+                runSpacing: 12,
                 children: [
                   OrderTextCard(
                     title: S.current.permissionType,
@@ -65,7 +68,6 @@ class ExitPermissionDetailsWidget extends StatelessWidget {
                             ?.exitPermission?.permissionTimeValue ??
                         '',
                   ),
-                  const Sizer(width: 20),
                   OrderTextCard(
                     title: S.current.durationInHours,
                     result: controller.state.requestDetails?.extraData
